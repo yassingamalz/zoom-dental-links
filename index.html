@@ -586,7 +586,7 @@ var CONFIG = {
   // Paste the URLs when the accounts are ready. While empty, each row stays
   // visible but is shown as "Coming soon" and does not navigate.
   tiktok   : "https://www.tiktok.com/@zoom_dental_clinic_cairo",
-  facebook : "",
+  facebook : "https://www.facebook.com/profile.php?id=61591005425473",
 
   // --- Hours --- 0 = Sunday ... 6 = Saturday. null = closed. "HH:MM", 24-hour.
   // Source: the clinic's Google Business Profile, Aug 2026.
@@ -734,7 +734,7 @@ function applyConfig(){
   var soon = {en:"Coming soon", ar:"قريبًا"};
   [["linkInstagram", CONFIG.instagram, "@zoom_dental_clinic_cairo"],
    ["linkTiktok",    CONFIG.tiktok,    "@zoom_dental_clinic_cairo"],
-   ["linkFacebook",  CONFIG.facebook,  "Facebook"]].forEach(function(t){
+   ["linkFacebook",  CONFIG.facebook,  "Zoom Dental Clinic"]].forEach(function(t){
     var el  = document.getElementById(t[0]);
     var sub = el.querySelector(".row-sub");
     if (t[1]){
