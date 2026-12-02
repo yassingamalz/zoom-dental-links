@@ -21,11 +21,14 @@ LIST_TOP, LIST_BOTTOM = 958.0, 1308.0   # pill starts at 1329
 HEAD_DY = -12.0                         # heading block moves up this much
 FS_MAX = 24.83                          # never larger than the v3 list
 CHECK = (ROOT / 'check.svg').read_text()
+SVC_W = 600                             # Cairo weight; a heavier cut is wider and would shrink the list
+SVC_STROKE = 0.75                       # front v7 (doctors' notes, Dec 2026): services bolder at the same
+                                        # size: a white outline adds ink without changing glyph advances
 
 
 def solve(items):
-    m = isolated_metrics([(str(ROOT / 'fonts/Cairo-600.woff2'), 'Cairo', 600)],
-                         [(f's{i}', 'Cairo', 600, t, True) for i, t in enumerate(items)])
+    m = isolated_metrics([(str(ROOT / f'fonts/Cairo-{SVC_W}.woff2'), 'Cairo', SVC_W)],
+                         [(f's{i}', 'Cairo', SVC_W, t, True) for i, t in enumerate(items)])
     widest = max(v['w'] for v in m.values())
     pitch = (LIST_BOTTOM - LIST_TOP) / len(items)
     fs = min(FS_MAX, TEXT_MAX_W / (widest / 100), pitch * 0.70)
@@ -43,8 +46,8 @@ def block(items, fs, pitch, check_dy=None):
         out.append(f"<div id='chk{i}' style='position:absolute;left:{CHECK_X:.2f}px;"
                    f"top:{cy - cs/2 + check_dy[i]:.2f}px;width:{cs}px;height:{cs}px;'>{svg}</div>")
         out.append(f"<div style='position:absolute;left:{TEXT_X:.2f}px;top:{cy - lh/2:.2f}px;width:300px;"
-                   f"text-align:left;direction:rtl;font-family:Cairo;font-weight:600;font-size:{fs}px;"
-                   f"line-height:{lh:.2f}px;color:#FFFFFF;white-space:nowrap'>"
+                   f"text-align:left;direction:rtl;font-family:Cairo;font-weight:{SVC_W};font-size:{fs}px;"
+                   f"line-height:{lh:.2f}px;color:#FFFFFF;white-space:nowrap;-webkit-text-stroke:{SVC_STROKE}px #FFFFFF;paint-order:stroke fill'>"
                    f"<span id='svc{i}'>{t}</span></div>")
     return '\n'.join(out)
 

@@ -7,19 +7,19 @@ Everything here rebuilds from source with one command.
 
 | Side | Version | Status |
 |---|---|---|
-| Front | v6 | **Press-ready.** Doctors' 12-line services list (7.0 pt), social row (Instagram, Facebook, TikTok, @handle) |
+| Front | v7 | **Press-ready.** ZOOM bolder, DENTAL CLINIC darker and bolder, services bolder; doctors' 12-line services list (7.0 pt), social row (Instagram, Facebook, TikTok, @handle) |
 | Back | v14 / v14-white | **Proof only.** Honeycomb gallery; route map: Google Maps geometry + every landmark from the hand sketch, original map style, labels enlarged and de-overlapped; Google Maps QR in; honeycomb photos still to confirm |
 
-Final files: `release/front-v6_back-v14/` (previous: `release/front-v6_back-v13/`, `release/front-v6_back-v12/`, `release/front-v6_back-v11/`, `release/front-v6_back-v10/`, `release/front-v6_back-v9/`, `release/front-v6_back-v8/`, `release/front-v6_back-v7/`, `release/front-v6_back-v6/`, `release/front-v6_back-v5/`, `release/front-v5_back-v4/`)
+Final files: `release/front-v7_back-v14/` (previous: `release/front-v6_back-v14/`, `release/front-v6_back-v13/`, `release/front-v6_back-v12/`, `release/front-v6_back-v11/`, `release/front-v6_back-v10/`, `release/front-v6_back-v9/`, `release/front-v6_back-v8/`, `release/front-v6_back-v7/`, `release/front-v6_back-v6/`, `release/front-v6_back-v5/`, `release/front-v5_back-v4/`)
 
 | File | Use |
 |---|---|
-| `ZoomDental_Flyer_A5_v6_PRESS_cropmarks_CMYK.pdf` | front, send to the printer |
-| `ZoomDental_Flyer_A5_v6_bleed_CMYK.pdf` | front, bleed only |
-| `ZoomDental_Flyer_A5_v6_plain.pdf` / `_300dpi.png` | front, screen proof |
+| `ZoomDental_Flyer_A5_v7_PRESS_cropmarks_CMYK.pdf` | front, send to the printer |
+| `ZoomDental_Flyer_A5_v7_bleed_CMYK.pdf` | front, bleed only |
+| `ZoomDental_Flyer_A5_v7_plain.pdf` / `_300dpi.png` | front, screen proof |
 | `ZoomDental_Flyer_A5_BACK_v14_PROOF.pdf`, `..._v14-white_PROOF.pdf` / `_300dpi.png` | back, two honeycomb variants, approval proof |
-| `Zoom_Dental_Flyer_A5_Front_Back_v14.pdf`, `..._v14-white.pdf` | both sides, for WhatsApp approval |
-| `COLOUR_SPEC_v6.txt` | printer spec and change log |
+| `Zoom_Dental_Flyer_A5_Front_Back_v7_v14.pdf`, `..._v7_v14-white.pdf` | both sides, for WhatsApp approval |
+| `COLOUR_SPEC_v7.txt` | printer spec and change log |
 
 ## Layout
 
@@ -67,6 +67,8 @@ fonts embedded, ink TAC under 300%, crop marks K100 only, QR decodes to
   then `python3 align_icons.py` so icons stay centred on their text.
 - **Honeycomb empty cells:** `HC_FILL=tint` (light teal, default) or `HC_FILL=white`, e.g.
   `HC_FILL=white python3 build_all.py --back-version v13-white`.
+- **Wordmark / services weight:** `ZOOM_STROKE`, `DENTAL_STROKE`, `DENTAL_COL` in `src/front_v3.py`;
+  `SVC_STROKE` in `src/front_services.py`.
 - **Back header layout:** `HDR` in `build_back.py` (`shift` = approved white header).
 
 ## Finishing the back
@@ -109,3 +111,4 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v6_back-v12` | v6 | v12 | mall label مول 50, mall corner cleaned up |
 | `flyer-a5/front-v6_back-v13` | v6 | v13, v13-white | scanner photo final (tag removed); honeycomb empty cells light teal or white |
 | `flyer-a5/front-v6_back-v14` | v6 | v14, v14-white | Google Maps QR (same Place ID as the review stand) |
+| `flyer-a5/front-v7_back-v14` | v7 | v14, v14-white | front: ZOOM bolder, DENTAL CLINIC darker/bolder, services bolder |

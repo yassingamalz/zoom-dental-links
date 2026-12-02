@@ -29,7 +29,29 @@ def plain_html():
     j = s.find("ق٧٢٠٥", i)
     e = s.find("</div>", j) + len("</div>")
     assert st > 0 and e > st
-    return s[:st] + '\n'.join(footer(box)) + s[e:]
+    s = s[:st] + '\n'.join(footer(box)) + s[e:]
+    return heavier_wordmark(s)
+
+
+# Front v7 (doctors' notes, Dec 2026): ZOOM bolder, DENTAL CLINIC darker and bolder.
+# Questrial has one weight, so the extra weight is an outline stroke in the text's own colour
+# (vector, same letterforms, same size and position; grows each stem by the stroke width).
+ZOOM_STROKE = 2.6                 # ref px on 86.76 px ZOOM  (~3 % of the em)
+DENTAL_STROKE = 1.1               # ref px on 36.76 px DENTAL CLINIC
+DENTAL_COL = '#01525A'            # brand deep teal (was #0A7183)
+
+
+def heavier_wordmark(s):
+    z = ("font-family:Questrial;font-size:86.76px;line-height:86.76px;color:#0A7183;letter-spacing:9.84px;"
+         "white-space:nowrap'><span id='zoom'>")
+    d = ("font-family:Questrial;font-size:36.76px;line-height:36.76px;color:#0A7183;letter-spacing:1.21px;"
+         "white-space:nowrap'><span id='dental'>")
+    assert s.count(z) == 1 and s.count(d) == 1
+    s = s.replace(z, z.replace("white-space:nowrap'",
+                               f"white-space:nowrap;-webkit-text-stroke:{ZOOM_STROKE}px #0A7183;paint-order:stroke fill'"))
+    s = s.replace(d, d.replace("color:#0A7183", f"color:{DENTAL_COL}").replace(
+        "white-space:nowrap'", f"white-space:nowrap;-webkit-text-stroke:{DENTAL_STROKE}px {DENTAL_COL};paint-order:stroke fill'"))
+    return s
 
 
 def edge_runs(png, thr=40):
