@@ -378,38 +378,25 @@ def map_svg():
     """Route map in the original flyer style (tinted blocks, white street grid, teal roads,
     dashed routes, solid teal pin with the white mark).
 
-    Content: the clinic's hand sketch (reference/map_hand_sketch_clinic.jpg), every road and
-    landmark it names. Geometry: Google Maps (reference/google_maps_*.jpg). ش عبد الرسول runs
-    in from the west and the clinic sits at its bend; east of the clinic the street turns
-    south-east towards the east road between كارفور الدائري and مول 50 (Hub 50 Mall).
+    v16: drawn exactly from the doctors' new hand sketch (reference/map_hand_sketch_dec2026_*.jpg,
+    two sheets joined: west sheet II, east sheet I). ش عبد الرسول is one straight street from
+    ش الزهراء (west, down from the Autostrad) to the east road between كارفور الدائري and the mall.
+    x positions follow the sketch: sketch street 200..1110 px -> map 44..456.
+    Labels: horizontal, 11-15 px (about 4.5-6 pt), with a halo; checked by eye for overlaps.
     Schematic, not to scale.
-
-    v11: every label horizontal (street names follow their street), larger type
-    (landmarks 12.5-13 px = 5 pt, streets 14 px), a halo in the map tint behind each label,
-    and positions checked for overlaps with check_map_labels.py.
     """
     MARK_W = b64(A / 'zoom-logo-mark-white.svg', 'image/svg+xml')
     T, BG = TEAL, '#DFECEE'
-    W0, BEND, E0 = (44, 128), (220, 118), (456, 184)      # main street: west end, clinic bend, east road
-    XL, XR, HW = 44, 456, 13
-    import math
-
-    def on(p, q, f, off=0.0):
-        dx, dy = q[0] - p[0], q[1] - p[1]; L = math.hypot(dx, dy)
-        return p[0] + dx * f + dy / L * off, p[1] + dy * f - dx / L * off
-
-    def ang(p, q):
-        return math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
+    XL, XR = 44, 456                    # ش الزهراء (west road) and the east road, centre lines
+    YS, HW = 131, 13                    # main street centre line and half width
+    XC = 286                            # the clinic, south side (sketch x 735)
+    XI = 405                            # ش الإسراء meets the street (sketch x 1010)
 
     def t(x, y, s, fs=12.5, w=700, col=None, rot=0.0, halo=True):
         r = f" transform='rotate({rot:.1f} {x:.1f} {y:.1f})'" if rot else ''
         h = f" stroke='{BG}' stroke-width='3.2' stroke-linejoin='round' paint-order='stroke'" if halo else ''
         return (f"<text class='lb' x='{x:.1f}' y='{y:.1f}' font-family='Cairo' font-weight='{w}' font-size='{fs}' "
                 f"fill='{col or T}' text-anchor='middle'{h}{r}>{s}</text>")
-
-    def along(p, q, f, s, fs=13.5):
-        x, y = on(p, q, f, -3)                              # south half; the route dashes run on the north half
-        return t(x, y + fs * 0.36, s, fs, 800, '#fff', ang(p, q), halo=False)
 
     def box(x, y, w, s, fs=12):
         return (f"<g class='lb'><rect x='{x - w/2}' y='{y - 10}' width='{w}' height='20' rx='4' fill='#fff' "
@@ -420,65 +407,69 @@ def map_svg():
                 f"stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3, s, fs, halo=False) + "</g>")
 
     grid = ''.join(f"<path d='{d}'/>" for d in [
-        'M 176 30 L 180 104', 'M 120 144 L 114 216', 'M 196 150 L 190 216',
-        'M 252 24 L 258 100', 'M 70 206 L 240 200', 'M 340 30 L 348 76'])
-    tip = on(W0, BEND, 1.0, -HW + 1)
-    px, R = tip[0], 24
-    py, ty = tip[1] - 56, tip[1]
+        'M 176 34 L 176 104', 'M 250 24 L 250 100', 'M 96 150 L 96 200', 'M 196 152 L 196 216',
+        'M 70 208 L 180 208', 'M 330 196 L 380 196'])
+    # pin: stands on the south side, tip on the clinic's door (south kerb zone)
+    ty, R = 196, 22
+    py = ty - 54
     k = (ty - py) / R
-    pin = (f"M {px:.1f} {ty:.1f} C {px - .38*R:.1f} {py + (k - .55)*R:.1f} {px - R:.1f} {py + .8*R:.1f} "
-           f"{px - R:.1f} {py:.1f} A {R} {R} 0 0 1 {px + R:.1f} {py:.1f} "
-           f"C {px + R:.1f} {py + .8*R:.1f} {px + .38*R:.1f} {py + (k - .55)*R:.1f} {px:.1f} {ty:.1f} Z")
+    pin = (f"M {XC} {ty} C {XC - .38*R:.1f} {py + (k - .55)*R:.1f} {XC - R} {py + .8*R:.1f} "
+           f"{XC - R} {py} A {R} {R} 0 0 1 {XC + R} {py} "
+           f"C {XC + R} {py + .8*R:.1f} {XC + .38*R:.1f} {py + (k - .55)*R:.1f} {XC} {ty} Z")
     dash = "fill='none' stroke-width='2.6' stroke-dasharray='8 6' stroke-linecap='round' stroke-linejoin='round'"
-    a1, a2 = on(W0, BEND, 0.05, 9.5), on(W0, BEND, 0.80, 9.5)
-    b1, b2 = on(BEND, E0, 0.96, 9.5), on(BEND, E0, 0.22, 9.5)
-    w0, w1 = on(BEND, E0, 0.16, -HW - 6), on(BEND, E0, 0.62, -HW - 6)
-    isr = on(BEND, E0, 0.76, HW)                            # ش الإسراء meets the main street here
+    yr = YS - 9.5                       # route dashes on the north half of the street
+
+    def arrow(x, y, d):                 # small white arrowhead pointing d = +1 (east) / -1 (west)
+        return f"<path d='M {x} {y - 4} L {x + 6*d} {y} L {x} {y + 4}' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/>"
 
     return (f"<svg viewBox='0 0 476 216' width='476' height='216' style='display:block'>"
             f"<rect width='476' height='216' fill='{BG}'/>"
             f"<g stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none'>{grid}</g>"
-            f"<rect x='60' y='178' width='40' height='22' rx='3' fill='#C4DDE1'/>"
-            # side roads: ش الزهراء (west), east road (Carrefour - mall), ش الإسراء
-            f"<path d='M {XL} 14 L {XL} {W0[1] - 16} Q {XL} {W0[1]} {XL + 14} {W0[1]}' stroke='#fff' stroke-width='18' fill='none'/>"
+            f"<rect x='60' y='176' width='36' height='20' rx='3' fill='#C4DDE1'/>"
+            # ش الزهراء: down from the Autostrad, curving into the street; east road; ش الإسراء
+            f"<path d='M {XL} 14 L {XL} {YS - 18} Q {XL} {YS} {XL + 18} {YS}' stroke='#fff' stroke-width='20' fill='none'/>"
             f"<path d='M {XR} -4 L {XR} 220' stroke='#fff' stroke-width='18'/>"
-            f"<path d='M {isr[0] - 6:.1f} 22 L {isr[0]:.1f} {isr[1]:.1f}' stroke='#fff' stroke-width='11'/>"
-            # Autostrad and the main street (teal)
+            f"<path d='M {XI} 26 L {XI} {YS - HW}' stroke='#fff' stroke-width='11'/>"
+            # Autostrad (teal, top left) and the main street
             f"<rect x='-4' y='0' width='214' height='20' fill='{T}'/>"
             + t(124, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False) +
-            f"<path d='M {W0[0] + 8} {W0[1]} L {BEND[0]} {BEND[1]} L {E0[0] + 12} {E0[1] + 4}' stroke='{T}' "
-            f"stroke-width='{2*HW}' fill='none' stroke-linejoin='round'/>"
-            + along(W0, BEND, 0.42, 'ش عبد الرسول') + along(BEND, E0, 0.60, 'ش عبد الرسول') +
-            # routes
-            f"<path d='M {XL} 26 L {XL} {W0[1] - 18}' stroke='{T}' {dash}/>"
-            f"<path d='M {XR} 30 L {XR} {E0[1] - 18}' stroke='{T}' {dash}/>"
-            f"<path d='M {a1[0]:.1f} {a1[1]:.1f} L {a2[0]:.1f} {a2[1]:.1f}' stroke='#fff' {dash}/>"
-            f"<path d='M {b1[0]:.1f} {b1[1]:.1f} L {b2[0]:.1f} {b2[1]:.1f}' stroke='#fff' {dash}/>"
-            f"<path d='M {w0[0]:.1f} {w0[1]:.1f} L {w1[0]:.1f} {w1[1]:.1f}' stroke='#9CC4CB' stroke-width='6' stroke-linecap='round'/>"
-            # west: Autostrad side
-            + t(88, 40, 'بنزينة')
-            + t(19, 60, 'التوحيد والنور', 11, rot=-90)
-            + box(19, 112, 34, 'مسجد', 11)
-            + t(63, 70, 'ش الزهراء', 12, rot=-90)
-            + box(128, 70, 84, 'مسجد الزهراء')
-            + t(126, 104, 'هايبر إلكتريك')
-            + t(96, 164, 'ماركت المصطفى') + t(150, 192, 'صيدلية سلام')
-            # north of the east part
-            + t(291, 116, 'ماركت الفتح')
-            + t(300, 92, 'أسواق عرفة')
-            + box(318, 48, 84, 'مسجد المعراج')
-            + t(346, 132, 'ماركت الربيع')
-            + t(356, 112, 'صيدلية')
-            + t(isr[0] - 14, 76, 'ش الإسراء', 12, rot=-86)
-            + t(426, 134, 'كنتاكي') + t(426, 150, 'ومؤمن')
-            # south of the east part
-            + t(258, 188, 'سور الجيش')
-            + t(338, 205, 'النصر للملابس', 12)
-            + pill(426, 13, 86, 'كارفور الدائري') + pill(428, 205, 64, 'مول 50', 12.5) +
-            # clinic, at the bend, south side
+            f"<rect x='{XL + 8}' y='{YS - HW}' width='{XR + 12 - XL - 8}' height='{2*HW}' fill='{T}'/>"
+            + t(168, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False)
+            + t(378, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False) +
+            # routes: from the Autostrad down ش الزهراء and east to the clinic; from Carrefour and
+            # from the mall along the east road, then west to the clinic
+            f"<path d='M {XL} 24 L {XL} {YS - 20}' stroke='{T}' {dash}/>"
+            f"<path d='M {XL + 16} {yr} L {XC - 14} {yr}' stroke='#fff' {dash}/>"
+            f"<path d='M {XR - 10} {yr} L {XC + 14} {yr}' stroke='#fff' {dash}/>"
+            + arrow(XC - 22, yr, 1) + arrow(XC + 22, yr, -1) +
+            f"<path d='M {XR} 30 L {XR} {YS - 18}' stroke='{T}' {dash}/>"
+            f"<path d='M {XR} 192 L {XR} {YS + 18}' stroke='{T}' {dash}/>"
+            # army wall, south side of the east part
+            f"<path d='M 318 {YS + HW + 7} L 398 {YS + HW + 7}' stroke='#9CC4CB' stroke-width='6' stroke-linecap='round'/>"
+            # west sheet
+            + t(19, 32, 'بنزينة', 11)
+            + t(19, 80, 'التوحيد والنور', 10.5, rot=-90)
+            + box(19, 124, 34, 'مسجد', 11)
+            + t(64, 62, 'ش الزهراء', 12, rot=-90)
+            + box(128, 62, 84, 'مسجد الزهراء')
+            + t(116, 106, 'عمارة هايبر إلكتريك', 11.5)
+            + t(82, 164, 'ماركت المصطفى') + t(144, 188, 'صيدلية سلام')
+            # east sheet, north side
+            + t(266, 109, 'ماركت الفتح')
+            + t(312, 86, 'أسواق عرفة')
+            + t(354, 109, 'ماركت الربيع')
+            + t(382, 86, 'صيدلية', 12)
+            + box(340, 48, 84, 'مسجد المعراج')
+            + t(420, 62, 'ش الإسراء', 11.5, rot=-90)
+            + t(430, 100, 'كنتاكي', 11.5) + t(430, 114, 'ومؤمن', 11.5)
+            # east sheet, south side
+            + t(358, 176, 'سور الجيش')
+            + t(424, 162, 'النصر', 11.5) + t(424, 176, 'للملابس', 11.5)
+            + pill(426, 12, 86, 'كارفور الدائري') + pill(428, 205, 64, 'مول 50', 12.5) +
+            # clinic
             f"<path d='{pin}' fill='{T}' stroke='#fff' stroke-width='2.6' stroke-linejoin='round'/>"
-            f"<image href='{MARK_W}' x='{px - 20:.1f}' y='{py - 20:.1f}' width='40' height='40'/>"
-            + t(px, ty + 20, 'عيادة زووم', 15, 800) +
+            f"<image href='{MARK_W}' x='{XC - 18}' y='{py - 18}' width='36' height='36'/>"
+            + t(232, 190, 'عيادة زووم', 15, 800) +
             f"</svg>")
 
 
