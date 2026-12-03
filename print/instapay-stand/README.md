@@ -2,9 +2,17 @@
 
 Inserto per l'espositore in acrilico con il QR InstaPay di Dr. Omar (`omaraboelyazeed250@instapay`). Prodotto da NovaVista Solutions.
 
-Versione: v9, consegnata il 12 ottobre 2026. Caricata in questo repository il 3 dicembre 2026.
+Versione attuale: **v10**, 3 dicembre 2026. La v9 (12 ottobre 2026) resta in `final/` ed è riproducibile dal commit `19fd81c`.
 
-In v9 la quarta icona del footer (THANK YOU FOR YOUR TRUST) è un cuore senza la mano. Lo storico completo, da v1 a v9, è nella sezione "CHANGES IN THIS VERSION" di `ZoomDental_InstaPayStand_A5_v9_COLOUR_SPEC.txt`.
+Modifiche della v10, chieste dal dottore:
+- ZOOM più grande del 9% e più marcato (contorno teal di 0,24 mm, perché Questrial non ha il bold); DENTAL CLINIC segue.
+- Testi accanto al QR più grandi del 12% e in Bold; footer più grande del 10–13% e in ExtraBold/Bold.
+- Riquadro IPA da 70,1 × 16,6 a 78,9 × 18,6 mm: la riga dell'indirizzo è alta 11,3 mm, così ci si può attaccare un'etichetta.
+- Nuovo blocco pagamento con carta: pill con i marchi Visa e Mastercard a sinistra del portafoglio, scritta "متاح الدفع بالفيزا والماستركارد / VISA & MASTERCARD ACCEPTED" a destra.
+
+Le modifiche stanno in `buildkit/v10.py` (fattori di corpo, pesi, riquadro IPA) e in `buildkit/build.py` (`ipa_svg`, `cards_svg`, `cards_text`, `text_divs`). `buildkit/v9_boxes.json` contiene le scatole dei testi della v9, usate per tenere gli allineamenti. I marchi delle carte sono in `buildkit/assets/cards/` (Visa da Simple Icons 16.39.0, con licenza e disclaimer); il simbolo Mastercard è disegnato con i colori ufficiali. Se la banca o il fornitore del POS danno i file ufficiali dei marchi, vanno sostituiti.
+
+Lo storico completo è nella sezione "CHANGES" di `ZoomDental_InstaPayStand_A5_v10_COLOUR_SPEC.txt`.
 
 ## Formato
 
@@ -86,8 +94,10 @@ python3 -m pip install playwright==1.63.0 pikepdf==10.16.0 segno==1.6.6 numpy==2
 python3 -m playwright install chromium
 
 cd print/instapay-stand/buildkit
-./export_all.sh ZoomDental_InstaPayStand_A5_v9
+./export_all.sh ZoomDental_InstaPayStand_A5_v10
 ```
+
+Per riottenere la v9: `git checkout 19fd81c -- .` in questa cartella, poi lo stesso comando con `_v9`.
 
 I quattro file finali escono in `buildkit/out/` in circa 10 secondi. `export_all.sh` fa questo:
 
@@ -139,7 +149,9 @@ Non servono per rigenerare la v9. Servono solo se cambiano un testo o un element
 | `trace.py`, `mk_halo.py`, `fit_hearts.py`, `fit_hearts4.py`, `fit_shadow.py` | producono `traced.json`, `ipn_halo.json`, `hearts2.json` e i valori delle ombre |
 | `cmp/make.py`, `cmp/template.html` | generano la pagina di confronto con il comp |
 
-## Tabella tipografica
+## Tabella tipografica (v9)
+
+La tabella vale per la v9. Per la v10 moltiplica i corpi per i fattori in `buildkit/v10.py`; la tabella v10 riassunta è in `ZoomDental_InstaPayStand_A5_v10_COLOUR_SPEC.txt`, sezione TYPOGRAPHY AS PRINTED.
 
 Corpo e tracking sono convertiti dalla griglia del comp con 1 px = 148/1054 mm. Il tracking è il `letter-spacing` applicato in Chromium; le righe arabe non ne hanno, perché spezzerebbe le legature.
 

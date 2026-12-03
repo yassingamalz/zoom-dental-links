@@ -281,12 +281,52 @@ def qr_svg():
 
 
 def ipa_svg():
+    """v10: box enlarged (79 x 18.6 mm, was 70.1 x 16.6) so a label can be stuck over the IPA row."""
+    import v10
+    B = v10.IPA_BOX; x, y, w, h = B['x'], B['y'], B['w'], B['h']
+    div_y = y + 80                 # IPA row 80 px tall (11.3 mm), "Powered by" row below
+    cy = y + 40
     o = []
-    o.append(f'<rect x="278.9" y="992.9" width="499.2" height="118.2" rx="16" fill="#FFFFFF" stroke="{PURP}" stroke-width="1.9"/>')
-    o.append(f'<circle cx="318.6" cy="1027.6" r="21.6" fill="{PURP}"/>')
-    o.append('<circle cx="318.4" cy="1021.4" r="4.3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
-    o.append('<path d="M309.8,1040.4 V1037.6 A5,5 0 0 1 314.8,1032.6 H322.2 A5,5 0 0 1 327.2,1037.6 V1040.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    o.append('<rect x="299" y="1058.9" width="450" height="1.5" fill="#C3B6D2"/>')
+    o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{B["r"]}" fill="#FFFFFF" stroke="{PURP}" stroke-width="2.2"/>')
+    cx = x + 46 + v10.IPA_SHIFT
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="23.5" fill="{PURP}"/>')
+    o.append(f'<circle cx="{cx - 0.2}" cy="{cy - 6.7}" r="4.7" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>')
+    o.append(f'<path d="M{cx - 9.4},{cy + 13.6} V{cy + 10.6} A5.4,5.4 0 0 1 {cx - 4},{cy + 5.2} H{cx + 4} A5.4,5.4 0 0 1 {cx + 9.4},{cy + 10.6} V{cy + 13.6}" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(f'<rect x="{x + 22}" y="{div_y}" width="{w - 44}" height="1.6" fill="#C3B6D2"/>')
+    return '\n'.join(o)
+
+
+def cards_svg():
+    """v10: card payments. White pill with the Visa and Mastercard marks on the teal band,
+    left of the wallet; mirrored by the bilingual line on the right (text_divs)."""
+    import re
+    visa = re.search(r' d="([^"]+)"', open('assets/cards/visa_simpleicons.svg').read()).group(1)
+    o = []
+    px, py, pw, ph = 130.0, 1206.0, 216.0, 54.0
+    o.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="#FFFFFF"/>')
+    # Visa wordmark: path box 24 x 7.5 units (y 8.26-15.76); 90 px wide
+    s = 90 / 24
+    vx, vy = px + 22, py + ph / 2 - (8.262 + 15.758) / 2 * s
+    o.append(f'<g transform="translate({vx:.2f},{vy:.2f}) scale({s:.4f})"><path d="{visa}" fill="#1434CB"/></g>')
+    o.append(f'<rect x="{px + 125}" y="{py + 12}" width="1.4" height="{ph - 24}" fill="#C9CED6"/>')
+    # Mastercard symbol: two circles, centre spacing 0.618 D (brand proportions), overlap in #FF5F00
+    r = 15.5; d = 0.618 * 2 * r
+    mx = px + 125 + (pw - 125) / 2 + 2; my = py + ph / 2
+    c1, c2 = mx - d / 2, mx + d / 2
+    o.append(f'<defs><clipPath id="mcL"><circle cx="{c1:.2f}" cy="{my}" r="{r}"/></clipPath></defs>')
+    o.append(f'<circle cx="{c1:.2f}" cy="{my}" r="{r}" fill="#EB001B"/>')
+    o.append(f'<circle cx="{c2:.2f}" cy="{my}" r="{r}" fill="#F79E1B"/>')
+    o.append(f'<circle cx="{c2:.2f}" cy="{my}" r="{r}" fill="#FF5F00" clip-path="url(#mcL)"/>')
+    return '\n'.join(o)
+
+
+def cards_text():
+    o = []
+    cx = 1054 - 238        # mirror of the pill centre (238) about the logo axis
+    o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:1213px;transform:translateX(-50%);'
+             f"font-family:'Cairo';font-weight:800;font-size:21.5px;color:#FFFFFF;direction:rtl;\">متاح الدفع بالفيزا والماستركارد</div>")
+    o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:1245px;transform:translateX(-50%);'
+             f"font-family:'Manrope';font-weight:700;font-size:16px;letter-spacing:0.8px;color:#FFFFFF;\">VISA &amp; MASTERCARD ACCEPTED</div>")
     return '\n'.join(o)
 
 
@@ -343,28 +383,44 @@ def grad_text():
 
 
 def text_divs():
+    import v10
     o = []
     for k, it in items.items():
-        if k == 'ipa_ref':
-            continue
         _, t, fam, w, ital, box, mode, al, lang, col = it
-        p = P[k]
-        style = (f"left:{p['left']:.2f}px;top:{p['top']:.2f}px;font-family:'{fam}';font-weight:{w};"
-                 f"font-style:{'italic' if ital else 'normal'};font-size:{p['size']:.3f}px;"
-                 f"letter-spacing:{p['ls']:.3f}px;direction:{'rtl' if lang == 'ar' else 'ltr'};")
         if isinstance(col, list):
             continue          # gradient lines are SVG text, see grad_text()
-        style += f'color:{col};'
-        if k == 'dental':   # comp stems ~2.5 px, Questrial alone ~1.75 px: add an outline in the same teal
-            style += f'-webkit-text-stroke:0.3px {col};'
-        if k == 'lb3':
-            pass
-        o.append(f'<div class="t" lang="{lang}" style="{style}">{t}</div>')
-    # IPA (placeholder) at the comp's size and left edge
-    p = P['ipa_ref']
-    o.append(f"<div class=\"t\" lang=\"en\" style=\"left:{p['left']:.2f}px;top:{p['top']:.2f}px;font-family:'Manrope';"
-             f"font-weight:500;font-size:{p['size']:.3f}px;color:{BLK};\">{IPA_TEXT}</div>")
+        p = P[k]
+        if k == 'ipa_ref':
+            t, fam, w, col = IPA_TEXT, 'Manrope', 500, BLK
+        f, nw, stroke = v10.TEXT.get(k, (1.0, None, None))
+        w = nw or w
+        size = p['size'] * f
+        bl, bt, bw, bh = v10.BOX[k]
+        top = p['top'] + (p['size'] - size) / 2 + v10.DY.get(k, 0)
+        if k in v10.CENTRE_ON_LOGO:
+            al = 'c'; ax = 527.0
+        elif al == 'r':
+            ax = p['left'] + bw
+        elif al == 'c':
+            ax = p['left'] + bw / 2
+        else:
+            ax = p['left']
+        if k == 'ipa_ref':
+            ax = v10.IPA_BOX['x'] + 92 + v10.IPA_SHIFT
+        if k == 'powered':
+            ax = v10.IPA_BOX['x'] + 92 + v10.POWERED_SHIFT
+        tx = {'l': '0', 'r': '-100%', 'c': '-50%'}[al]
+        style = (f"left:{ax:.2f}px;top:{top:.2f}px;transform:translateX({tx});font-family:'{fam}';font-weight:{w};"
+                 f"font-style:{'italic' if ital else 'normal'};font-size:{size:.3f}px;"
+                 f"letter-spacing:{p['ls'] * f:.3f}px;direction:{'rtl' if lang == 'ar' else 'ltr'};color:{col};")
+        if stroke:
+            style += f'-webkit-text-stroke:{stroke}px {col};paint-order:stroke fill;'
+        o.append(f'<div class="t" data-k="{k}" lang="{lang}" style="{style}">{t}</div>')
     return '\n'.join(o)
+
+
+import v10 as _v10
+WM = _v10.WORDMARK
 
 
 def build(bleed_mm=0.0):
@@ -394,12 +450,13 @@ img{{display:block}}
 <div class="disc" style="left:442.2px;top:343.8px;width:160.2px;height:173px;box-shadow:0 6.3px 15.7px rgba(0,0,0,.31)"></div>
 <div style="position:absolute;left:331px;top:578px;width:385px;height:396px;border-radius:47px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.11)"></div>
 <div class="disc" style="left:446px;top:1133.7px;width:160.4px;height:162.6px;box-shadow:0 3.7px 12.9px rgba(0,0,0,.38)"></div>
-{svg(phone_svg() + wallet_svg() + footer_svg() + ipa_svg() +
+{svg(phone_svg() + wallet_svg() + footer_svg() + ipa_svg() + cards_svg() +
      f'<path d="M378.5,584.5H703.5A40,40 0 0 1 709.5,590.5" fill="none"/>' +
      f'<rect x="343.5" y="590.5" width="360.5" height="371.5" rx="34.5" fill="#FFFFFF" stroke="{PURP}" stroke-width="11"/>' + qr)}
 <img src="{ipn}" style="position:absolute;left:482.75px;top:756.18px;width:82px;height:{82 * 139 / 284:.2f}px">
-<img src="{wm}" style="position:absolute;left:505px;top:{1083 - 168 * 88 / 719 / 2:.2f}px;width:168px;height:{168 * 88 / 719:.2f}px">
+<img src="{wm}" style="position:absolute;left:{WM[0]:.2f}px;top:{WM[1] - WM[2] * 88 / 719 / 2:.2f}px;width:{WM[2]:.2f}px;height:{WM[2] * 88 / 719:.2f}px">
 {text_divs()}
+{cards_text()}
 {svg(grad_text())}
 </div></div></div></body></html>"""
     return html, (n, m)
