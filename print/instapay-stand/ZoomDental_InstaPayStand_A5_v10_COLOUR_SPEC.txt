@@ -83,9 +83,9 @@ English body             Manrope Bold / ExtraBold       9.6 - 9.8 pt
 Arabic body              Cairo Bold / ExtraBold         8.7 - 9.4 pt
 IPA line                 Manrope SemiBold                  10.5 pt
 Powered by               Manrope SemiBold                   9.2 pt
-Card line, Arabic        Cairo ExtraBold                   10.3 pt, white
-Card line, English       Manrope ExtraBold, tracked         7.2 pt, white
-"mastercard" in pill     Manrope ExtraBold                  7.6 pt, K100
+Card line, Arabic        Cairo ExtraBold                   10.7 pt, white
+Card line, English       Manrope ExtraBold, tracked         6.6 pt, white
+"mastercard" in pill     Manrope ExtraBold                  7.2 pt, K100
 Footer Arabic x8         Cairo ExtraBold                8.4 - 10.2 pt
 Footer English x8        Manrope Bold, tracked              6.6 pt
 
@@ -144,10 +144,15 @@ CHANGES IN THIS VERSION (v9 -> v10), requested by the doctor
   11.3 mm tall, so a label can be stuck over it if the address changes.
   IPA line 9.7 -> 10.5 pt SemiBold; Powered by 8.3 -> 9.2 pt SemiBold;
   InstaPay wordmark 10% bigger.
-- New: card payments, stated plainly. White pill (47 x 8.4 mm) on the
-  teal band left of the wallet: Visa wordmark | Mastercard symbol + the
-  word "mastercard". On the right, mirrored about the logo axis:
-  "نقبل الدفع بالفيزا والماستركارد" (10.3 pt) / WE ACCEPT VISA & MASTERCARD (7.2 pt).
+- New: card payments, stated plainly, in one row between the wallet and
+  the footer. Left: white pill 45.2 x 7.9 mm on the left margin (88 px,
+  same as the English headlines): Visa wordmark | Mastercard symbol + the
+  word "mastercard". Right: "نقبل فيزا وماستركارد" (10.7 pt) over
+  WE ACCEPT VISA & MASTERCARD (6.6 pt), centred together, right edge on
+  the right margin (935 px, same as the Arabic headlines). Pill and text
+  share one centre line (y 1240) and the same height.
+- Footer (icons, dividers, text) moved down 2.0 mm to give that row room;
+  the last footer line still clears the trim by 4.9 mm.
 - Headlines (EASY PAYMENT WITH INSTAPAY / ادفع بسهولة عبر إنستاباي),
   QR, logo mark, illustrations: unchanged.
 

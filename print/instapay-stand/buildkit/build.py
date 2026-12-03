@@ -296,38 +296,48 @@ def ipa_svg():
     return '\n'.join(o)
 
 
+CARD_CY = 1240.0      # shared centre line of the card pill and the card text
+FOOTER_DY = 14.0     # footer moved down to give the card row room (bottom text still 5 mm from trim)
+
+
 def cards_svg():
-    """v10.1: card payments, said plainly. White pill on the teal band left of the wallet:
-    Visa wordmark | Mastercard symbol + the word "mastercard". Mirrored on the right by the
-    bilingual line (cards_text)."""
+    """Card payments. Left: white pill on the layout's left margin (x 88), Visa | Mastercard
+    symbol + word. Right: bilingual line centred on the mirror axis, inside the right margin
+    (x 935). Both share one centre line and the same height, clear of the wallet disc."""
     import re
     visa = re.search(r' d="([^"]+)"', open('assets/cards/visa_simpleicons.svg').read()).group(1)
     o = []
-    px, py, pw, ph = 78.0, 1203.0, 334.0, 60.0
+    ph = 56.0; px, pw = 88.0, 322.0; py = CARD_CY - ph / 2
     o.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="#FFFFFF"/>')
-    s = 96 / 24
-    vx, vy = px + 26, py + ph / 2 - (8.262 + 15.758) / 2 * s
+    s = 86 / 24
+    vx, vy = px + 24, CARD_CY - (8.262 + 15.758) / 2 * s
     o.append(f'<g transform="translate({vx:.2f},{vy:.2f}) scale({s:.4f})"><path d="{visa}" fill="#1434CB"/></g>')
-    o.append(f'<rect x="{px + 138}" y="{py + 13}" width="1.6" height="{ph - 26}" fill="#C9CED6"/>')
+    dx = px + 24 + 86 + 18
+    o.append(f'<rect x="{dx}" y="{py + 13}" width="1.6" height="{ph - 26}" fill="#C9CED6"/>')
     r = 15.5; d = 0.618 * 2 * r
-    c1 = px + 160 + r; c2 = c1 + d; my = py + ph / 2
+    c1 = dx + 1.6 + 18 + r; c2 = c1 + d; my = CARD_CY
     o.append(f'<defs><clipPath id="mcL"><circle cx="{c1:.2f}" cy="{my}" r="{r}"/></clipPath></defs>')
     o.append(f'<circle cx="{c1:.2f}" cy="{my}" r="{r}" fill="#EB001B"/>')
     o.append(f'<circle cx="{c2:.2f}" cy="{my}" r="{r}" fill="#F79E1B"/>')
     o.append(f'<circle cx="{c2:.2f}" cy="{my}" r="{r}" fill="#FF5F00" clip-path="url(#mcL)"/>')
+    global _MC_X
+    _MC_X = c2 + r + 7
     return '\n'.join(o)
 
 
+_MC_X = 0
+
+
 def cards_text():
+    cards_svg()
     o = []
-    # "mastercard" word inside the pill, after the symbol
-    o.append(f'<div class="t" data-k="card_mc" lang="en" style="left:{78 + 160 + 15.5 + 0.618 * 31 + 15.5 + 7}px;top:{1203 + 30 - 9.5}px;'
-             f"font-family:'Manrope';font-weight:800;font-size:19px;letter-spacing:-0.3px;color:#231F20;\">mastercard</div>")
-    cx = 1054 - 245        # mirror of the pill centre (245) about the logo axis
-    o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:1204px;transform:translateX(-50%);'
-             f"font-family:'Cairo';font-weight:800;font-size:26px;color:#FFFFFF;direction:rtl;\">نقبل الدفع بالفيزا والماستركارد</div>")
-    o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:1243px;transform:translateX(-50%);'
-             f"font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:0.6px;color:#FFFFFF;\">WE ACCEPT VISA &amp; MASTERCARD</div>")
+    o.append(f'<div class="t" data-k="card_mc" lang="en" style="left:{_MC_X:.2f}px;top:{CARD_CY - 9}px;'
+             f"font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:-0.3px;color:#231F20;\">mastercard</div>")
+    cx = 796.0          # centre of the right block: right edge of the longer line sits on the 935 margin
+    o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:{CARD_CY - 28.5}px;transform:translateX(-50%);'
+             f"font-family:'Cairo';font-weight:800;font-size:27px;color:#FFFFFF;direction:rtl;\">نقبل فيزا وماستركارد</div>")
+    o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:{CARD_CY + 9}px;transform:translateX(-50%);'
+             f"font-family:'Manrope';font-weight:800;font-size:16.5px;letter-spacing:0.6px;color:#FFFFFF;\">WE ACCEPT VISA &amp; MASTERCARD</div>")
     return '\n'.join(o)
 
 
@@ -397,7 +407,7 @@ def text_divs():
         w = nw or w
         size = p['size'] * f
         bl, bt, bw, bh = v10.BOX[k]
-        top = p['top'] + (p['size'] - size) / 2 + v10.DY.get(k, 0)
+        top = p['top'] + (p['size'] - size) / 2 + v10.DY.get(k, 0) + (FOOTER_DY if k[0] in 'fe' and k[1].isdigit() else 0)
         if k in v10.CENTRE_ON_LOGO:
             al = 'c'; ax = 527.0
         elif al == 'r':
@@ -451,7 +461,7 @@ img{{display:block}}
 <div class="disc" style="left:442.2px;top:343.8px;width:160.2px;height:173px;box-shadow:0 6.3px 15.7px rgba(0,0,0,.31)"></div>
 <div style="position:absolute;left:331px;top:578px;width:385px;height:396px;border-radius:47px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.11)"></div>
 <div class="disc" style="left:446px;top:1133.7px;width:160.4px;height:162.6px;box-shadow:0 3.7px 12.9px rgba(0,0,0,.38)"></div>
-{svg(phone_svg() + wallet_svg() + footer_svg() + ipa_svg() + cards_svg() +
+{svg(phone_svg() + wallet_svg() + f'<g transform="translate(0,{FOOTER_DY})">' + footer_svg() + '</g>' + ipa_svg() + cards_svg() +
      f'<path d="M378.5,584.5H703.5A40,40 0 0 1 709.5,590.5" fill="none"/>' +
      f'<rect x="343.5" y="590.5" width="360.5" height="371.5" rx="34.5" fill="#FFFFFF" stroke="{PURP}" stroke-width="11"/>' + qr)}
 <img src="{ipn}" style="position:absolute;left:482.75px;top:756.18px;width:82px;height:{82 * 139 / 284:.2f}px">
