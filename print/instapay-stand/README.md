@@ -8,7 +8,7 @@ Modifiche della v10, chieste dal dottore:
 - ZOOM più grande del 9% e più marcato (contorno teal di 0,24 mm, perché Questrial non ha il bold); DENTAL CLINIC segue.
 - Testi accanto al QR più grandi del 12% e in Bold; footer più grande del 10–13% e in ExtraBold/Bold.
 - Riquadro IPA da 70,1 × 16,6 a 78,9 × 18,6 mm: la riga dell'indirizzo è alta 11,3 mm, così ci si può attaccare un'etichetta.
-- Nuovo blocco pagamento con carta: pill con i marchi Visa e Mastercard a sinistra del portafoglio, scritta "متاح الدفع بالفيزا والماستركارد / VISA & MASTERCARD ACCEPTED" a destra.
+- Nuovo blocco pagamento con carta: pill con i marchi Visa e Mastercard a sinistra del portafoglio, con la parola "mastercard" accanto al simbolo; a destra, in grande, "نقبل الدفع بالفيزا والماستركارد / WE ACCEPT VISA & MASTERCARD".
 
 Le modifiche stanno in `buildkit/v10.py` (fattori di corpo, pesi, riquadro IPA) e in `buildkit/build.py` (`ipa_svg`, `cards_svg`, `cards_text`, `text_divs`). `buildkit/v9_boxes.json` contiene le scatole dei testi della v9, usate per tenere gli allineamenti. I marchi delle carte sono in `buildkit/assets/cards/` (Visa da Simple Icons 16.39.0, con licenza e disclaimer); il simbolo Mastercard è disegnato con i colori ufficiali. Se la banca o il fornitore del POS danno i file ufficiali dei marchi, vanno sostituiti.
 

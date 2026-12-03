@@ -297,22 +297,20 @@ def ipa_svg():
 
 
 def cards_svg():
-    """v10: card payments. White pill with the Visa and Mastercard marks on the teal band,
-    left of the wallet; mirrored by the bilingual line on the right (text_divs)."""
+    """v10.1: card payments, said plainly. White pill on the teal band left of the wallet:
+    Visa wordmark | Mastercard symbol + the word "mastercard". Mirrored on the right by the
+    bilingual line (cards_text)."""
     import re
     visa = re.search(r' d="([^"]+)"', open('assets/cards/visa_simpleicons.svg').read()).group(1)
     o = []
-    px, py, pw, ph = 130.0, 1206.0, 216.0, 54.0
+    px, py, pw, ph = 78.0, 1203.0, 334.0, 60.0
     o.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="#FFFFFF"/>')
-    # Visa wordmark: path box 24 x 7.5 units (y 8.26-15.76); 90 px wide
-    s = 90 / 24
-    vx, vy = px + 22, py + ph / 2 - (8.262 + 15.758) / 2 * s
+    s = 96 / 24
+    vx, vy = px + 26, py + ph / 2 - (8.262 + 15.758) / 2 * s
     o.append(f'<g transform="translate({vx:.2f},{vy:.2f}) scale({s:.4f})"><path d="{visa}" fill="#1434CB"/></g>')
-    o.append(f'<rect x="{px + 125}" y="{py + 12}" width="1.4" height="{ph - 24}" fill="#C9CED6"/>')
-    # Mastercard symbol: two circles, centre spacing 0.618 D (brand proportions), overlap in #FF5F00
+    o.append(f'<rect x="{px + 138}" y="{py + 13}" width="1.6" height="{ph - 26}" fill="#C9CED6"/>')
     r = 15.5; d = 0.618 * 2 * r
-    mx = px + 125 + (pw - 125) / 2 + 2; my = py + ph / 2
-    c1, c2 = mx - d / 2, mx + d / 2
+    c1 = px + 160 + r; c2 = c1 + d; my = py + ph / 2
     o.append(f'<defs><clipPath id="mcL"><circle cx="{c1:.2f}" cy="{my}" r="{r}"/></clipPath></defs>')
     o.append(f'<circle cx="{c1:.2f}" cy="{my}" r="{r}" fill="#EB001B"/>')
     o.append(f'<circle cx="{c2:.2f}" cy="{my}" r="{r}" fill="#F79E1B"/>')
@@ -322,11 +320,14 @@ def cards_svg():
 
 def cards_text():
     o = []
-    cx = 1054 - 238        # mirror of the pill centre (238) about the logo axis
-    o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:1213px;transform:translateX(-50%);'
-             f"font-family:'Cairo';font-weight:800;font-size:21.5px;color:#FFFFFF;direction:rtl;\">متاح الدفع بالفيزا والماستركارد</div>")
-    o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:1245px;transform:translateX(-50%);'
-             f"font-family:'Manrope';font-weight:700;font-size:16px;letter-spacing:0.8px;color:#FFFFFF;\">VISA &amp; MASTERCARD ACCEPTED</div>")
+    # "mastercard" word inside the pill, after the symbol
+    o.append(f'<div class="t" data-k="card_mc" lang="en" style="left:{78 + 160 + 15.5 + 0.618 * 31 + 15.5 + 7}px;top:{1203 + 30 - 9.5}px;'
+             f"font-family:'Manrope';font-weight:800;font-size:19px;letter-spacing:-0.3px;color:#231F20;\">mastercard</div>")
+    cx = 1054 - 245        # mirror of the pill centre (245) about the logo axis
+    o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:1204px;transform:translateX(-50%);'
+             f"font-family:'Cairo';font-weight:800;font-size:26px;color:#FFFFFF;direction:rtl;\">نقبل الدفع بالفيزا والماستركارد</div>")
+    o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:1243px;transform:translateX(-50%);'
+             f"font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:0.6px;color:#FFFFFF;\">WE ACCEPT VISA &amp; MASTERCARD</div>")
     return '\n'.join(o)
 
 

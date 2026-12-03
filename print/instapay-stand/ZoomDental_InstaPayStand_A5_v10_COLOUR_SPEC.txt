@@ -83,8 +83,9 @@ English body             Manrope Bold / ExtraBold       9.6 - 9.8 pt
 Arabic body              Cairo Bold / ExtraBold         8.7 - 9.4 pt
 IPA line                 Manrope SemiBold                  10.5 pt
 Powered by               Manrope SemiBold                   9.2 pt
-Card line, Arabic        Cairo ExtraBold                    8.6 pt, white
-Card line, English       Manrope Bold, tracked              6.4 pt, white
+Card line, Arabic        Cairo ExtraBold                   10.3 pt, white
+Card line, English       Manrope ExtraBold, tracked         7.2 pt, white
+"mastercard" in pill     Manrope ExtraBold                  7.6 pt, K100
 Footer Arabic x8         Cairo ExtraBold                8.4 - 10.2 pt
 Footer English x8        Manrope Bold, tracked              6.6 pt
 
@@ -143,9 +144,10 @@ CHANGES IN THIS VERSION (v9 -> v10), requested by the doctor
   11.3 mm tall, so a label can be stuck over it if the address changes.
   IPA line 9.7 -> 10.5 pt SemiBold; Powered by 8.3 -> 9.2 pt SemiBold;
   InstaPay wordmark 10% bigger.
-- New: card payments. White pill with the Visa and Mastercard marks on
-  the teal band left of the wallet; on the right, mirrored about the
-  logo axis: "متاح الدفع بالفيزا والماستركارد" / VISA & MASTERCARD ACCEPTED.
+- New: card payments, stated plainly. White pill (47 x 8.4 mm) on the
+  teal band left of the wallet: Visa wordmark | Mastercard symbol + the
+  word "mastercard". On the right, mirrored about the logo axis:
+  "نقبل الدفع بالفيزا والماستركارد" (10.3 pt) / WE ACCEPT VISA & MASTERCARD (7.2 pt).
 - Headlines (EASY PAYMENT WITH INSTAPAY / ادفع بسهولة عبر إنستاباي),
   QR, logo mark, illustrations: unchanged.
 
