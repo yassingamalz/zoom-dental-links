@@ -8,17 +8,17 @@ Everything here rebuilds from source with one command.
 | Side | Version | Status |
 |---|---|---|
 | Front | v7 | **Press-ready.** ZOOM bolder, DENTAL CLINIC darker and bolder, services bolder; doctors' 12-line services list (7.0 pt), social row (Instagram, Facebook, TikTok, @handle) |
-| Back | v17 / v17-white | **Proof only.** Honeycomb gallery; route map: Google Maps geometry + every landmark from the hand sketch, original map style, labels enlarged and de-overlapped; Google Maps QR in; honeycomb photos still to confirm |
+| Back | v18 / v18-white | **Proof only.** Honeycomb gallery; route map: Google Maps geometry + every landmark from the hand sketch, original map style, labels enlarged and de-overlapped; Google Maps QR in; honeycomb photos still to confirm |
 
-Final files: `release/front-v7_back-v17/` (previous: `release/front-v7_back-v16/`, `release/front-v7_back-v15/`, `release/front-v7_back-v14/`, `release/front-v6_back-v14/`, `release/front-v6_back-v13/`, `release/front-v6_back-v12/`, `release/front-v6_back-v11/`, `release/front-v6_back-v10/`, `release/front-v6_back-v9/`, `release/front-v6_back-v8/`, `release/front-v6_back-v7/`, `release/front-v6_back-v6/`, `release/front-v6_back-v5/`, `release/front-v5_back-v4/`)
+Final files: `release/front-v7_back-v18/` (previous: `release/front-v7_back-v17/`, `release/front-v7_back-v16/`, `release/front-v7_back-v15/`, `release/front-v7_back-v14/`, `release/front-v6_back-v14/`, `release/front-v6_back-v13/`, `release/front-v6_back-v12/`, `release/front-v6_back-v11/`, `release/front-v6_back-v10/`, `release/front-v6_back-v9/`, `release/front-v6_back-v8/`, `release/front-v6_back-v7/`, `release/front-v6_back-v6/`, `release/front-v6_back-v5/`, `release/front-v5_back-v4/`)
 
 | File | Use |
 |---|---|
 | `ZoomDental_Flyer_A5_v7_PRESS_cropmarks_CMYK.pdf` | front, send to the printer |
 | `ZoomDental_Flyer_A5_v7_bleed_CMYK.pdf` | front, bleed only |
 | `ZoomDental_Flyer_A5_v7_plain.pdf` / `_300dpi.png` | front, screen proof |
-| `ZoomDental_Flyer_A5_BACK_v17_PROOF.pdf`, `..._v17-white_PROOF.pdf` / `_300dpi.png` | back, two honeycomb variants, approval proof |
-| `Zoom_Dental_Flyer_A5_Front_Back_v7_v17.pdf`, `..._v7_v17-white.pdf` | both sides, for WhatsApp approval |
+| `ZoomDental_Flyer_A5_BACK_v18_PROOF.pdf`, `..._v18-white_PROOF.pdf` / `_300dpi.png` | back, two honeycomb variants, approval proof |
+| `Zoom_Dental_Flyer_A5_Front_Back_v7_v18.pdf`, `..._v7_v18-white.pdf` | both sides, for WhatsApp approval |
 | `COLOUR_SPEC_v7.txt` | printer spec and change log |
 
 ## Layout
@@ -115,3 +115,4 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v7_back-v15` | v7 | v15, v15-white | real clinic photos in the honeycomb, entrance in the centre, reception twice |
 | `flyer-a5/front-v7_back-v16` | v7 | v16, v16-white | map redrawn exactly from the doctors' new sketch (Dec 2026) |
 | `flyer-a5/front-v7_back-v17` | v7 | v17, v17-white | map: traffic arrows exactly as in the sketch |
+| `flyer-a5/front-v7_back-v18` | v7 | v18, v18-white | map: all roads teal and joined; route arrows towards the clinic |

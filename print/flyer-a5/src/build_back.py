@@ -390,7 +390,7 @@ def map_svg():
     XL, XR = 44, 456                    # ش الزهراء (west road) and the east road, centre lines
     YS, HW = 131, 13                    # main street centre line and half width
     XC = 286                            # the clinic, south side (sketch x 735)
-    XI = 405                            # ش الإسراء meets the street (sketch x 1010)
+    XI = 392                            # ش الإسراء meets the street (sketch x 1010)
 
     def t(x, y, s, fs=12.5, w=700, col=None, rot=0.0, halo=True):
         r = f" transform='rotate({rot:.1f} {x:.1f} {y:.1f})'" if rot else ''
@@ -424,49 +424,47 @@ def map_svg():
         import math
         tx, ty = (x1 - cx, y1 - cy) if cx is not None else (x1 - x0, y1 - y0)
         L = math.hypot(tx, ty); ux, uy = tx / L, ty / L
-        body = (f"M {x0} {y0} Q {cx} {cy} {x1} {y1}" if cx is not None else f"M {x0} {y0} L {x1} {y1}")
+        body = (f"M {x0:.1f} {y0:.1f} Q {cx} {cy} {x1:.1f} {y1:.1f}" if cx is not None else f"M {x0:.1f} {y0:.1f} L {x1:.1f} {y1:.1f}")
         hx = (f"M {x1 - ux*h - uy*h*0.85:.1f} {y1 - uy*h + ux*h*0.85:.1f} L {x1} {y1} "
               f"L {x1 - ux*h + uy*h*0.85:.1f} {y1 - uy*h - ux*h*0.85:.1f}")
         return (f"<path d='{body} {hx}' fill='none' stroke='{col}' stroke-width='{w}' "
                 f"stroke-linecap='round' stroke-linejoin='round'/>")
 
-    def arrows():
-        W, yn, ys = '#fff', YS - 8.5, YS + 6     # north / south half of ش عبد الرسول
-        out = [
-            # Autostrad, two-way, at both ends of its name
-            arr(64, 10, 50, 10, W), arr(64, 10, 78, 10, W), arr(184, 10, 170, 10, W), arr(184, 10, 198, 10, W),
-            # ش الزهراء, two-way: down on the west lane, up on the east lane; at the bottom one
-            # arrow turns into ش عبد الرسول and one comes up out of it
-            arr(39, 30, 39, 48, T), arr(49, 72, 49, 54, T), arr(39, 82, 39, 100, T),
-            arr(40, 106, 56, YS - 4, T, 40, YS - 6), arr(58, YS + 9, 50, 104, T, 50, YS + 8),
-            # ش عبد الرسول, west part: two-way, westbound on the north half, eastbound on the south half
-            arr(118, yn, 100, yn, W), arr(178, yn, 160, yn, W), arr(240, yn, 222, yn, W),
-            arr(70, ys, 88, ys, W), arr(222, ys, 240, ys, W),
-            # ش عبد الرسول, east part: one-way, westbound
-            arr(344, yn, 326, yn, W), arr(394, yn, 376, yn, W), arr(440, yn, 422, yn, W),
-            # into the clinic: down from the street on the west side, and turning down-left on the east side
-            arr(260, YS + HW + 3, 260, YS + HW + 19, T), arr(322, YS + HW + 2, 306, YS + HW + 22, T, 322, YS + HW + 16),
-            # ش الإسراء: down into the street
-            arr(XI, 84, XI, 106, T),
-            # east road: down from كارفور الدائري and turning left into the street
-            arr(451, 34, 451, 54, T), arr(451, 96, 438, 114, T, 451, 113),
-            # east road: up from the mall and turning left into the street
-            arr(461, 194, 461, 176, T), arr(461, 168, 448, 150, T, 461, 150),
-        ]
+    def chain(pts, step=21, seg=11):
+        """White route arrows along a polyline, every `step` px, each pointing along the route."""
+        import math
+        out, carry = [], step * 0.5
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+            d = carry
+            while d + seg <= L:
+                out.append(arr(x0 + ux*d, y0 + uy*d, x0 + ux*(d + seg), y0 + uy*(d + seg), '#fff', w=2.1, h=3.4))
+                d += step
+            carry = d - L
         return ''.join(out)
+
+    def arrows():
+        """How to reach the clinic: from the Autostrad down ش الزهراء then east along ش عبد الرسول;
+        from كارفور الدائري down the east road, from مول 50 up the east road, and down ش الإسراء,
+        then west along ش عبد الرسول. All arrows point towards the clinic, white on the teal roads."""
+        yn = YS - 8.5                              # north half of ش عبد الرسول (names sit on the south half)
+        return (chain([(XL, 18), (XL, YS - 20)]) + chain([(XL + 20, yn), (XC - 26, yn)])
+                + chain([(XR - 4, 26), (XR - 4, YS - 20)]) + chain([(XR + 4, 194), (XR + 4, YS + 18)], step=19)
+                + chain([(XR - 16, yn), (XC + 26, yn)]) + chain([(XI, 90), (XI, YS - 18)], step=19))
 
     return (f"<svg viewBox='0 0 476 216' width='476' height='216' style='display:block'>"
             f"<rect width='476' height='216' fill='{BG}'/>"
             f"<g stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none'>{grid}</g>"
             f"<rect x='60' y='176' width='36' height='20' rx='3' fill='#C4DDE1'/>"
-            # ش الزهراء: down from the Autostrad, curving into the street; east road; ش الإسراء
-            f"<path d='M {XL} 14 L {XL} {YS - 18} Q {XL} {YS} {XL + 18} {YS}' stroke='#fff' stroke-width='22' fill='none'/>"
-            f"<path d='M {XR} -4 L {XR} 220' stroke='#fff' stroke-width='18'/>"
-            f"<path d='M {XI} 26 L {XI} {YS - HW}' stroke='#fff' stroke-width='11'/>"
             # Autostrad (teal, top left) and the main street
             f"<rect x='-4' y='0' width='214' height='20' fill='{T}'/>"
             + t(124, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False) +
-            f"<rect x='{XL + 8}' y='{YS - HW}' width='{XR + 12 - XL - 8}' height='{2*HW}' fill='{T}'/>"
+            # every road in the same teal, all joined: ش الزهراء (down from the Autostrad, curving into
+            # the street), the east road (كارفور الدائري - مول 50), ش الإسراء, and ش عبد الرسول
+            f"<path d='M {XL} 10 L {XL} {YS - 16} Q {XL} {YS} {XL + 16} {YS}' stroke='{T}' stroke-width='22' fill='none'/>"
+            f"<path d='M {XR} -4 L {XR} 220' stroke='{T}' stroke-width='22'/>"
+            f"<path d='M {XI} 24 L {XI} {YS}' stroke='{T}' stroke-width='16'/>"
+            f"<rect x='{XL + 8}' y='{YS - HW}' width='{XR - XL - 8}' height='{2*HW}' fill='{T}'/>"
             + t(168, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False)
             + t(378, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False) +
             # traffic arrows, copied from the sketch (white on teal roads, teal on white roads)
@@ -483,12 +481,12 @@ def map_svg():
             + t(82, 164, 'ماركت المصطفى') + t(144, 188, 'صيدلية سلام')
             # east sheet, north side
             + t(266, 109, 'ماركت الفتح')
-            + t(312, 86, 'أسواق عرفة')
-            + t(354, 109, 'ماركت الربيع')
-            + t(382, 86, 'صيدلية', 12)
-            + box(340, 48, 84, 'مسجد المعراج')
-            + t(392, 50, 'ش الإسراء', 11.5, rot=-90)
-            + t(428, 76, 'كنتاكي', 11.5) + t(428, 90, 'ومؤمن', 11.5)
+            + t(298, 86, 'أسواق عرفة')
+            + t(344, 109, 'ماركت الربيع')
+            + t(358, 86, 'صيدلية', 12)
+            + box(326, 48, 84, 'مسجد المعراج')
+            + t(XI + 3.8, 54, 'ش الإسراء', 10.5, 800, '#fff', rot=-90, halo=False)
+            + t(422, 84, 'كنتاكي', 11.5) + t(422, 98, 'ومؤمن', 11.5)
             # east sheet, south side
             + t(358, 176, 'سور الجيش')
             + t(420, 166, 'النصر', 11.5) + t(420, 180, 'للملابس', 11.5)
