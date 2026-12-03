@@ -3,7 +3,7 @@ against the comp and correct size / tracking / position."""
 import json, subprocess, sys, numpy as np
 from PIL import Image
 from items import I
-sys.path.insert(0,'/root/.claude/skills/synced/8ada44bf-4956-4524-b1b1-7231a0b961c4_b155cc3d-5da6-49a9-9d96-9556703f66bd/zoom-design/scripts')
+sys.path.insert(0,__import__('os').path.join(__import__('os').getcwd(),'..','scripts'))   # export_print.py lives in ../scripts
 from export_print import render_pdfs
 import importlib.util
 spec=importlib.util.spec_from_file_location('fin','finish.py')
