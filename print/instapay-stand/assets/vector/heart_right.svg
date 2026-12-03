@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Purple outline heart (right), 2.8 px stroke, with its highlight stroke -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="9.933mm" height="10.373mm" viewBox="859.130 304.510 70.740 73.700">
+<path d="M894.50,324.01 C908.08,307.51 926.87,319.32 926.87,335.23 C926.87,349.12 912.41,357.20 894.50,375.21 C876.59,357.20 862.13,349.12 862.13,335.23 C862.13,319.32 880.92,307.51 894.50,324.01 Z" fill="#FFFFFF" stroke="#5E367C" stroke-width="2.8" stroke-linejoin="miter" stroke-miterlimit="4"/>
+<path d="M869.32,328.27 C867.96,335.05 867.96,335.05 869.45,341.82" fill="none" stroke="#5E367C" stroke-width="2.54" stroke-linecap="round"/>
+</svg>

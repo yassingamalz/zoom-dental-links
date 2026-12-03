@@ -1,0 +1,38 @@
+# id, text, family, weight, italic, target(x0,y0,x1,y1), mode, align, lang, colour
+TEAL='#0A7183'; PURP='#5E367C'; ORNG='#F5731D'; BLK='#1A1A1A'; WHITE='#FFFFFF'
+G_EN=[(0,'#5F367D'),(0.42,'#60367E'),(0.52,'#AF3164'),(0.60,'#D84637'),(0.80,'#F0641F'),(1,'#F7751E')]
+G_AR=[(0,'#5F1C8A'),(0.30,'#6C1E92'),(0.40,'#91268F'),(0.48,'#BC3E62'),(0.55,'#DA5D49'),(0.62,'#F06E21'),(1,'#F87417')]
+I=[
+ ('zoom','ZOOM','Questrial',400,False,(420,217,632,268),'h','l','en',TEAL),
+ ('dental','DENTAL CLINIC','Questrial',400,False,(439,280,615,293),'h','l','en',TEAL),
+ ('easy','EASY PAYMENT','PlusJakartaSans',800,False,(89,408,359,439),'w','l','en',TEAL),
+ ('with','WITH','PlusJakartaSans',800,False,(88,460,186,490),'w','l','en',TEAL),
+ ('instapay','INSTAPAY','PlusJakartaSans',800,True,(87,504,360,548),'w','l','en',G_EN),
+ ('ar1','ادفع بسهولة','Cairo',800,False,(666,401,934,449),'w','r','ar',TEAL),
+ ('ar2','عبر إنستاباي','Cairo',800,False,(668,465,935,524),'w','r','ar',G_AR),
+ ('lb0','Scan the QR code','Manrope',500,False,(88,624,267,645),'w','l','en',BLK),
+ ('lb1','or click the link','Manrope',500,False,(88,666,236,684),'w','l','en',BLK),
+ ('lb2','to send money','Manrope',500,False,(87,707,236,729),'w','l','en',BLK),
+ ('lb3','easily & securely','Manrope',700,False,(88,747,264,770),'w','l','en',TEAL),
+ ('rb0','امسح الكود أو اضغط','Cairo',500,False,(768,611,935,638),'w','r','ar',BLK),
+ ('rb1','علـى الرابـط لإرسـال','Cairo',500,False,(772,666,935,689),'w','r','ar',BLK),
+ ('rb2','المال بسهولة وأمان','Cairo',600,False,(767,709,935,737),'w','r','ar',TEAL),
+ ('ipa_ref','omaraboelyazeed250@instapay','Manrope',500,False,(378,1019,743,1043),'w','l','en',BLK),
+ ('powered','Powered by','Manrope',500,False,(378,1075,489,1096),'w','l','en',BLK),
+ ('f0a','دفـع آمـن','Cairo',650,False,(158,1345,244,1366),'w','c','ar',WHITE),
+ ('f0b','ومـوثـوق','Cairo',650,False,(160,1372,243,1392),'w','c','ar',WHITE),
+ ('f1a','تحويل فوري','Cairo',650,False,(368,1348,467,1366),'w','c','ar',WHITE),
+ ('f1b','وسهل','Cairo',650,False,(391,1373,444,1392),'w','c','ar',WHITE),
+ ('f2a','ادفع مـن أي','Cairo',650,False,(581,1343,681,1367),'w','c','ar',WHITE),
+ ('f2b','بنك في مصر','Cairo',650,False,(578,1374,683,1395),'w','c','ar',WHITE),
+ ('f3a','شكراً لدعمك','Cairo',650,False,(792,1345,900,1367),'w','c','ar',WHITE),
+ ('f3b','وثقتك بنا','Cairo',650,False,(804,1373,890,1392),'w','c','ar',WHITE),
+ ('e0a','SAFE & SECURE','Manrope',600,False,(145,1411,259,1421),'h','c','en',WHITE),
+ ('e0b','PAYMENT','Manrope',600,False,(168,1431,237,1441),'h','c','en',WHITE),
+ ('e1a','INSTANT & EASY','Manrope',600,False,(359,1411,478,1421),'h','c','en',WHITE),
+ ('e1b','TRANSFER','Manrope',600,False,(379,1431,457,1441),'h','c','en',WHITE),
+ ('e2a','PAY FROM ANY','Manrope',600,False,(577,1411,687,1421),'h','c','en',WHITE),
+ ('e2b','BANK IN EGYPT','Manrope',600,False,(575,1431,689,1441),'h','c','en',WHITE),
+ ('e3a','THANK YOU FOR','Manrope',600,False,(786,1411,908,1421),'h','c','en',WHITE),
+ ('e3b','YOUR TRUST','Manrope',600,False,(800,1431,895,1441),'h','c','en',WHITE),
+]

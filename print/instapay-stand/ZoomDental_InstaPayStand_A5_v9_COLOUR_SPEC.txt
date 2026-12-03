@@ -1,0 +1,225 @@
+ZOOM DENTAL CLINIC — InstaPay payment stand
+A5 insert · 148 x 210 mm · version 9 · 12 Oct 2026
+Produced by NovaVista Solutions
+
+Live data: Dr. Omar's InstaPay QR and IPA (omaraboelyazeed250@instapay).
+Scan-test a printed proof with a phone before the full run.------
+FILES
+------------------------------------------------------------------
+..._PRESS_cropmarks_CMYK.pdf   SEND THIS TO PRESS. 164 x 226 mm page
+..._bleed_CMYK.pdf             artwork + 3 mm bleed, 154 x 216 mm
+..._plain.pdf                  trim size, RGB, for on-screen approval
+..._300dpi.png                 proof
+..._source.html                self-contained source
+
+------------------------------------------------------------------
+GEOMETRY
+------------------------------------------------------------------
+Trim                148 x 210 mm (A5)
+Bleed               3 mm all round  -> 154 x 216 mm
+Crop-mark margin    5 mm all round  -> 164 x 226 mm (464.882 x 640.63 pt)
+Crop marks          4 mm long, 4 mm off trim, 0.25 pt, K100 only
+Page boxes          TrimBox and BleedBox are set in the press and bleed PDFs.
+
+The A5 size follows the approved comp's own proportion. If the clinic's
+acrylic holder is not A5, tell us before printing: do NOT scale this file
+to fit another size.
+
+------------------------------------------------------------------
+COLOUR
+------------------------------------------------------------------
+Brand teal     C87 M43 Y39 K10   (RGB #0A7183, Pantone 7715 C preferred)
+Purple         C75 M93 Y19 K5    (RGB #5E367C, sampled from the comp)
+Orange         C0  M68 Y100 K0   (RGB #F5731D, sampled from the comp)
+Tooth tint     C6  M2  Y3  K0    (RGB #EAF1F2, very light; top-left watermark)
+Black text     K100 only (body text, IPA line and QR modules forced to K100)
+Paper          white, no background tint
+Max total ink  281% (inside the supplied IPN mark). No pixel over 300%.
+
+The purple and orange are InstaPay's colours as they appear in the comp.
+If InstaPay supplies official brand values, they replace these.
+
+------------------------------------------------------------------
+INSTRUCTIONS TO THE PRINTER
+------------------------------------------------------------------
+1. DO NOT scale the artwork. It is at final size.
+2. DO NOT convert the crop marks or the black text to rich black.
+   They are K100 by design.
+3. DO NOT re-compress or downsample the placed images
+   (IPN mark ~630 dpi, InstaPay wordmark ~770 dpi effective).
+4. All fonts embedded and subset. The two gradient headline lines
+   (INSTAPAY / عبر إنستاباي) are vector glyph outlines filled with the
+   gradient. No font files required.
+
+------------------------------------------------------------------
+QR CODE
+------------------------------------------------------------------
+Target     https://ipn.eg/C/Q/omaraboelyazeed250/instapay?ISIGN=23052601MEUCIQD84IDgpRb66vIKrpzEXsXxNRGEEGWuCcTOgZJarZ0I6wIgJyNS1ewG9/BAlBmzNu7NjwcUe+EtxP6iZaLtEbmr7bE=
+           (InstaPay signed payment link for omaraboelyazeed250, decoded
+           from the app's own QR; two independent decoders agree,
+           157 characters. Do not shorten or re-encode: the ISIGN
+           signature breaks if a single character changes.)
+Encoding   segno, version 13, error correction H (same level as the app),
+           69 modules
+Printed    42.3 x 42.3 mm, module 0.61 mm (offset floor 0.43 mm)
+Centre     official IPN mark on a white halo that follows the logo's
+           outline 0.6 mm out (as the comp and the app's own QR)
+Colour     K100 modules on white
+Decoded from the EXPORTED press PDF: 300 / 150 / 100 / 72 dpi, with
+blur, tilt and noise added: returned the exact target every time
+(fails only under heavy blur at 150 dpi, worse than any phone shot).
+!! Scan-test the printed proof with a phone before the full run.
+
+------------------------------------------------------------------
+TYPOGRAPHY AS PRINTED
+------------------------------------------------------------------
+ZOOM                     Questrial Regular                 30.6 pt
+DENTAL CLINIC            Questrial Regular + 0.04 mm outline, tracked  8.2 pt
+EASY PAYMENT / WITH      Plus Jakarta Sans ExtraBold       15.0 pt
+INSTAPAY                 Plus Jakarta Sans ExtraBold Ital. 22.5 pt, gradient
+ادفع بسهولة              Cairo ExtraBold                   18.3 pt
+عبر إنستاباي             Cairo ExtraBold                   19.4 pt, gradient
+English body             Manrope Medium / Bold              8.7 pt
+Arabic body              Cairo Medium / SemiBold        7.7 - 8.3 pt
+IPA line                 Manrope Medium                     9.7 pt
+Powered by               Manrope Medium                     8.3 pt
+Footer Arabic x8         Cairo 650 (between SemiBold and Bold)  7.9 - 9.7 pt
+Footer English x8        Manrope SemiBold, tracked          5.9 pt
+
+Drawn vector: teal corner, bottom band, purple/orange swooshes, dot grid,
+dividers, dashed arrows, phone-and-check icon, wallet illustration,
+bursts, QR frame, IPA box and user icon, footer dividers.
+Traced vector (from the comp): tooth watermark, 3 footer icons.
+Drawn vector: 4th footer icon (outline heart).
+Drawn vector fitted to the comp: 2 outline hearts + highlight strokes.
+Brand vector: Zoom logo mark (supplied SVG, same as the review stand).
+Placed raster: InstaPay wordmark, IPN mark (both official, supplied).
+Raster by design: the soft shadows under the two discs and the QR panel.
+
+------------------------------------------------------------------
+KNOWN DEPARTURES FROM THE COMP
+------------------------------------------------------------------
+1. LOGO is the official brand vector, not the comp's AI redraw.
+2. QR is the real InstaPay code rebuilt as vector (version 13); the
+   comp's QR was decorative and does not scan.
+3. IPA line: omaraboelyazeed250@instapay, as the app shows it.
+4. Background is white paper; the comp is light grey (#F9F8F8).
+5. Footer Arabic: "و موثوق" set as "ومـوثـوق" (detached و fixed),
+   "ينك في مصر" set as "بنك في مصر" (typo fixed).
+6. The divider under the IPA line is one clean line; the comp's had an
+   AI artefact (gap with stray dots) in the middle.
+7. Wallet and phone icons are redrawn in vector to match the comp.
+
+1:1 check against the comp (1054 x 1492 ref px), measured on a raster
+of the EXPORTED plain PDF, not on the source:
+- 36 graphic elements: every bounding-box edge within 2 px (0.28 mm).
+- 9 curve edges (band, swooshes, teal corner, stripes): mean 0.1-0.8 px,
+  max 2 px.
+- 31 text lines: widths within 2 px; positions within 2 px.
+  Exception: 5 footer Arabic lines are 3-5 px taller than the comp
+  (marks above and below the letters in Cairo sit higher and lower
+  than in the comp's condensed lettering). Widths still match.
+- Tooth watermark: 97.6% overlap with the comp.
+
+------------------------------------------------------------------
+CHANGES IN THIS VERSION (v8 -> v9)
+------------------------------------------------------------------
+- Footer, 4th column (THANK YOU FOR YOUR TRUST): the hand-and-heart icon
+  is replaced by an outline heart only, on request. Same heart shape as
+  the two purple hearts, white, 3 px (0.42 mm) line like the other
+  footer icons, 52 px (7.3 mm) tall to sit level with them (55 px),
+  centred over its text column.
+  Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v7 -> v8
+------------------------------------------------------------------
+- QR centred in the purple frame: 24/25 px left/right, 30/30 px top/
+  bottom (the comp had it 5.75 px right of centre). IPN logo and its
+  white halo moved to the exact centre of the code. Scan tests re-run:
+  all pass.
+- Footer white dividers thinner, 0.15 mm (ink matches the comp's
+  ~1.4 px; v7 was 2 px).
+- Footer text weight matched to the comp: Arabic Cairo 650 (ink 99% of
+  the comp; was 90%), English Manrope SemiBold (97%; was 84%). Sizes
+  re-fitted so the line widths still match the comp.
+  Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v6 -> v7
+------------------------------------------------------------------
+- Phone disc: oval as in the comp, 160 x 173 px (22.5 x 24.3 mm), was a
+  161 px circle that ended 13 px too high.
+- Disc shadows fitted to the comp: phone disc 0.9 mm down, soft, 31%;
+  wallet disc 0.5 mm down, 38%. Both were about half as dark.
+- DENTAL CLINIC: Questrial plus a hairline outline in the same teal, so
+  the stroke weight matches the comp (ink 103% of the comp; was 82%).
+  Tracking re-solved; width unchanged.
+  Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v5 -> v6
+------------------------------------------------------------------
+- QR centre: the rectangular white knockout is replaced by a white halo
+  that follows the IPN logo's outline 4.2 px (0.6 mm) out, measured on
+  the comp. Still decodes at 300/150/100/72 dpi and with blur, tilt
+  and noise added.
+- Phone icon redrawn to the comp's measurements: outline 7 -> 5 px,
+  smaller corner radius, wider notch, bottom bezel starts 7 px lower,
+  home button smaller and set in a small dome, speed lines re-centred,
+  three light glints on the ring as in the comp.
+  Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v4 -> v5
+------------------------------------------------------------------
+- QR: placeholder replaced by the real InstaPay code, rebuilt as vector
+  from the decoded link (version 13, error correction H, 0.61 mm module).
+- IPA line: omaraboelyazeed250@instapay (was the placeholder).
+  Matches the comp's line within 1 px.
+- PLACEHOLDER removed from all file names. Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v3 -> v4
+------------------------------------------------------------------
+- Hearts: the traced outlines (wobbly edges) are replaced by one smooth
+  drawn path per heart, 2.8 px (0.39 mm) even stroke, sharp notch and tip.
+  Notch, tip and widest points measured on the comp; curve handles fitted
+  to the comp's centreline (mean deviation 0.5 px), curvature continuous
+  at the joins. Highlight stroke inside the left lobe kept as the comp.
+  Bounding boxes within 1 px of the comp. Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v2 -> v3
+------------------------------------------------------------------
+- Burst marks (3 by the wallet, 3 by the phone) redrawn from the comp:
+  each stroke measured for end points, angle and thickness. The orange
+  mark by the wallet leaned the wrong way in v2 (now 69 deg, as the comp).
+  All six now within 0.4 px of the comp's centres and 1 deg of its angles.
+  Nothing else moved.
+
+------------------------------------------------------------------
+CHANGES IN v1 -> v2
+------------------------------------------------------------------
+- Bleed, top-right: the teal corner, purple stripe and orange stripe now
+  continue along their own curve out to the bleed edge. In v1 the purple
+  stripe was cut flat inside the bleed and the orange tapered to a point.
+- Bleed, left: the tooth watermark now continues past the trim into the
+  bleed (v1 stopped at the trim line).
+- Left purple swoosh: edge re-measured near the sheet edge (was up to
+  9 px low at x 0-30).
+- Wallet: card tilt 12.5 -> 17.5 deg, card 4 px narrower, body top moved
+  down 7 px, pocket and light lip line redrawn to match the comp.
+- Dashed arrows run into the arrowheads, as in the comp.
+- Footer: Arabic lines sized per line to the comp widths; English
+  tracking set per line. "وموثوق" set with the comp's kashida
+  ("ومـوثـوق").
+- All text re-calibrated against the exported PDF (closed loop).
+
+------------------------------------------------------------------
+STILL OPEN BEFORE PRINT
+------------------------------------------------------------------
+- Phone scan of a printed proof.
+- Copy: "or click the link" / "اضغط على الرابط" cannot be clicked on a
+  printed stand. Keep as the comp, or change. Decision pending.
+- Holder size: confirm A5.

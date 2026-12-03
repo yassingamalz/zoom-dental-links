@@ -1,0 +1,6 @@
+buildkit/out/
+buildkit/stand_plain.html
+buildkit/stand_bleed.html
+buildkit/v2_ref.png
+buildkit/v*_ref.png
+__pycache__/

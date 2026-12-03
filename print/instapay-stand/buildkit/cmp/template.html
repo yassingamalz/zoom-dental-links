@@ -1,0 +1,249 @@
+<title>InstaPay Stand 1:1 Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@500;600&display=swap">
+<style>
+/* Layout: proofing desk. Summary strip, then a sticky proof viewer beside the measurement ledger; stacks on phones. */
+:root{
+  --paper:#F6F8F8; --sheet:#FFFFFF; --ink:#13262A; --ink-2:#4D6266; --rule:#D9E2E3;
+  --teal:#0A7183; --teal-soft:#E3F0F2; --pass:#2F7D4F; --pass-soft:#E2F2E8;
+  --flag:#9A5B00; --flag-soft:#FBEBD2; --design:#5E367C; --design-soft:#EEE7F4;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-ar:"Cairo","Segoe UI","Noto Sans Arabic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1719; --sheet:#152226; --ink:#E4EEEF; --ink-2:#9DB2B5; --rule:#273A3E;
+  --teal:#4DB8C9; --teal-soft:#16353B; --pass:#6CCB91; --pass-soft:#153024;
+  --flag:#F0B25A; --flag-soft:#3A2A12; --design:#C2A2DD; --design-soft:#2C2238; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1719; --sheet:#152226; --ink:#E4EEEF; --ink-2:#9DB2B5; --rule:#273A3E;
+  --teal:#4DB8C9; --teal-soft:#16353B; --pass:#6CCB91; --pass-soft:#153024;
+  --flag:#F0B25A; --flag-soft:#3A2A12; --design:#C2A2DD; --design-soft:#2C2238; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:28px 56px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--f-data);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat.flag b{color:var(--flag)}
+.main{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:940px){.main{grid-template-columns:minmax(0,1fr)}}
+.proof{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:940px){.proof{position:static}}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.seg button{font:600 13px var(--f-ui);color:var(--ink-2);background:transparent;border:0;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:var(--sheet)}
+.seg button:focus-visible,.chip:focus-visible,tr[tabindex]:focus-visible,input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn{font:600 13px var(--f-ui);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.viewer{position:relative;width:100%;aspect-ratio:1054/1492;max-width:100%;overflow:hidden;border-radius:6px;background:#fff;border:1px solid var(--rule);touch-action:none}
+.layers{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;transition:transform .35s ease}
+@media (prefers-reduced-motion:reduce){.layers{transition:none}}
+.layers img{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto;user-select:none;-webkit-user-drag:none}
+#imgBuild{clip-path:inset(0 0 0 50%)}
+.tag{position:absolute;top:8px;font:600 11px var(--f-data);letter-spacing:.08em;background:rgba(19,38,42,.78);color:#fff;padding:3px 7px;border-radius:4px;pointer-events:none}
+.tag.l{left:8px}.tag.r{right:8px}
+.box{position:absolute;border:2px solid var(--teal);border-radius:2px;pointer-events:none;box-shadow:0 0 0 9999px rgba(10,30,34,.08)}
+.ctrl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.ctrl input[type=range]{flex:1;accent-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12.5px var(--f-ui);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ledger{min-width:0;display:flex;flex-direction:column;gap:12px}
+.ledger-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+h2{font-size:17px;margin:0;font-weight:800}
+.tablewrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th{font:600 11px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--sheet)}
+td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.grp td{font:700 12px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:7px 12px}
+tr[tabindex]{cursor:pointer}
+tr[tabindex]:hover td{background:color-mix(in srgb,var(--teal-soft) 55%,transparent)}
+tr.sel td{background:var(--teal-soft)}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate}
+.dim{color:var(--ink-2)}
+.pill{display:inline-block;font:600 11.5px var(--f-ui);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.pass{background:var(--pass-soft);color:var(--pass)}
+.pill.flag{background:var(--flag-soft);color:var(--flag)}
+.pill.design{background:var(--design-soft);color:var(--design)}
+.note{font-size:12.5px;color:var(--ink-2);margin-top:2px;max-width:56ch}
+.foot{font-size:13px;color:var(--ink-2);max-width:80ch}
+.foot p{margin:0 0 6px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Zoom Dental · InstaPay stand · A5 148 × 210 mm · v8</div>
+    <h1>Build v8 against the approved comp, element by element</h1>
+    <p class="lede">Every number below is measured on a render of the exported plain PDF, mapped onto the comp's own 1054 × 1492 px grid (1 px = 0.14 mm). Click a row to zoom the proof to that element.</p>
+  </header>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b>__OK__ / __TOT__</b><span>elements within 2 px (0.28 mm) on every edge</span></div>
+    <div class="stat flag"><b>__FL__</b><span>footer Arabic lines 3–5 px taller; widths match</span></div>
+    <div class="stat"><b>__CVOK__ / __CVT__</b><span>curve edges with max deviation ≤ 2 px</span></div>
+    <div class="stat"><b>__IOU__%</b><span>tooth watermark overlap with the comp</span></div>
+  </section>
+
+  <div class="main">
+    <section class="proof" aria-label="Proof viewer">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="View">
+          <button id="mSwipe" aria-pressed="true">Swipe</button>
+          <button id="mFade" aria-pressed="false">Fade</button>
+          <button id="mDiff" aria-pressed="false">Difference</button>
+        </div>
+        <button class="btn" id="blink" aria-pressed="false">Blink</button>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="layers" id="layers">
+          <img id="imgComp" alt="Approved comp" src="data:image/jpeg;base64,__COMP__">
+          <img id="imgBuild" alt="Build v8, exported plain PDF" src="data:image/jpeg;base64,__BUILD__">
+          <img id="imgDiff" alt="Difference overlay" src="data:image/jpeg;base64,__DIFF__" hidden>
+          <div class="box" id="box" hidden></div>
+        </div>
+        <span class="tag l" id="tagL">COMP</span><span class="tag r" id="tagR">BUILD v8</span>
+      </div>
+      <div class="ctrl" id="ctrlRow"><label for="pos" id="posLabel">Split</label><input type="range" id="pos" min="0" max="100" value="50"><span class="num" id="posVal">50%</span></div>
+      <div class="legend" id="legend" hidden><span><i style="background:#888"></i>grey: same in both</span><span><i style="background:#E33"></i>red: comp only</span><span><i style="background:#2CC"></i>cyan: build only</span></div>
+      <div class="chips" role="group" aria-label="Zoom to region" id="chips"></div>
+    </section>
+
+    <section class="ledger" aria-label="Measurements">
+      <div class="ledger-head">
+        <h2>Measurement ledger</h2>
+        <div class="seg" role="group" aria-label="Filter">
+          <button id="fAll" aria-pressed="true">All</button>
+          <button id="fFlag" aria-pressed="false">Over 2 px</button>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Element</th><th>Max edge Δ</th><th>Edges Δ (L T R B, px)</th><th>Status</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Curve edge</th><th>Samples</th><th>Mean Δ</th><th>Max Δ</th><th>Bias</th></tr></thead>
+          <tbody id="tc"></tbody>
+        </table>
+      </div>
+      <div class="foot">
+        <p>Edges are the ink bounding box of each element, found with the same colour test on both images. Δ is build minus comp: negative left/top means the build starts earlier, negative right/bottom means it ends earlier.</p>
+        <p>Curves are compared column by column (or row by row) along the whole edge. The QR pattern and the logo mark differ on purpose and are listed as "By design". Paper colour also differs on purpose: the comp is light grey, the print is white.</p>
+        <p>Pixel check: __AGREE__% of the page has the same brightness within 32 levels, leaving out the QR and the logo. The rest is soft shadows, anti-aliased edges and the five Arabic lines.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const D=__DATA__;
+const KX=148/1054;
+const $=id=>document.getElementById(id);
+const viewer=$('viewer'), layers=$('layers'), box=$('box');
+const imgB=$('imgBuild'), imgD=$('imgDiff'), imgC=$('imgComp');
+let mode='swipe', blinkT=null;
+
+function setMode(m){
+  mode=m; stopBlink();
+  [['mSwipe','swipe'],['mFade','fade'],['mDiff','diff']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',k===m));
+  imgD.hidden=m!=='diff'; imgB.hidden=m==='diff'; imgC.hidden=m==='diff';
+  $('legend').hidden=m!=='diff'; $('ctrlRow').hidden=m==='diff';
+  $('posLabel').textContent=m==='swipe'?'Split':'Build opacity';
+  $('tagL').textContent=m==='diff'?'DIFFERENCE':'COMP'; $('tagR').hidden=m==='diff';
+  apply();
+}
+function apply(){
+  const v=+$('pos').value; $('posVal').textContent=v+'%';
+  if(mode==='swipe'){imgB.style.clipPath=`inset(0 0 0 ${v}%)`; imgB.style.opacity=1;}
+  if(mode==='fade'){imgB.style.clipPath='none'; imgB.style.opacity=v/100;}
+}
+function stopBlink(){ if(blinkT){clearInterval(blinkT);blinkT=null;} $('blink').setAttribute('aria-pressed','false'); }
+$('blink').addEventListener('click',()=>{
+  if(blinkT){stopBlink();apply();return;}
+  if(mode==='diff') setMode('fade');
+  $('blink').setAttribute('aria-pressed','true'); imgB.style.clipPath='none';
+  let on=true; blinkT=setInterval(()=>{on=!on; imgB.style.opacity=on?1:0; $('tagR').textContent=on?'BUILD v8':'COMP';},650);
+});
+$('mSwipe').onclick=()=>{setMode('swipe');$('pos').value=50;apply();};
+$('mFade').onclick=()=>{setMode('fade');$('pos').value=50;apply();};
+$('mDiff').onclick=()=>setMode('diff');
+$('pos').addEventListener('input',apply);
+// drag on viewer moves the split
+viewer.addEventListener('pointerdown',e=>{
+  if(mode!=='swipe')return;
+  const mv=ev=>{const r=viewer.getBoundingClientRect(); const z=cur.s, fx=(ev.clientX-r.left-cur.tx)/(r.width*z);
+    $('pos').value=Math.max(0,Math.min(100,Math.round(fx*100))); apply();};
+  mv(e); viewer.setPointerCapture(e.pointerId);
+  const up=()=>{viewer.removeEventListener('pointermove',mv);viewer.removeEventListener('pointerup',up);};
+  viewer.addEventListener('pointermove',mv); viewer.addEventListener('pointerup',up);
+});
+
+// zoom
+let cur={s:1,tx:0,ty:0};
+function zoomTo(b,pad=28){
+  const W=viewer.clientWidth, H=viewer.clientHeight, f=W/1054;
+  if(!b){cur={s:1,tx:0,ty:0}; layers.style.transform=''; box.hidden=true; return;}
+  const [x0,y0,x1,y1]=b, bw=(x1-x0+1)+pad*2, bh=(y1-y0+1)+pad*2;
+  const s=Math.min(8,Math.max(1,Math.min(1054/bw,1492/bh)));
+  const cx=(x0+x1)/2*f, cy=(y0+y1)/2*f;
+  let tx=W/2-cx*s, ty=H/2-cy*s;
+  tx=Math.min(0,Math.max(W-W*s,tx)); ty=Math.min(0,Math.max(H-H*s,ty));
+  cur={s,tx,ty}; layers.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+  box.hidden=false; Object.assign(box.style,{left:(x0-2)*f+'px',top:(y0-2)*f+'px',width:(x1-x0+5)*f+'px',height:(y1-y0+5)*f+'px',borderWidth:(2/s)+'px'});
+}
+window.addEventListener('resize',()=>{ const sel=document.querySelector('tr.sel'); if(sel) zoomTo(JSON.parse(sel.dataset.b)); else if(curChip) zoomTo(curChip.b); });
+
+const REG=[['Full page',null],['Top-right corner',[800,0,1053,300]],['Logo',[400,45,660,300]],['Hearts + headlines',[60,300,960,560]],
+ ['Body text + arrows',[60,600,960,870]],['QR',[320,570,725,985]],['IPA box',[270,985,790,1120]],['Wallet',[400,1125,640,1300]],
+ ['Footer',[120,1262,940,1450]],['Left swoosh',[0,930,400,1200]],['Right swoosh',[620,980,1053,1230]]];
+let curChip=null;
+REG.forEach(([n,b],i)=>{const c=document.createElement('button'); c.className='chip'; c.textContent=n; c.setAttribute('aria-pressed',i===0);
+  c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false')); c.setAttribute('aria-pressed','true');
+    document.querySelectorAll('tr.sel').forEach(x=>x.classList.remove('sel')); curChip={b}; zoomTo(b,0); if(b) box.hidden=true;};
+  $('chips').appendChild(c);});
+
+// ledger
+const ST={pass:['Match','pass'],flag:['3–5 px taller','flag'],design:['By design','design']};
+let filter='all';
+function render(){
+  const tb=$('tb'); tb.innerHTML='';
+  ['Graphics','Text'].forEach(g=>{
+    const rs=D.rows.filter(r=>r.g===g && (filter==='all'||r.st==='flag'));
+    if(!rs.length)return;
+    const gr=document.createElement('tr'); gr.className='grp'; gr.innerHTML=`<td colspan="4">${g==='Text'?'Text lines':'Graphic elements'} · ${rs.length}</td>`; tb.appendChild(gr);
+    rs.forEach(r=>{
+      const tr=document.createElement('tr'); tr.tabIndex=0; tr.dataset.b=JSON.stringify(r.a);
+      const nm=r.ar?`<span class="ar">${r.n}</span>`:r.n;
+      const d=r.d?r.d.map(v=>(v>0?'+':'')+v).join('  '):'—';
+      const mm=r.mx!=null?(r.mx*KX).toFixed(2):'';
+      tr.innerHTML=`<td>${nm}${r.note?`<div class="note">${r.note}</div>`:''}</td><td class="num">${r.mx} px <span class="dim">· ${mm} mm</span></td><td class="num dim">${d}</td><td><span class="pill ${ST[r.st][1]}">${ST[r.st][0]}</span></td>`;
+      const go=()=>{document.querySelectorAll('tr.sel').forEach(x=>x.classList.remove('sel')); tr.classList.add('sel');
+        document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false')); curChip=null; zoomTo(r.a);
+        if(window.innerWidth<=940) viewer.scrollIntoView({behavior:'smooth',block:'start'});};
+      tr.onclick=go; tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
+      tb.appendChild(tr);
+    });
+  });
+}
+const tc=$('tc');
+D.curves.forEach(c=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${c.n}</td><td class="num dim">${c.count}</td><td class="num">${c.mean.toFixed(2)} px</td><td class="num">${c.mx} px <span class="dim">· ${(c.mx*KX).toFixed(2)} mm</span></td><td class="num dim">${(c.bias>0?'+':'')+c.bias.toFixed(2)}</td>`; tc.appendChild(tr);});
+const tr=document.createElement('tr'); tr.innerHTML=`<td>Tooth watermark (area overlap)</td><td class="num dim">—</td><td class="num" colspan="3">${(D.iou*100).toFixed(1)}% overlap</td>`; tc.appendChild(tr);
+$('fAll').onclick=()=>{filter='all';$('fAll').setAttribute('aria-pressed','true');$('fFlag').setAttribute('aria-pressed','false');render();};
+$('fFlag').onclick=()=>{filter='flag';$('fFlag').setAttribute('aria-pressed','true');$('fAll').setAttribute('aria-pressed','false');render();};
+render(); setMode('swipe');
+</script>
