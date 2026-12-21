@@ -20,6 +20,7 @@ Final files: `release/front-v7_back-v18/` (previous: `release/front-v7_back-v17/
 | `ZoomDental_Flyer_A5_BACK_v18_PROOF.pdf`, `..._v18-white_PROOF.pdf` / `_300dpi.png` | back, two honeycomb variants, approval proof |
 | `Zoom_Dental_Flyer_A5_Front_Back_v7_v18.pdf`, `..._v7_v18-white.pdf` | both sides, for WhatsApp approval |
 | `COLOUR_SPEC_v7.txt` | printer spec and change log |
+| `zoom_flyer_a5_pacchetto.zip` | the whole working set (src, reference, this release, HANDOFF.md) to continue in another session |
 
 ## Layout
 
