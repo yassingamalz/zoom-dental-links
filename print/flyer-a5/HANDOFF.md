@@ -1,13 +1,13 @@
 # Zoom Dental A5 flyer: handoff for a new session
 
-State on 3 Dec 2026: **front v7** (press-ready), **back v18 / v18-white** (proof).
+State on 21 Dec 2026: **front v9 + back v32-honeycomb, press-ready, final size A5** (`TAGS=0 HDR=honey python3 build_all.py --front-version v9 --back-version v32-honeycomb --back-press`). Honeycomb is the only back style in use. Older releases were removed from the tree on 21 Dec; they are in git history.
 
 ## What's in the package
 
 - `src/`: every builder script, font, asset and calibration file. `build_all.py` rebuilds everything.
 - `reference/`: ChatGPT comps, the doctors' hand-drawn map sketches (`map_hand_sketch_dec2026_*.jpg` is
   the one that counts now) and the Google Maps screenshots.
-- `release/front-v7_back-v18/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
+- `release/front-v8_back-v27/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
   colour spec with the full change log).
 - `README.md`: layout, common edits, versioning table.
 
@@ -56,6 +56,9 @@ Versioning rule: never overwrite a release. Bump the version, copy the verified 
 - Arrows show how to reach the clinic from each side, all pointing to it. They are not traffic directions.
 - Labels large, horizontal, never overlapping; check on a 400 dpi render.
 - The mall is labelled "مول 50", not the sketch's "مول الخمين الزهراء".
+- There is no street called ش الزهراء: that place is مسجد الزهراء. The west road is "ش الزيتون (الجيش)" (as written on the sketch).
+- The clinic name sits under the pin.
+- There is no ش الإسراء (it was in the sketch, the doctors say it does not exist): do not draw it.
 
 ## Still open
 

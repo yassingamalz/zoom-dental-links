@@ -15,14 +15,15 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'skill_scripts'))
 from front_v3 import plain_html, bleed_html, edge_runs
 from calibrate import isolated_metrics
 
-TEXT_X, TEXT_MAX_W = 114.0, 252.0       # text left edge; must stay clear of the divider at x 379
+DIV_X = 410.0                           # v8: divider moved right (v7: 379); centre column follows (CENTRE_DX)
+TEXT_X, TEXT_MAX_W = 108.0, 290.0       # v8 (v7: 114, 252); line ends >= 12 px clear of the divider
 CHECK_X = 76.0
 LIST_TOP, LIST_BOTTOM = 958.0, 1308.0   # pill starts at 1329
 HEAD_DY = -12.0                         # heading block moves up this much
 FS_MAX = 24.83                          # never larger than the v3 list
 CHECK = (ROOT / 'check.svg').read_text()
 SVC_W = 600                             # Cairo weight; a heavier cut is wider and would shrink the list
-SVC_STROKE = 0.75                       # front v7 (doctors' notes, Dec 2026): services bolder at the same
+SVC_STROKE = 1.0                        # front v7 (doctors' notes, Dec 2026): services bolder at the same
                                         # size: a white outline adds ink without changing glyph advances
 
 
@@ -69,7 +70,7 @@ def build_html(items, fs, pitch, check_dy=None):
     # divider follows the list
     old = "left:379.00px;top:960.00px;width:2.00px;height:330.00px"
     assert s.count(old) == 1
-    s = s.replace(old, f"left:379.00px;top:{LIST_TOP:.2f}px;width:2.00px;height:{LIST_BOTTOM - LIST_TOP:.2f}px")
+    s = s.replace(old, f"left:{DIV_X:.2f}px;top:{LIST_TOP:.2f}px;width:2.00px;height:{LIST_BOTTOM - LIST_TOP:.2f}px")
     return s
 
 
@@ -94,7 +95,7 @@ def make(items, name):
     ck, tx, b = centres(p, len(items))
     right = max(b[f'svc{i}'][2] for i in range(len(items)))
     print(f'{name}: {len(items)} lines  font {fs}px (= {fs * 148 / 1054 / 0.3528:.1f} pt)  pitch {pitch:.1f}px  '
-          f'widest line ends at x {right:.0f} (divider 379)  check offset max {max(abs(t - c) for c, t in zip(ck, tx)):.2f}px')
+          f'widest line ends at x {right:.0f} (divider {DIV_X:.0f})  check offset max {max(abs(t - c) for c, t in zip(ck, tx)):.2f}px')
     return p
 
 

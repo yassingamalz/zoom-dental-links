@@ -15,8 +15,8 @@ TRIM_W, TRIM_H = 148.0, 210.0
 KX, KY = TRIM_W / REFW, TRIM_H / REFH
 TEAL, WHITE, NAVY = '#0A7183', '#FFFFFF', '#33475A'
 TAGS = os.environ.get('TAGS', '1') == '1'          # placeholder tags, proof only
-HDR = os.environ.get('HDR', 'honey')               # header layout: 'honey' (v5+), or older 'shift'/'left'/'center'
-HEAD_LEFT = {'left': 37.0, 'center': 141.7, 'band': 0.0, 'band2': 0.0, 'shift': 147.0, 'honey': 0.0}[HDR]  # headline ink left edge
+HDR = os.environ.get('HDR', 'frames')              # header layout: 'frames' (v19+), 'honey' (v5-v18), or older 'shift'/'left'/'center'
+HEAD_LEFT = {'left': 37.0, 'center': 141.7, 'band': 0.0, 'band2': 0.0, 'shift': 147.0, 'honey': 0.0, 'frames': 0.0}[HDR]  # headline ink left edge
 BAND_H = 150.0                                    # teal header band height (HDR='band')
 HEAD_W = 675.0                                    # headline ink width at the enlarged size
 GRID_TOP = {'band': 180.0, 'band2': 180.0, 'shift': 184.0}.get(HDR, 224.0)   # photo grid top
@@ -56,6 +56,17 @@ _photos = {(0, 0): 'hx_entrance', (-1, -1): 'hx_reception', (0, -1): 'hx_treatme
            (1, 1): 'hx_reception'}
 _side = {(-2, -1): 'tint', (-2, 0): 'tint', (2, 0): 'teal', (-2, 1): 'teal-logo',
          (-3, -1): 'tint', (-3, 1): 'tint', (2, 1): 'tint', (2, -1): 'tint', (1, -1): 'tint'}
+# v31 (doctors, 6 Dec 2026): four new photos in the cells marked green on their screenshot -- the two
+# empty top corners, the teal logo cell and the second reception cell -- and the right-hand teal cell
+# (marked red) becomes light tint like its mirror on the left (marked black).
+HC_V31 = os.environ.get('HC_V31', '1') == '1'
+if HC_V31:
+    _side[(-2, -1)] = 'hx_treatment_green_dec6'
+    _side[(1, -1)] = 'hx_lobby_dec6'
+    _side[(-2, 1)] = 'hx_treatment_yellow_dec6'
+    _side[(2, 0)] = 'tint'
+    _photos[(1, 1)] = 'hx_office_dec6'
+    _photos[(0, 1)] = 'hx_equipment'   # v32: sterilisation moved to the care section, so this hex gets غرفة العلاج
 if HC_STYLE == 'C':
     _side[(-2, -1)] = 'hx_lounge'
     _side[(-2, 1)] = 'hx_office'
@@ -70,7 +81,7 @@ HC_CELLS = [(*_cell(c, r), HC_R, k) for (c, r), k in _side.items()] + \
 # This one opens the place on Maps (directions button), not the review form.
 QR_MAPS = 'https://www.google.com/maps/place/?q=place_id:ChIJGwqoLuI5WBQRDiV81l6BqTM'
 QR_SIZE = 140.0          # ref px = 19.7 mm; ECC M, version 5, 37 modules -> 0.53 mm per module
-QR_WINDOW = (606, 1134, 766, 1292)   # the white panel, for the decode check
+QR_WINDOW = (826, 1134, 986, 1292)   # the white panel, for the decode check (v32: moved right by QX = 220)
 
 
 def qr_svg(url, size, col='#000'):
@@ -212,7 +223,9 @@ def build(bleed_mm=0.0, marks_mm=0.0):
             P.append(f"<div style='{box(x, BAND_H / 2 - 1.5, 92, 3)}background:#fff;border-radius:2px'></div>")
         P.append(text('head', 527, 0, 'اتعرّف على عيادتنا', 'Cairo', 900, FS['head'], WHITE, 'c'))
     elif HDR == 'honey':
-        P.append(honeycomb(OX, OY, PW, PH))      # no corner wedge in the honeycomb layout
+        P.append(honeycomb(OX, OY, PW, PH))
+    elif HDR == 'frames':
+        P.append(frames(OX, OY, PW, PH))      # no corner wedge in the honeycomb layout
     else:
         P.append(f"<img src='{png('wedge.png')}' style='{box(REFW - 399, -OY - 3, 402 + OX, 309 + OY)}"
                  f"transform:scaleX(-1)'>")
@@ -224,7 +237,7 @@ def build(bleed_mm=0.0, marks_mm=0.0):
 
     # --- photo grid (older header layouts only)
     G = GRID_TOP
-    if HDR == 'honey':
+    if HDR in ('honey', 'frames'):
         photos, pills = [], []
     else:
         photos = None
@@ -234,7 +247,7 @@ def build(bleed_mm=0.0, marks_mm=0.0):
         P.append(f"<div style='{box(x, y, w, h)}border-radius:22px;overflow:hidden;"
                  f"background:url({png(n + '.png')}) center/cover no-repeat'></div>")
         P.append(tag(x + 14, y + 12))
-    pills = pills if HDR == 'honey' else [('pl', 139, 566, 242, 42, 'منطقة الاستقبال', FS['pl']),
+    pills = pills if HDR in ('honey', 'frames') else [('pl', 139, 566, 242, 42, 'منطقة الاستقبال', FS['pl']),
              ('pm', 533, GRID_TOP + TOP_H - 34, 178, 34, 'غرفة العلاج', FS['psm']),
              ('pr', 795, GRID_TOP + TOP_H - 34, 190, 34, 'أحدث الأجهزة', FS['psm']),
              ('pb', 541, 572, 186, 37, 'تعقيم الأدوات', FS['psm'])]
@@ -245,20 +258,26 @@ def build(bleed_mm=0.0, marks_mm=0.0):
     # --- divider with centre notch
     dv = (f"M {X(39):.2f} {Y(632):.2f} L {X(505):.2f} {Y(632):.2f} L {X(521.5):.2f} {Y(646):.2f}"
           f" L {X(538):.2f} {Y(632):.2f} L {X(1014):.2f} {Y(632):.2f}")
-    if HDR != 'honey':
+    if HDR not in ('honey', 'frames'):
         P.append(f"<svg style='position:absolute;left:0;top:0' width='{PW:.2f}' height='{PH:.2f}'>"
                  f"<path d='{dv}' fill='none' stroke='{TEAL}' stroke-width='3.2' stroke-linejoin='round' "
                  f"stroke-linecap='round'/></svg>")
 
     # --- care section
     P.append(f"<img src='{png('sparkles.png')}' style='{box(45, 660, 50, 41)}'>")
-    P.append(text('title', 689, 0, ('رعاية دقيقة بالتقنيات الحديثة' if HDR == 'honey' else 'رعاية دقيقة وتقنيات حديثة'), 'Cairo', 900, FS['title'] * (0.905 if HDR == 'honey' else 1), TEAL, 'r'))
+    P.append(text('title', 689, 0, ('رعاية دقيقة بالتقنيات الحديثة' if HDR in ('honey', 'frames') else 'رعاية دقيقة وتقنيات حديثة'), 'Cairo', 900, FS['title'] * (0.905 if HDR in ('honey', 'frames') else 1), TEAL, 'r'))
     P.append(text('para1', 374, 0, 'نحرص على راحتك واهتمامك، ونستخدم التقنيات المناسبة',
                   'Cairo', 500, FS['para'], TEAL, 'c'))
     P.append(text('para2', 382.5, 0, 'لتشخيص دقيق وخطة علاج تناسب احتياجاتك.',
                   'Cairo', 500, FS['para'], TEAL, 'c'))
-    cols = [(94, ICON_SHIELD, 'تعقيم', 'وأمان'), (254, ICON_TOOTH, 'خطة علاج', 'مناسبة ليك'),
-            (418, ICON_SEARCH, 'تشخيص دقيق', 'ومبكر'), (594.5, ICON_PERSON, 'راحة واهتمام', 'بكل تفصيلة')]
+    # v32: columns evenly spaced; both label lines centred on the icon, same baseline in all four
+    # (the per-label OFF offsets from the old comp pushed them up to 5.5 px sideways and 2 px up/down)
+    _pitch = (594.5 - 94) / 3
+    cols = [(94 + k * _pitch, b, l1, l2) for k, (b, l1, l2) in enumerate(
+        [(ICON_SHIELD, 'تعقيم', 'وأمان'), (ICON_TOOTH, 'خطة علاج', 'مناسبة ليك'),
+         (ICON_SEARCH, 'تشخيص دقيق', 'ومبكر'), (ICON_PERSON, 'راحة واهتمام', 'بكل تفصيلة')])]
+    for k in range(4):
+        OFF[f'lab{k}a'] = (0.0, 926.0); OFF[f'lab{k}b'] = (0.0, 955.8)
     D = 103.0
     for i, (cx, body, l1, l2) in enumerate(cols):
         P.append(f"<div style='{box(cx - D/2, 822, D, D)}border:2.6px solid {TEAL};border-radius:50%;"
@@ -266,10 +285,23 @@ def build(bleed_mm=0.0, marks_mm=0.0):
         P.append(f"<div style='{box(cx - 34, 873.5 - 34, 68, 68)}'>{ico(body, 68, sw=3.3)}</div>")
         P.append(text(f'lab{i}a', cx, 0, l1, 'Cairo', 800, FS['lab'], TEAL, 'c'))
         P.append(text(f'lab{i}b', cx, 0, l2, 'Cairo', 800, FS['lab'], TEAL, 'c'))
-    for x in (175, 335, 508):
+    for x in [(cols[k][0] + cols[k + 1][0]) / 2 for k in range(3)]:
         P.append(f"<div style='{box(x - 1, 843, 2, 140)}background:{TEAL};opacity:.45'></div>")
-    P.append(f"<div style='{box(709, 663, 308, 324)}border-radius:22px 22px 56px 22px;overflow:hidden;"
-             f"background:url({png('ph_scan.png')}) center/cover no-repeat'></div>")
+    if HDR in ('frames', 'honey'):   # v20 frames, v32 honeycomb: sterilisation photo in place of the scanner, same frame style as the gallery
+        P.append(f"<div style='{box(709, 663, 308, 324)}box-sizing:border-box;border:2.6px solid {TEAL};"
+                 f"border-radius:10px 40px 10px 40px;background:#fff;padding:{FR_RING - 2.6:.2f}px;"
+                 f"box-shadow:0 6px 14px rgba(1,82,90,.22)'><div style='width:100%;height:100%;"
+                 f"border-radius:4px 34px 4px 34px;overflow:hidden;background:url({b64(A / 'hx_sterilisation.jpg', 'image/jpeg')}) "
+                 f"45% 60%/cover no-repeat'></div></div>")
+        ph = FR_CAP_FS * 1.75
+        P.append(f"<div id='capster' style='{box(709 + 154, 663 + 324 - FR_RING - 12 - ph)}transform:translateX(-50%);"
+                 f"height:{ph:.2f}px;padding:0 {FR_CAP_FS * 0.95:.2f}px;display:flex;align-items:center;background:{TEAL};"
+                 f"border:2px solid #fff;border-radius:{ph:.2f}px;white-space:nowrap;direction:rtl;font-family:Cairo;"
+                 f"font-weight:700;font-size:{FR_CAP_FS}px;line-height:1;color:#fff'>"
+                 f"<span style='position:relative;top:{FR_CAP_FS * 0.06:.2f}px'>غرفة التعقيم</span></div>")
+    else:
+        P.append(f"<div style='{box(709, 663, 308, 324)}border-radius:22px 22px 56px 22px;overflow:hidden;"
+                 f"background:url({png('ph_scan.png')}) center/cover no-repeat'></div>")
     # scanner photo is final (v13): no placeholder tag
 
     # --- location band (front wave shape), spans the full sheet incl. bleed
@@ -283,39 +315,21 @@ def build(bleed_mm=0.0, marks_mm=0.0):
     P.append(text('band', 451, 0, 'إزاي توصلنا؟', 'Cairo', 900, FS['band'], WHITE, 'r'))
 
     # map card — schematic placeholder until the real location is drawn
-    P.append(f"<div style='{box(51, 1095, 476, 216)}background:#fff;border-radius:18px;overflow:hidden'>"
+    P.append(f"<div style='{box(51, 1095, MAP_W, 216)}background:#fff;border-radius:18px;overflow:hidden'>"
              f"{map_svg()}</div>")
 
-    P.append(f"<div style='{box(545, 1067, 2, 243)}background:#fff;opacity:.55'></div>")
+    QX = 220.0   # v32: QR card moved to the right edge (the مستنيين زيارتك block is dropped to make room for the map)
+    P.append(f"<div style='{box(51 + MAP_W + 22, 1067, 2, 243)}background:#fff;opacity:.55'></div>")
 
     # QR card
-    P.append(f"<div style='{box(576, 1060, 221, 251)}border:2.4px dashed rgba(255,255,255,.85);"
+    P.append(f"<div style='{box(576 + QX, 1060, 221, 251)}border:2.4px dashed rgba(255,255,255,.85);"
              f"border-radius:20px;box-sizing:border-box'></div>")
-    P.append(text('qr1', 686, 0, 'امسح الكود للوصول إلينا', 'Cairo', 600, FS['qr'], WHITE, 'c'))
-    P.append(text('qr2', 686, 0, 'على Google Maps', 'Cairo', 600, FS['qr'], WHITE, 'c'))
-    P.append(f"<div style='{box(606, 1134, 160, 158)}background:#fff;border-radius:9px'></div>")
-    P.append(f"<div style='{box(686 - QR_SIZE / 2, 1213 - QR_SIZE / 2, QR_SIZE, QR_SIZE)}'>{qr_svg(QR_MAPS, QR_SIZE)}</div>")
+    P.append(text('qr1', 686 + QX, 0, 'امسح الكود للوصول إلينا', 'Cairo', 600, FS['qr'], WHITE, 'c'))
+    P.append(text('qr2', 686 + QX, 0, 'على Google Maps', 'Cairo', 600, FS['qr'], WHITE, 'c'))
+    P.append(f"<div style='{box(606 + QX, 1134, 160, 158)}background:#fff;border-radius:9px'></div>")
+    P.append(f"<div style='{box(686 + QX - QR_SIZE / 2, 1213 - QR_SIZE / 2, QR_SIZE, QR_SIZE)}'>{qr_svg(QR_MAPS, QR_SIZE)}</div>")
 
-    # right column (draft 1 structure): small pin + dot, dashed S-route, big pin, ticks, text, swoosh
-    def pin_path(cx, top, tip, R):
-        cy = top + R; k = (tip - cy) / R
-        return (f"M {cx:.1f} {tip:.1f} C {cx - .38*R:.1f} {cy + (k - .55)*R:.1f} {cx - R:.1f} {cy + .8*R:.1f} "
-                f"{cx - R:.1f} {cy:.1f} A {R:.1f} {R:.1f} 0 0 1 {cx + R:.1f} {cy:.1f} "
-                f"C {cx + R:.1f} {cy + .8*R:.1f} {cx + .38*R:.1f} {cy + (k - .55)*R:.1f} {cx:.1f} {tip:.1f} Z")
-    sv = [f"<path d='{pin_path(859, 1114, 1162, 18.5)}'/>",
-          "<circle cx='859' cy='1132' r='8.2'/>",
-          "<circle cx='859' cy='1176' r='6' fill='#fff' stroke='none'/>",
-          "<path d='M 870 1185 C 892 1192 909 1183 907 1167 C 905 1153 893 1151 896 1141 "
-          "C 899 1132 912 1129 927 1130' stroke-dasharray='9 7' stroke-width='3.4'/>",
-          f"<path d='{pin_path(961, 1091, 1160, 25)}'/>",
-          "<circle cx='961' cy='1116' r='11'/>",
-          "<path d='M 972 1183 L 970 1201 M 996 1183 L 986 1203' stroke-width='4.4'/>"]
-    P.append(f"<svg style='position:absolute;left:0;top:0;overflow:visible' width='{PW:.2f}' height='{PH:.2f}'>"
-             f"<g transform='translate({OX:.2f},{OY:.2f})' fill='none' stroke='#fff' stroke-width='3.6' "
-             f"stroke-linecap='round' stroke-linejoin='round'>{''.join(sv)}</g></svg>")
-    P.append(text('wait', 920, 0, 'مستنيين زيارتك', 'Cairo', 900, FS['wait'], WHITE, 'c'))
-    P.append(f"<svg style='{box(846, 1266, 148, 26)}' viewBox='0 0 148 26'>"
-             f"<path d='M 2 24 C 42 10 96 3 146 2 C 98 8 46 16 5 26 Z' fill='#fff'/></svg>")
+    # (v32: right column — pins, مستنيين زيارتك, swoosh — removed to widen the map)
 
     # --- phone pill + social row + address: shared module, identical on both sides
     P.extend(footer(box))
@@ -335,6 +349,84 @@ html,body{{width:{page_w}mm;height:{page_h}mm;background:#fff;overflow:hidden;
   transform:scale({sx:.6f},{sy:.6f});transform-origin:0 0;background:#fff}}
 img{{display:block}}
 </style></head><body><div id="page"><div id="stage">{body}</div></div></body></html>"""
+
+
+# ---- framed gallery (v19, doctors' note Dec 2026): no headline; the whole top is photos in curved
+# frames on a teal wave, each with a short caption pill naming the room. Reference px.
+# (asset, x, y, w, h, caption, object-position)
+FR_TOP, FR_BOT, FR_GAP, FR_L, FR_R = 34.0, 628.0, 14.0, 37.0, 1017.0
+# v20: entrance on the left at full height (the whole photo top to bottom, sides trimmed); the
+# sterilisation photo moved down in place of the scanner, so the right block is 2 over 3.
+FR_ENT_W = 420.0
+# v23: back to the v21 layout (entrance frame left at full height, landscape photos on the right,
+# GAL=A 5 photos / GAL=B 4 photos). The entrance photo is now shown whole: fitted to the frame width,
+# ratio kept, nothing cropped; the space above and below is a blurred, darkened copy of the same photo.
+GAL = os.environ.get('GAL', 'A')
+FR_ENT_W = 420.0
+_h = FR_BOT - FR_TOP
+_rx = FR_L + FR_ENT_W + FR_GAP
+_rw = FR_R - _rx
+_w2 = (_rw - FR_GAP) / 2
+_rh = (_h - 2 * FR_GAP) / 3
+_ry = [FR_TOP + k * (_rh + FR_GAP) for k in range(3)]
+_P = {'kashf': ('hx_treatment', 'غرفة الكشف', '50% 62%'), 'ilaj': ('hx_equipment', 'غرفة العلاج', '0% 58%'),
+      'recep': ('hx_reception', 'الاستقبال', '50% 50%'), 'wait': ('hx_waiting', 'صالة الانتظار', '50% 68%'),
+      'office': ('hx_office', 'مكتب الاستقبال', '50% 62%')}
+_LAY = {'A': [('kashf', 0, 0, 1), ('ilaj', 0, 1, 1), ('recep', 1, 0, 1), ('wait', 1, 1, 1), ('office', 2, 0, 2)],
+        'B': [('kashf', 0, 0, 1), ('ilaj', 0, 1, 1), ('recep', 1, 0, 2), ('wait', 2, 0, 2)]}.get(GAL, [])
+ENT_POS = os.environ.get('ENT_POS', '30% 50%')     # v22: entrance slid right inside its frame -> ZOOM + door
+FRAMES = [('hx_entrance', FR_L, FR_TOP, FR_ENT_W, _h, 'مدخل العيادة', ENT_POS)] + [
+    (_P[k][0], _rx + c * (_w2 + FR_GAP), _ry[r], _w2 if span == 1 else _rw, _rh, _P[k][1], _P[k][2])
+    for k, r, c, span in _LAY]
+if GAL == 'S':
+    # v22S: the whole entrance photo, uncropped: a square frame over rows 1-2 (inner box square, so the
+    # square photo fits edge to edge, no padding, no blur). Right of it 2 x 2; row 3 = office under the
+    # entrance and the TV corner of the reception area across the right.
+    _P['tv'] = ('hx_waiting_tv', 'ركن الاستراحة', '50% 36%')
+    _P['wait'] = ('hx_waiting', 'صالة الانتظار', '50% 68%')
+    _S = 2 * _rh + FR_GAP
+    _rx2 = FR_L + _S + FR_GAP
+    _w2b = (FR_R - _rx2 - FR_GAP) / 2
+    _y3 = FR_TOP + _S + FR_GAP
+    FRAMES = [('hx_entrance', FR_L, FR_TOP, _S, _S, 'مدخل العيادة', '50% 50%'),
+              (*_P['kashf'][:1], _rx2, FR_TOP, _w2b, _rh, *_P['kashf'][1:]),
+              (*_P['ilaj'][:1], _rx2 + _w2b + FR_GAP, FR_TOP, _w2b, _rh, *_P['ilaj'][1:]),
+              (*_P['recep'][:1], _rx2, _ry[1], _w2b, _rh, *_P['recep'][1:]),
+              (*_P['wait'][:1], _rx2 + _w2b + FR_GAP, _ry[1], _w2b, _rh, *_P['wait'][1:]),
+              (*_P['office'][:1], FR_L, _y3, _S, FR_BOT - _y3, *_P['office'][1:]),
+              (*_P['tv'][:1], _rx2, _y3, FR_R - _rx2, FR_BOT - _y3, *_P['tv'][1:])]
+FR_RAD = (40.0, 10.0)            # leaf corners: big radius top-right / bottom-left, small on the others
+FR_RING = 6.0                    # white frame inside the teal line
+FR_CAP_FS = 19.0                 # caption pill text (Cairo 700) = 2.7 mm
+FR_CAP_FS_NARROW = 17.0          # captions on the three narrow bottom frames
+WAVE_Y = 250.0                   # teal wave behind the top row ends around here
+
+
+def frames(OX, OY, PW, PH):
+    """Teal wave across the top (full bleed), then each photo in a leaf-cornered frame: teal line,
+    white ring, photo cover-cropped; caption pill at the bottom of the photo."""
+    W = PW
+    wave = (f"M 0 0 L {W:.2f} 0 L {W:.2f} {OY + WAVE_Y - 70:.2f} "
+            f"C {W * 0.72:.2f} {OY + WAVE_Y + 60:.2f} {W * 0.35:.2f} {OY + WAVE_Y - 120:.2f} 0 {OY + WAVE_Y + 10:.2f} Z")
+    out = [f"<svg style='position:absolute;left:0;top:0' width='{PW:.2f}' height='{PH:.2f}'>"
+           f"<path d='{wave}' fill='{TEAL}'/></svg>"]
+    a, b = FR_RAD
+    for i, (n, x, y, w, h, cap, pos) in enumerate(FRAMES):
+        rad = f"{b}px {a}px {b}px {a}px"
+        rin = f"{max(b - FR_RING, 2)}px {a - FR_RING}px {max(b - FR_RING, 2)}px {a - FR_RING}px"
+        out.append(f"<div style='position:absolute;left:{x + OX:.2f}px;top:{y + OY:.2f}px;width:{w:.2f}px;height:{h:.2f}px;"
+                   f"box-sizing:border-box;border:2.6px solid {TEAL};border-radius:{rad};background:#fff;"
+                   f"padding:{FR_RING - 2.6:.2f}px;box-shadow:0 6px 14px rgba(1,82,90,.22)'>"
+                   f"<div style='width:100%;height:100%;border-radius:{rin};overflow:hidden;"
+                   f"background:url({b64(A / (n + '.jpg'), 'image/jpeg')}) " + ((f"center/contain no-repeat, url({b64(A / (n + '_blur.jpg'), 'image/jpeg')}) center/cover" if pos == 'fit' else f"{pos}/cover")) + " no-repeat'></div></div>")
+        fs = FR_CAP_FS if w > 220 else FR_CAP_FS_NARROW
+        ph = fs * 1.75
+        out.append(f"<div id='cap{i}' style='position:absolute;left:{x + OX + w / 2:.2f}px;top:{y + OY + h - FR_RING - 12 - ph:.2f}px;"
+                   f"transform:translateX(-50%);height:{ph:.2f}px;padding:0 {fs * 0.95:.2f}px;"
+                   f"display:flex;align-items:center;background:{TEAL};border:2px solid #fff;border-radius:{ph:.2f}px;"
+                   f"white-space:nowrap;direction:rtl;font-family:Cairo;font-weight:700;font-size:{fs}px;"
+                   f"line-height:1;color:#fff'><span style='position:relative;top:{fs * 0.06:.2f}px'>{cap}</span></div>")
+    return ''.join(out)
 
 
 def hex_pts(cx, cy, r):
@@ -374,6 +466,11 @@ def honeycomb(OX, OY, PW, PH):
             f"{''.join(out)}</g></svg>")
 
 
+MAP_W = 700.0            # v32: map card widened (476 -> 700) for print-legible labels at A5
+MAP_SX = MAP_W / 476     # geometry is still authored on the 476-wide grid and stretched sideways
+MAP_FK = 1.32            # every label x1.32 (11.5 px -> 15.2 px = 6 pt); labels/arrows/pin are never stretched
+
+
 def map_svg():
     """Route map in the original flyer style (tinted blocks, white street grid, teal roads,
     dashed routes, solid teal pin with the white mark).
@@ -388,29 +485,40 @@ def map_svg():
     MARK_W = b64(A / 'zoom-logo-mark-white.svg', 'image/svg+xml')
     T, BG = TEAL, '#DFECEE'
     XL, XR = 44, 456                    # ش الزهراء (west road) and the east road, centre lines
-    YS, HW = 131, 13                    # main street centre line and half width
+    YS, HW = 131, 16                    # main street centre line and half width
     XC = 286                            # the clinic, south side (sketch x 735)
-    XI = 392                            # ش الإسراء meets the street (sketch x 1010)
+    XI = 392                            # ش الإسراء meets the street (sketch x 1010); restored in v29
+
+    SX, FK = MAP_SX, MAP_FK
+
+    def un(x, y, rot=0.0, k=1.0):
+        """Undo the sideways stretch around (x, y) so labels, arrows and the pin keep their shape."""
+        rr = f' rotate({rot:.1f})' if rot else ''
+        kk = f' scale({k:.3f})' if k != 1 else ''
+        return f" transform='translate({x:.2f} {y:.2f}) scale({1/SX:.5f} 1){kk}{rr} translate({-x:.2f} {-y:.2f})'"
 
     def t(x, y, s, fs=12.5, w=700, col=None, rot=0.0, halo=True):
-        r = f" transform='rotate({rot:.1f} {x:.1f} {y:.1f})'" if rot else ''
+        fs = fs * FK
+        r = un(x, y, rot)
         h = f" stroke='{BG}' stroke-width='3.2' stroke-linejoin='round' paint-order='stroke'" if halo else ''
         return (f"<text class='lb' x='{x:.1f}' y='{y:.1f}' font-family='Cairo' font-weight='{w}' font-size='{fs}' "
                 f"fill='{col or T}' text-anchor='middle'{h}{r}>{s}</text>")
 
     def box(x, y, w, s, fs=12):
-        return (f"<g class='lb'><rect x='{x - w/2}' y='{y - 10}' width='{w}' height='20' rx='4' fill='#fff' "
-                f"stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3, s, fs, halo=False) + "</g>")
+        w, hh = w * FK, 20 * FK
+        return (f"<g class='lb'><rect{un(x, y)} x='{x - w/2:.2f}' y='{y - hh/2:.2f}' width='{w:.2f}' height='{hh:.2f}' rx='4' "
+                f"fill='#fff' stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3 * FK, s, fs, halo=False) + "</g>")
 
     def pill(x, y, w, s, fs=12):
-        return (f"<g class='lb'><rect x='{x - w/2}' y='{y - 9.5}' width='{w}' height='19' rx='9.5' fill='#fff' "
-                f"stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3, s, fs, halo=False) + "</g>")
+        w, hh = w * FK, 19 * FK
+        return (f"<g class='lb'><rect{un(x, y)} x='{x - w/2:.2f}' y='{y - hh/2:.2f}' width='{w:.2f}' height='{hh:.2f}' "
+                f"rx='{hh/2:.2f}' fill='#fff' stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3 * FK, s, fs, halo=False) + "</g>")
 
     grid = ''.join(f"<path d='{d}'/>" for d in [
-        'M 176 34 L 176 104', 'M 250 24 L 250 100', 'M 96 150 L 96 200', 'M 196 152 L 196 216',
+        'M 176 34 L 176 90', 'M 250 24 L 250 66', 'M 96 174 L 96 200', 'M 196 152 L 196 216',
         'M 70 208 L 180 208', 'M 330 196 L 380 196'])
     # pin: stands on the south side, tip on the clinic's door (south kerb zone)
-    ty, R = 196, 22
+    ty, R = 186, 22                     # v25: tip raised so the name fits under it
     py = ty - 54
     k = (ty - py) / R
     pin = (f"M {XC} {ty} C {XC - .38*R:.1f} {py + (k - .55)*R:.1f} {XC - R} {py + .8*R:.1f} "
@@ -427,7 +535,8 @@ def map_svg():
         body = (f"M {x0:.1f} {y0:.1f} Q {cx} {cy} {x1:.1f} {y1:.1f}" if cx is not None else f"M {x0:.1f} {y0:.1f} L {x1:.1f} {y1:.1f}")
         hx = (f"M {x1 - ux*h - uy*h*0.85:.1f} {y1 - uy*h + ux*h*0.85:.1f} L {x1} {y1} "
               f"L {x1 - ux*h + uy*h*0.85:.1f} {y1 - uy*h - ux*h*0.85:.1f}")
-        return (f"<path d='{body} {hx}' fill='none' stroke='{col}' stroke-width='{w}' "
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        return (f"<path{un(mx, my)} d='{body} {hx}' fill='none' stroke='{col}' stroke-width='{w}' "
                 f"stroke-linecap='round' stroke-linejoin='round'/>")
 
     def chain(pts, step=21, seg=11):
@@ -445,57 +554,61 @@ def map_svg():
 
     def arrows():
         """How to reach the clinic: from the Autostrad down ش الزهراء then east along ش عبد الرسول;
-        from كارفور الدائري down the east road, from مول 50 up the east road, and down ش الإسراء,
+        from كارفور الدائري down the east road, from مول 50 up the east road,
         then west along ش عبد الرسول. All arrows point towards the clinic, white on the teal roads."""
-        yn = YS - 8.5                              # north half of ش عبد الرسول (names sit on the south half)
+        yn = YS - 10.5                              # north half of ش عبد الرسول (names sit on the south half)
         return (chain([(XL, 18), (XL, YS - 20)]) + chain([(XL + 20, yn), (XC - 26, yn)])
                 + chain([(XR - 4, 26), (XR - 4, YS - 20)]) + chain([(XR + 4, 194), (XR + 4, YS + 18)], step=19)
                 + chain([(XR - 16, yn), (XC + 26, yn)]) + chain([(XI, 90), (XI, YS - 18)], step=19))
 
-    return (f"<svg viewBox='0 0 476 216' width='476' height='216' style='display:block'>"
-            f"<rect width='476' height='216' fill='{BG}'/>"
+    return (f"<svg viewBox='0 0 {MAP_W:.2f} 216' width='{MAP_W:.2f}' height='216' style='display:block'>"
+            f"<rect width='{MAP_W:.2f}' height='216' fill='{BG}'/><g transform='scale({SX:.5f} 1)'>"
             f"<g stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none'>{grid}</g>"
             f"<rect x='60' y='176' width='36' height='20' rx='3' fill='#C4DDE1'/>"
             # Autostrad (teal, top left) and the main street
             f"<rect x='-4' y='0' width='214' height='20' fill='{T}'/>"
-            + t(124, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False) +
+            + t(124, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False)
+            # v24: the sketch marks the Autostrad two-way (double arrow at each end)
+            + arr(70, 10, 82, 10, '#fff', w=1.8, h=3.0) + arr(82, 10, 70, 10, '#fff', w=1.8, h=3.0)
+            + arr(170, 10, 182, 10, '#fff', w=1.8, h=3.0) + arr(182, 10, 170, 10, '#fff', w=1.8, h=3.0) +
             # every road in the same teal, all joined: ش الزهراء (down from the Autostrad, curving into
-            # the street), the east road (كارفور الدائري - مول 50), ش الإسراء, and ش عبد الرسول
-            f"<path d='M {XL} 10 L {XL} {YS - 16} Q {XL} {YS} {XL + 16} {YS}' stroke='{T}' stroke-width='22' fill='none'/>"
-            f"<path d='M {XR} -4 L {XR} 220' stroke='{T}' stroke-width='22'/>"
-            f"<path d='M {XI} 24 L {XI} {YS}' stroke='{T}' stroke-width='16'/>"
+            # the street), the east road (كارفور الدائري - مول 50) and ش الإسراء and ش عبد الرسول (v29: ش الإسراء restored, as in the sketch)
+            f"<path d='M {XL} 10 L {XL} {YS - 16} Q {XL} {YS} {XL + 16} {YS}' stroke='{T}' stroke-width='22' fill='none' transform='translate({XL} 0) scale({1/SX:.5f} 1) translate({-XL} 0)'/>"
+            f"<path d='M {XR} -4 L {XR} 220' stroke='{T}' stroke-width='{22 / SX:.2f}'/>"
+            f"<path d='M {XI} 24 L {XI} {YS}' stroke='{T}' stroke-width='{21 / SX:.2f}'/>"
             f"<rect x='{XL + 8}' y='{YS - HW}' width='{XR - XL - 8}' height='{2*HW}' fill='{T}'/>"
-            + t(168, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False)
-            + t(378, YS + 7.5, 'ش عبد الرسول', 13.5, 800, '#fff', halo=False) +
+            + t(168, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False)
+            + t(378, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False) +
             # traffic arrows, copied from the sketch (white on teal roads, teal on white roads)
             arrows() +
             # army wall, south side of the east part
             f"<path d='M 318 {YS + HW + 7} L 398 {YS + HW + 7}' stroke='#9CC4CB' stroke-width='6' stroke-linecap='round'/>"
             # west sheet
             + t(19, 32, 'بنزينة', 11)
-            + t(19, 80, 'التوحيد والنور', 10.5, rot=-90)
+            + t(13.5, 76, 'التوحيد', 10.5, rot=-90) + t(24.5, 76, 'والنور', 10.5, rot=-90)
             + box(19, 124, 34, 'مسجد', 11)
-            + t(64, 62, 'ش الزهراء', 12, rot=-90)
+            + t(58, 68, 'شارع الزهراء', 10.5, rot=-90) + t(71, 68, 'الرئيسي', 10.5, rot=-90)   # v28: name confirmed by the user (4 Dec)
             + box(128, 62, 84, 'مسجد الزهراء')
-            + t(116, 106, 'عمارة هايبر إلكتريك', 11.5)
+            + t(124, 106, 'عمارة هايبر إلكتريك', 11.5)
             + t(82, 164, 'ماركت المصطفى') + t(144, 188, 'صيدلية سلام')
             # east sheet, north side
-            + t(266, 109, 'ماركت الفتح')
-            + t(298, 86, 'أسواق عرفة')
-            + t(344, 109, 'ماركت الربيع')
-            + t(358, 86, 'صيدلية', 12)
-            + box(326, 48, 84, 'مسجد المعراج')
-            + t(XI + 3.8, 54, 'ش الإسراء', 10.5, 800, '#fff', rot=-90, halo=False)
-            + t(422, 84, 'كنتاكي', 11.5) + t(422, 98, 'ومؤمن', 11.5)
+            # v24: one row in the sketch's order, each name on two lines as the doctors wrote them
+            + t(253, 88, 'ماركت', 11.5) + t(253, 107, 'الفتح', 11.5)
+            + t(290, 88, 'أسواق', 11.5) + t(290, 107, 'عرفة', 11.5)
+            + t(326.5, 88, 'ماركت', 11.5) + t(326.5, 107, 'الربيع', 11.5)
+            + t(361, 98, 'صيدلية', 11.5)
+            + box(339, 48, 76, 'مسجد المعراج', 11.5)
+            + t(XI + 3.8, 72, 'ش الإسراء', 10.5, 800, '#fff', rot=-90, halo=False)
+            + t(422, 66, 'عمارة', 11.5) + t(422, 84, 'كنتاكي', 11.5) + t(422, 102, 'ومؤمن', 11.5)   # v30: عمارة as in the sketch
             # east sheet, south side
             + t(358, 176, 'سور الجيش')
-            + t(420, 166, 'النصر', 11.5) + t(420, 180, 'للملابس', 11.5)
+            + t(420, 164, 'النصر', 11.5) + t(420, 182, 'للملابس', 11.5)
             + pill(426, 12, 86, 'كارفور الدائري') + pill(428, 205, 64, 'مول 50', 12.5) +
             # clinic
-            f"<path d='{pin}' fill='{T}' stroke='#fff' stroke-width='2.6' stroke-linejoin='round'/>"
-            f"<image href='{MARK_W}' x='{XC - 18}' y='{py - 18}' width='36' height='36'/>"
-            + t(232, 190, 'عيادة زووم', 15, 800) +
-            f"</svg>")
+            f"<g{un(XC, ty)}><path d='{pin}' fill='{T}' stroke='#fff' stroke-width='2.6' stroke-linejoin='round'/>"
+            f"<image href='{MARK_W}' x='{XC - 18}' y='{py - 18}' width='36' height='36'/></g>"
+            + t(XC, 207, 'عيادة زووم للأسنان', 13.5, 800) +   # v25: name under the pin
+            f"</g></svg>")
 
 
 if __name__ == '__main__':

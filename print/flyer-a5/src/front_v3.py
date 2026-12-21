@@ -30,27 +30,94 @@ def plain_html():
     e = s.find("</div>", j) + len("</div>")
     assert st > 0 and e > st
     s = s[:st] + '\n'.join(footer(box)) + s[e:]
-    return heavier_wordmark(s)
+    return readability(heavier_wordmark(s))
 
 
 # Front v7 (doctors' notes, Dec 2026): ZOOM bolder, DENTAL CLINIC darker and bolder.
 # Questrial has one weight, so the extra weight is an outline stroke in the text's own colour
 # (vector, same letterforms, same size and position; grows each stem by the stroke width).
-ZOOM_STROKE = 2.6                 # ref px on 86.76 px ZOOM  (~3 % of the em)
-DENTAL_STROKE = 1.1               # ref px on 36.76 px DENTAL CLINIC
+# Front v8 (Dec 2026): ZOOM larger (86.76 -> 100 px, tracking tightened so the lockup stays narrow),
+# ZOOM / DENTAL CLINIC / tagline bolder, lower lockup moved down to make room.
+ZOOM_FS = 100.0                   # ref px (v7: 86.76)
+ZOOM_LS = 3.5                     # ref px tracking (v7: 9.84)
+ZOOM_TOP = 222.5                  # div top; puts the ink top ~12 px under the logo mark
+ZOOM_DX = 2.8                     # horizontal nudge so ZOOM's ink centre sits on DENTAL CLINIC's
+ZOOM_STROKE = 3.6                 # ref px (v7: 2.6)
+DENTAL_STROKE = 2.0               # ref px on 36.76 px DENTAL CLINIC (v7: 1.1)
 DENTAL_COL = '#01525A'            # brand deep teal (was #0A7183)
+LOCK_DY = 7.0                     # DENTAL CLINIC, rule and tagline move down this much
+TAG_BOLD = 15                     # tagline art: square dilation kernel in source px (2964 px wide art)
 
 
 def heavier_wordmark(s):
-    z = ("font-family:Questrial;font-size:86.76px;line-height:86.76px;color:#0A7183;letter-spacing:9.84px;"
+    z = ("<div style='position:absolute;left:660.00px;top:228.00px;width:345.00px;text-align:center;"
+         "font-family:Questrial;font-size:86.76px;line-height:86.76px;color:#0A7183;letter-spacing:9.84px;"
          "white-space:nowrap'><span id='zoom'>")
-    d = ("font-family:Questrial;font-size:36.76px;line-height:36.76px;color:#0A7183;letter-spacing:1.21px;"
+    d = ("<div style='position:absolute;left:660.00px;top:308.00px;width:345.00px;text-align:center;"
+         "font-family:Questrial;font-size:36.76px;line-height:36.76px;color:#0A7183;letter-spacing:1.21px;"
          "white-space:nowrap'><span id='dental'>")
-    assert s.count(z) == 1 and s.count(d) == 1
-    s = s.replace(z, z.replace("white-space:nowrap'",
-                               f"white-space:nowrap;-webkit-text-stroke:{ZOOM_STROKE}px #0A7183;paint-order:stroke fill'"))
-    s = s.replace(d, d.replace("color:#0A7183", f"color:{DENTAL_COL}").replace(
+    rule = "left:695.00px;top:354.00px;width:272.00px;height:3.50px"
+    assert s.count(z) == 1 and s.count(d) == 1 and s.count(rule) == 1
+    s = s.replace(z, f"<div style='position:absolute;left:{660 + ZOOM_DX:.2f}px;top:{ZOOM_TOP:.2f}px;width:345.00px;"
+                     f"text-align:center;font-family:Questrial;font-size:{ZOOM_FS}px;line-height:{ZOOM_FS}px;"
+                     f"color:#0A7183;letter-spacing:{ZOOM_LS}px;text-indent:{ZOOM_LS}px;white-space:nowrap;"
+                     f"-webkit-text-stroke:{ZOOM_STROKE}px #0A7183;paint-order:stroke fill'><span id='zoom'>")
+    s = s.replace(d, d.replace("top:308.00px", f"top:{308 + LOCK_DY:.2f}px").replace(
+        "color:#0A7183", f"color:{DENTAL_COL}").replace(
         "white-space:nowrap'", f"white-space:nowrap;-webkit-text-stroke:{DENTAL_STROKE}px {DENTAL_COL};paint-order:stroke fill'"))
+    s = s.replace(rule, rule.replace("top:354.00px", f"top:{354 + LOCK_DY:.2f}px"))
+    return bolder_tagline(s)
+
+
+def bolder_tagline(s):
+    """The tagline is placed art (geometric Kufi, not a live font): thicken it with a square dilation of
+    the alpha (keeps the square terminals), pad so nothing clips, recolour to exact TEAL."""
+    import base64, io, cv2
+    key = "style='position:absolute;left:696.00px;top:364.00px;width:270.00px;height:43.55px;'"
+    i = s.index(key); st = s.rfind("<img src='data:image/png;base64,", 0, i)
+    b64 = s[st + len("<img src='data:image/png;base64,"):s.index("'", st + 40)]
+    im = np.array(Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGBA'))
+    p = TAG_BOLD
+    a = np.pad(im[..., 3], p)
+    a = cv2.dilate(a, np.ones((TAG_BOLD, TAG_BOLD), np.uint8))
+    out = np.zeros(a.shape + (4,), np.uint8); out[..., :3] = (10, 113, 131); out[..., 3] = a
+    buf = io.BytesIO(); Image.fromarray(out).save(buf, 'PNG')
+    k = 270.0 / im.shape[1]
+    new = (f"<img id='tagimg' src='data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}' "
+           f"style='position:absolute;left:{696 - p * k:.2f}px;top:{364 + LOCK_DY - p * k:.2f}px;"
+           f"width:{270 + 2 * p * k:.2f}px;height:{43.55 + 2 * p * k:.2f}px;'>")
+    return s[:st] + new + s[i + len(key) + 1:]
+
+
+# Front v8: small text heavier, centre column follows the wider services column.
+SMALL_W = {"sd": 700, "qr": 700, "care": 700, "foot": 600}
+ADDR_STROKE = 0.6                 # ref px
+QR_LABEL_FS = 19.66               # v7: 17.45, now the same size as the caption under the QR
+CENTRE_DX = 26.0                  # centre column (رعاية متكاملة, family art, نحن نهتم) moves right
+
+
+def readability(s):
+    n = 0
+    for sid in ('sd129', 'sd312', 'sd496'):
+        i = s.index(f"<span id='{sid}_0'>"); st = s.rfind("<div", 0, i)
+        seg = s[st:i]; assert 'font-weight:600' in seg
+        s = s[:st] + seg.replace('font-weight:600', f"font-weight:{SMALL_W['sd']}") + s[i:]; n += 1
+    old = "font-family:Cairo;font-weight:500;font-size:19.66px"          # امسح الكود / أو تواصل معنا
+    assert s.count(old) == 1; s = s.replace(old, old.replace('500', str(SMALL_W['qr'])))
+    old = "font-family:Cairo;font-weight:600;font-size:28.89px"         # نحن نهتم / بابتسامة أسرتك
+    assert s.count(old) == 1; s = s.replace(old, old.replace('600', str(SMALL_W['care'])))
+    # (v31: handle/address weight now set in footer_parts)
+    # (v31: handle/address weight now set in footer_parts)
+    # address: a heavier cut would run into the handle, so add ink with a white outline (same advances)
+    old = "<span id='addr2' style='white-space:nowrap;direction:rtl'>"
+    assert s.count(old) == 1
+    s = s.replace(old, old.replace("direction:rtl'", f"direction:rtl;-webkit-text-stroke:{ADDR_STROKE}px #fff;paint-order:stroke fill'"))
+    old = "font-family:Cairo;font-weight:700;font-size:17.45px"         # احجز موعدك الآن
+    assert s.count(old) == 1; s = s.replace(old, f"font-family:Cairo;font-weight:700;font-size:{QR_LABEL_FS}px")
+    for old in ("left:419.00px;top:962.00px", "left:431.00px;top:1120.00px", "left:425.00px;top:1209.00px"):
+        assert s.count(old) == 1
+        x = float(old.split('left:')[1].split('px')[0])
+        s = s.replace(old, old.replace(f'left:{x:.2f}px', f'left:{x + CENTRE_DX:.2f}px'))
     return s
 
 

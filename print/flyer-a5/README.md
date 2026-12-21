@@ -7,10 +7,10 @@ Everything here rebuilds from source with one command.
 
 | Side | Version | Status |
 |---|---|---|
-| Front | v7 | **Press-ready.** ZOOM bolder, DENTAL CLINIC darker and bolder, services bolder; doctors' 12-line services list (7.0 pt), social row (Instagram, Facebook, TikTok, @handle) |
-| Back | v18 / v18-white | **Proof only.** Honeycomb gallery; route map: Google Maps geometry + every landmark from the hand sketch, original map style, labels enlarged and de-overlapped; Google Maps QR in; honeycomb photos still to confirm |
+| Front | v8 | **Press-ready.** ZOOM larger, wordmark and tagline bolder, services 8.0 pt, small text heavier (v7: ZOOM bolder, DENTAL CLINIC darker and bolder, services bolder; doctors' 12-line services list (7.0 pt), social row (Instagram, Facebook, TikTok, @handle)) |
+| Back | v27 | **Proof only.** Framed photo gallery (entrance left at full height, 5 landscape photos with room captions, no headline); sterilisation photo in the care section; map corrected against the doctors' sketch (west road ش الزيتون (الجيش), clinic name under the pin, no ش الإسراء) |
 
-Final files: `release/front-v7_back-v18/` (previous: `release/front-v7_back-v17/`, `release/front-v7_back-v16/`, `release/front-v7_back-v15/`, `release/front-v7_back-v14/`, `release/front-v6_back-v14/`, `release/front-v6_back-v13/`, `release/front-v6_back-v12/`, `release/front-v6_back-v11/`, `release/front-v6_back-v10/`, `release/front-v6_back-v9/`, `release/front-v6_back-v8/`, `release/front-v6_back-v7/`, `release/front-v6_back-v6/`, `release/front-v6_back-v5/`, `release/front-v5_back-v4/`)
+Final files: `release/front-v9_back-v32/` (front v9 + back v32-honeycomb, A5 press). Earlier releases (front-v5_back-v4 … front-v8_back-v30) are in git history only.
 
 | File | Use |
 |---|---|
@@ -20,7 +20,6 @@ Final files: `release/front-v7_back-v18/` (previous: `release/front-v7_back-v17/
 | `ZoomDental_Flyer_A5_BACK_v18_PROOF.pdf`, `..._v18-white_PROOF.pdf` / `_300dpi.png` | back, two honeycomb variants, approval proof |
 | `Zoom_Dental_Flyer_A5_Front_Back_v7_v18.pdf`, `..._v7_v18-white.pdf` | both sides, for WhatsApp approval |
 | `COLOUR_SPEC_v7.txt` | printer spec and change log |
-| `zoom_flyer_a5_pacchetto.zip` | the whole working set (src, reference, this release, HANDOFF.md) to continue in another session |
 
 ## Layout
 
@@ -117,3 +116,19 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v7_back-v16` | v7 | v16, v16-white | map redrawn exactly from the doctors' new sketch (Dec 2026) |
 | `flyer-a5/front-v7_back-v17` | v7 | v17, v17-white | map: traffic arrows exactly as in the sketch |
 | `flyer-a5/front-v7_back-v18` | v7 | v18, v18-white | map: all roads teal and joined; route arrows towards the clinic |
+| `flyer-a5/front-v8_back-v18` | v8 | v18, v18-white | front: ZOOM larger, wordmark + tagline bolder, services 8.0 pt, small text heavier |
+| `flyer-a5/front-v8_back-v19` | v8 | v19 | back: framed photo gallery with room captions instead of honeycomb, no headline |
+| `flyer-a5/front-v8_back-v20` | v8 | v20 | back: entrance full height, sterilisation replaces scanner, office = مكتب الاستقبال |
+| `flyer-a5/front-v8_back-v21` | v8 | v21A, v21B | back: landscape photos right of the entrance; A = 5 photos, B = 4 |
+| `flyer-a5/front-v8_back-v22` | v8 | v22A, v22B | back: entrance shown whole; right column of 3 (A) or 4 (B) landscape photos |
+| `flyer-a5/front-v8_back-v23` | v8 | v23A, v23B | back: v21 layout, entrance photo whole on a blurred copy of itself |
+| `flyer-a5/front-v8_back-v22` | v8 | v22A, v22S | back: entrance re-framed (A slid, S whole photo square) |
+| `flyer-a5/front-v8_back-v23` | v8 | v23 | back: entrance photo moved left in its frame (ENT_POS 30%) |
+| `flyer-a5/front-v8_back-v24` | v8 | v24 | back: map corrected against the doctors sketch |
+| `flyer-a5/front-v8_back-v25` | v8 | v25 | back map: no ش الزهراء (road = الشارع الرئيسي), clinic name under the pin |
+| `flyer-a5/front-v8_back-v26` | v8 | v26 | back map: west road ش الزيتون (الجيش) |
+| `flyer-a5/front-v8_back-v27` | v8 | v27 | back map: ش الإسراء removed (does not exist) |
+| `flyer-a5/front-v8_back-v28` | v8 | v28 | back: west road شارع الزهراء الرئيسي; clinic name under the pin |
+| `flyer-a5/front-v8_back-v29` | v8 | v29 | back: ش الإسراء restored as in the sketch |
+| `flyer-a5/front-v8_back-v30` | v8 | v30, v30-honeycomb | back PRESS: final map, framed gallery and honeycomb versions |
+| `flyer-a5/front-v9_back-v32` | v9 | v32-honeycomb | PRESS: honeycomb only, wider legible map, icons aligned, sterilisation photo, address spacing |

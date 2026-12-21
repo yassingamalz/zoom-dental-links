@@ -1,0 +1,310 @@
+ZOOM DENTAL CLINIC — A5 FLYER v6 — PRINTER SPECIFICATION
+=====================================================
+
+TRIM        148 x 210 mm (A5), portrait
+BLEED       3 mm all round  -> artwork 154 x 216 mm
+PRESS PAGE  164 x 226 mm (includes crop-mark margin)
+RESOLUTION  vector text + 300 dpi minimum on all placed images
+COLOUR      CMYK, no spot plates required
+
+FILES
+  ZoomDental_Flyer_A5_v6_PRESS_cropmarks_CMYK.pdf   <- SEND THIS TO PRESS
+  ZoomDental_Flyer_A5_v6_bleed_CMYK.pdf             bleed only, no marks
+  ZoomDental_Flyer_A5_v6_plain.pdf                  148x210, RGB, for on-screen approval
+  ZoomDental_Flyer_A5_v6_300dpi.png                 raster proof
+
+BRAND TEAL
+  HEX          #0A7183
+  CMYK build   C 88  M 43  Y 39  K 10
+  Pantone ref  7715 C  (alt: 3155 C)
+  If matching to Pantone, 7715 C takes priority over the CMYK build.
+
+INK
+  Total area coverage (TAC) peak    256%   — within a 300% limit
+  No area exceeds 300%. No rich black anywhere in the artwork.
+  Crop marks are 100% K only (single plate) — do not convert to rich black.
+
+QR CODE
+  Target        https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=flyer
+  Error corr.   M
+  Printed size  24.7 mm  ->  module 0.433 mm
+  Quiet zone    4 modules, built into the artwork
+  Printed on a white panel. Do NOT scale below 24 mm or the modules
+  drop under the reliable print floor. Please proof-scan one sheet
+  off the press before the full run.
+
+FONTS
+  Cairo (Regular / Medium / SemiBold / Bold / Black) — Arabic
+  Montserrat (Medium / SemiBold) — Latin
+  All embedded and subsetted. No font files needed at your end.
+
+NOTES
+  - Background is pure white paper — no flat tint to print.
+  - The teal wedge (top-left) and the teal band (bottom) both run to
+    the bleed edge. Do not scale artwork to fit.
+
+CHANGES IN v2 (vs v1)
+  - Full logo lockup restored: ZOOM / DENTAL CLINIC / rule / Arabic tagline
+    Wordmark set in Questrial (closest match to the original letterforms:
+    shortened M vertex, circular O, flat Z terminals).
+  - Step arrows changed from thin stroked chevrons to solid filled arrows.
+  - Step headings Cairo Bold -> ExtraBold; descriptions Regular -> SemiBold.
+  - Sparkle marks corrected: were stretched to aspect 2.01 against a source
+    aspect of 1.23. Now placed uniformly at 98 x 80 px.
+  - Arabic tagline is placed as high-resolution art, not live type (Chromium
+    mis-shapes that specific string inside the scaled stage). Effective
+    resolution on the trim exceeds 1900 dpi. All other text remains live vector.
+
+v2 REVISION (this build)
+  - Bottom teal wave now spans the full sheet including bleed. Previously the
+    curve stopped at the trim edge and shelved flat into the bleed, leaving a
+    visible kink at the left edge of the press file.
+  - Location pin moved to the left of the address, matching the Instagram and
+    WhatsApp icons.
+  - Crop-mark layer rebuilt with no font resource, so preflight reports no
+    missing or non-embedded fonts.
+
+v3 REVISION (this build)
+  - Footer social row: Instagram, Facebook and TikTok icons followed by the handle
+    @zoom_dental_clinic_cairo (was a single Instagram icon without @).
+  - Footer icons (WhatsApp, social set, location pin) vertically centred on the body
+    of their text, measured, within 0.7 px.
+  - Bleed built by edge extension: the trim artwork is unchanged and each trim edge's
+    colour is carried 3 mm outward. Strips overlap the trim by 0.28 mm, so no seam.
+  - The back side is a separate file and is still a proof (placeholder photos, map, QR).
+
+v4 REVISION (this build)
+  - Services list expanded from 6 to 10 lines (refined from the clinic's 12-item list),
+    same column, same check bullets. Heading moved up 12 px; the list now runs from
+    under the heading to just above the phone pill. Text 9.8 pt, check icons centred
+    on each line. No other change.
+  - An alternative file with all 12 services is supplied as *_v6_ALT_12services_*.
+    Its list text is 7.1 pt.
+
+v6 REVISION (this build)
+  - Services list is now 11 lines: cleaning/polishing and whitening split back into two
+    lines; zirconia/Emax line reads "تركيبات زيركون وإيماكس". Text 8.9 pt.
+
+v6 REVISION (this build, 2026-11-03)
+  - Services list replaced with the doctors' signed list: all 12 services, exact wording and
+    order as given ("كشف شامل" … "زراعة الاسنان"), same column, same check bullets.
+    Text 7.0 pt (set by the longest line, "ابتسامة هوليوود الثابتة و المتحركة"). No other change.
+
+BACK v5 (proof, 2026-11-03)
+  - Header and photo grid replaced by a honeycomb gallery of regular pointy-top hexagons in three
+    sizes, all edges parallel: lateral cells R 215 (run past the page edges), diagonal cells
+    R 130, centre R 172.5 = the mean of the two, so every lateral/diagonal gap is exactly 12 px.
+    The centre holds the whole entrance with the facade sign. No outline-only cells. The top
+    row runs past the top trim by design; the flipped corner wedge shows top right.
+  - Title "اتعرّف على عيادتنا" and the old divider removed.
+  - Section title now "رعاية دقيقة بالتقنيات الحديثة" (set 9.5% smaller to clear the sparkles).
+  - Photos are the clinic's own (originals in photos-src/): centre entrance + sign, top-left
+    reception, top-right treatment room, left hallway, right treatment room detail,
+    bottom-left waiting area, bottom-right sterilisation.
+    Still placeholders: intraoral scanner photo (ph_scan.png), map, QR.
+
+BACK v6 (this release)
+  - Route map redrawn from the clinic's hand sketch: ش عبد الرسول between the
+    Autostrad (via ش الزهراء) and the Carrefour El-Daery / El-Haramain mall road,
+    clinic opposite ماركت الفتح next to سور الجيش. Two dashed routes, one from each end.
+  - Back is still a proof: photos and the Google Maps QR to confirm. Front unchanged (v6).
+
+BACK v7 (this release)
+  - Map restyled back to the original flyer style (tinted blocks, white street grid,
+    one teal main road, dashed routes, solid teal pin) with v6's layout from the
+    clinic's sketch. Clinic pin on the south kerb of ش عبد الرسول, labelled عيادة زووم.
+
+BACK v8 (this release)
+  - Map back to the v4 composition (diagonal teal road at the top, angled street grid,
+    pin below the road, shop icon, area names along the bottom). Road named ش عبد الرسول,
+    landmark "أمام أسواق الفتح", route turns off the road down to the clinic as in the
+    clinic's sketch. No north arrow and no "MAP PLACEHOLDER" tag.
+
+BACK v9 (this release)
+  - Map follows the clinic's hand sketch exactly, in the original map style: Autostrad,
+    بنزينة, ش الزهراء with التوحيد والنور and the mosque; ش عبد الرسول with every shop the
+    sketch names on both sides; مسجد المعراج and ش الإسراء; سور الجيش and النصر للملابس;
+    the Carrefour El-Daery / El-Haramain mall road. Routes from both ends to the clinic.
+
+BACK v10 (proof)
+- Route map: geometry taken from Google Maps (reference/google_maps_1-3.jpg), landmarks from the
+  clinic's hand sketch. ش عبد الرسول comes in from the west, the clinic sits at the bend, and the
+  street turns south-east towards the Carrefour El-Daery / mall road.
+- "مول الحرمين" in the sketch read as "مول الخمسين" (Hub 50 Mall on Google Maps). To confirm.
+- Same colours as v9: tint #DFECEE, blocks #C4DDE1, wall #9CC4CB, roads and pin TEAL #0A7183.
+
+BACK v11 (proof)
+- Map labels only: all shop and landmark names horizontal and larger (12-13 ref px, about 5 pt;
+  street names 13.5, clinic 15), with a halo in the map tint so roads and grid never cut them.
+- Street names sit on the south half of the teal street, route dashes on the north half: no overlap.
+- Labels repositioned so none overlap each other, the pin or the card edge (check_map_labels.py).
+- Geometry and colours unchanged from v10.
+
+BACK v12 (proof)
+- Mall label is now "مول 50" (Hub 50 Mall), as the clinic asked.
+- The mall corner is cleaned up: the street now ends on the east road above the pill instead of
+  running under it; ماركت الربيع lifted off the street. Everything else as v11.
+
+BACK v13 (proof), two variants
+- Scanner photo accepted as final: the PLACEHOLDER tag on it is removed (both variants).
+- v13       : honeycomb as v12, empty side cells light teal #D7E9EC.        (HC_FILL=tint, default)
+- v13-white : empty side cells white with a 3 px TEAL outline, like the photo cells; the two teal
+              cells (one with the logo) stay teal.                           (HC_FILL=white)
+- Map unchanged from v12.
+
+BACK v14 (proof), two variants (v14 = light-teal empty cells, v14-white = white empty cells)
+- Google Maps QR added, replacing the placeholder.
+  Target   https://www.google.com/maps/place/?q=place_id:ChIJGwqoLuI5WBQRDiV81l6BqTM
+  Listing  Zoom Dental Clinic (maadi), CID 0x33a9815ed67c250e. Same Place ID as the Google review
+           stand QR (writereview?placeid=...), which the clinic scanned and confirmed in Aug 2026.
+           This QR opens the clinic on Google Maps (route button), not the review form.
+  Encoding segno, ECC M, version 5, 37 modules, vector path, black on the white panel
+  Printed  19.7 x 19.7 mm, module 0.53 mm (offset floor 0.43 mm); quiet zone = white panel margin
+  Decoded from a 300 dpi raster of the exported proof PDF: exact target URL.
+
+FRONT v7 (press-ready), doctors' notes Dec 2026. Same layout, sizes and positions as v6.
+- ZOOM: bolder. Questrial has one weight, so a 2.6 ref px (0.37 mm) outline in the same teal
+  #0A7183 is added around the letters (vector).
+- DENTAL CLINIC: darker and bolder: brand deep teal #01525A (was #0A7183) plus a 1.1 ref px
+  (0.15 mm) outline in the same colour.
+- Services list: bolder at the same 7.0 pt: Cairo SemiBold plus a 0.75 ref px white outline.
+  (A heavier Cairo cut is wider and would have shrunk the list to 6.2 pt.)
+- Verification: fonts embedded PASS, TAC peak 256% PASS, crop marks K100 PASS, front QR PASS.
+- Back unchanged (v14 / v14-white); still waiting on the doctors' new map and the new photos.
+
+BACK v15 (proof), two variants (v15 = light-teal empty cells, v15-white = white empty cells)
+- Honeycomb: the clinic's real photos (Dec 2026) replace the AI images. Each photo is square-cropped
+  in prep around its subject (no stretching, ratio kept), then clipped to the hexagon.
+  Centre: entrance. Around it: reception (used twice: top-left and bottom-right), treatment room,
+  doctor's office, waiting room with TV, waiting room with sofa and aquarium, sterilisation room.
+  The bottom-right cell, empty before, is now the second reception photo.
+- Front unchanged (v7). Map unchanged (v14), waiting for the doctors' new map.
+
+BACK v16 (proof), two variants (v16 = light-teal empty cells, v16-white = white empty cells)
+- Map redrawn exactly from the doctors' new hand sketch (reference/map_hand_sketch_dec2026_*.jpg):
+  ش عبد الرسول one straight street from ش الزهراء (down from the Autostrad) to the east road
+  between كارفور الدائري and مول 50; clinic on the south side under ماركت الفتح; north side W->E
+  ماركت الفتح, أسواق عرفة, ماركت الربيع, صيدلية, ش الإسراء, عمارة كنتاكي ومؤمن; south side سور الجيش,
+  النصر للملابس; west part مسجد الزهراء, عمارة هايبر إلكتريك, ماركت المصطفى, صيدلية سلام; left of
+  ش الزهراء بنزينة, التوحيد والنور, مسجد. Routes from both ends to the clinic.
+- The sketch writes the mall as "مول الخمين الزهراء"; kept as "مول 50" as asked on 10 Nov.
+- Photos and front unchanged (v15 / v7).
+
+BACK v17 (proof), two variants
+- Map: the dashed routes are replaced by the sketch's own traffic arrows: Autostrad two-way;
+  ش الزهراء two-way (down / up) with the turns in and out of ش عبد الرسول; ش عبد الرسول west part
+  two-way, east part one-way westbound; ش الإسراء down into the street; east road down from
+  كارفور الدائري and up from مول 50, each turning left into the street; two arrows into the clinic.
+  White arrows on teal roads, teal arrows on white roads.
+
+BACK v18 (proof), two variants
+- Map: every road in the same TEAL and joined to ش عبد الرسول (ش الزهراء, the east road
+  كارفور الدائري - مول 50, ش الإسراء), no white side roads.
+- Arrows are route arrows (how to reach the clinic), all pointing towards it, white on the roads:
+  from the Autostrad down ش الزهراء then east; from كارفور الدائري down and from مول 50 up the east
+  road, and down ش الإسراء, then west along ش عبد الرسول.
+- ش الإسراء named inside its road; north-side shops spaced so nothing overlaps.
+
+FRONT v8 (press-ready), Dec 2026
+- ZOOM larger: 86.76 -> 100 ref px (cap height +15 %), tracking 9.84 -> 3.5 so the lockup stays
+  about as wide; outline 2.6 -> 3.6 ref px. DENTAL CLINIC outline 1.1 -> 2.0 ref px (#01525A).
+- Tagline ابتسامتك.. أولويتنا bolder: the placed art is thickened (square dilation, terminals kept), TEAL.
+- DENTAL CLINIC, rule and tagline moved down 7 ref px (1 mm) to make room for ZOOM.
+- Services list 7.0 -> 8.0 pt: divider moved right (x 379 -> 410), text starts 6 px closer to the
+  checks, white outline 0.75 -> 1.0. Centre column (رعاية متكاملة / family art / نحن نهتم) moved right 26 px.
+- Smaller text heavier: step descriptions Cairo 600 -> 700; نحن نهتم بابتسامة أسرتك 600 -> 700;
+  QR captions 500 -> 700, احجز موعدك الآن 17.45 -> 19.66 px; handle Montserrat 500 -> 600;
+  address Cairo 500 -> 600 plus a 0.6 px white outline.
+- Back unchanged (v18 / v18-white).
+- Verification: fonts embedded PASS, TAC peak 256% PASS, crop marks K100 PASS, front QR PASS.
+
+BACK v19 (proof)
+- Honeycomb replaced by a framed gallery (HDR=frames, now the default; HDR=honey rebuilds v18).
+  No headline: the top of the page is photos. Teal wave across the top (full bleed), seven real
+  clinic photos in leaf-cornered frames (teal line, white ring), each with a teal caption pill:
+  مدخل العيادة, غرفة الكشف, غرفة العلاج (top row); الاستقبال, صالة الانتظار, غرفة التعقيم, مكتب الطبيب.
+- Care section, map, QR and footer unchanged.
+
+BACK v20 (proof)
+- Entrance on the left at full height (whole photo top to bottom, sides trimmed); right block
+  2 over 3: غرفة الكشف, غرفة العلاج / الاستقبال, صالة الانتظار, مكتب الاستقبال.
+- Scanner photo removed from the care section; the sterilisation photo takes its place in the
+  same frame style, captioned غرفة التعقيم.
+- Office caption renamed مكتب الاستقبال (was مكتب الطبيب), from the doctors' WhatsApp labels.
+
+BACK v21A / v21B (proof, two variants to choose from; GAL=A or GAL=B)
+- Entrance unchanged (left, full height). Every other photo is now landscape, right block in 3 rows.
+- v21A, 5 photos: غرفة الكشف | غرفة العلاج / الاستقبال | صالة الانتظار / مكتب الاستقبال (wide).
+- v21B, 4 photos (2 from the reception area): غرفة الكشف | غرفة العلاج / الاستقبال (wide) / صالة الانتظار (wide).
+- Sterilisation photo stays in the care section. Map, QR, footer unchanged.
+
+BACK v22A / v22S (proof, two variants)
+- v22A (GAL=A): v21A with the entrance photo slid inside the same frame (object-position 5% 50%)
+  so ZOOM DENTAL and the whole door show; the frame is unchanged, so the right edge of the sign is cut.
+- v22S (GAL=S): the whole entrance photo, uncropped, in a square frame over rows 1-2 (no padding,
+  no blur). Right of it: غرفة الكشف | غرفة العلاج / الاستقبال | صالة الانتظار. Row 3: مكتب الاستقبال
+  under the entrance, ركن الاستراحة (TV corner, hx_waiting_tv) across the right.
+
+BACK v23 (proof, GAL=A)
+- v22A with the entrance photo moved left inside the same frame (object-position 5% -> 30%):
+  doors centred in the frame, ZOOM DENTAL CL still readable; frame unchanged.
+
+BACK v24 (proof, GAL=A), map re-checked against the doctors' sketch (reference/map_hand_sketch_dec2026_*)
+- North side of ش عبد الرسول in one row, in the sketch's order and written on two lines as in the
+  sketch: ماركت الفتح, أسواق عرفة, ماركت الربيع, صيدلية; مسجد المعراج moved east, above them.
+- West road named ش الزهراء (الرئيسي) as in the sketch.
+- الأوتوستراد marked two-way (double arrow at each end), as in the sketch.
+- Clinic label عيادة زووم للأسنان (was عيادة زووم).
+- Kept as before: مول 50 (sketch says مول الخمين الزهراء, renamed on request 10 Nov); route arrows
+  pointing to the clinic (v18 rule) rather than the sketch's traffic arrows.
+
+BACK v25 (proof, GAL=A)
+- West road: there is no street called ش الزهراء (that place is مسجد الزهراء); the road is labelled
+  الشارع الرئيسي.
+- Clinic name عيادة زووم للأسنان set on one line, centred under the pin; pin tip raised 10 ref px.
+
+BACK v26 (proof, GAL=A)
+- West road labelled ش الزيتون (الجيش), as written on the sketch (v24 misread it as ش الزهراء (الرئيسي),
+  v25 used الشارع الرئيسي). مسجد الزهراء unchanged in its box.
+
+BACK v27 (proof, GAL=A)
+- ش الإسراء removed (road, name and its arrows): the doctors say it does not exist.
+
+BACK v28 (proof, GAL=A)
+- West road labelled شارع الزهراء الرئيسي (name confirmed by the user, 4 Dec), replacing ش الزيتون (الجيش).
+- Clinic name under the pin kept from v25. ش الإسراء removal (v27) kept pending confirmation.
+
+BACK v29 (proof, GAL=A)
+- ش الإسراء restored as in the sketch (road, name, arrows down into ش عبد الرسول); the v27 removal was not
+  the doctors' request. مسجد المعراج nudged west to clear it.
+
+BACK v30 (PRESS), two versions of the same back with the final map
+- Map final check against the doctors' sketch: عمارة added to كنتاكي ومؤمن (sketch: عمارة كنتاكي ومؤمن).
+- v30          = framed gallery (GAL=A HDR=frames), sterilisation photo in the care section.
+- v30-honeycomb = honeycomb gallery (HDR=honey), scanner photo in the care section.
+- Both: PLACEHOLDER tags off (TAGS=0). Verification: fonts embedded PASS, TAC peak 296% PASS,
+  crop marks K100 PASS, Google Maps QR PASS. Front v8 press set unchanged.
+
+- Map: two minor white side streets shortened so they no longer run through عمارة هايبر إلكتريك and ماركت المصطفى.
+- Zoom_Dental_Flyer_A5_Front_Back_v8_v30_both.pdf = front + back v30 + back v30-honeycomb; Zoom_Dental_Map_v30.png/.pdf = map alone at 600 dpi.
+
+FRONT v9 / BACK v31 (proof, 6 Dec 2026)
+- Footer (both sides): phone bar up 6 px; address on its own centred line, Cairo 600 23 px (9.2 pt,
+  was 19 px / 7.6 pt), space added after ق (ق ٧٢٠٥); icons + handle centred on the line below.
+- Honeycomb back: four new clinic photos (6 Dec) in the cells the doctors marked green: top-left
+  (green-chair treatment room), top-right (lobby), the teal logo cell (yellow-chair treatment room)
+  and the second reception cell (office). The right-hand teal cell (marked red) is now light tint,
+  like its mirror on the left (marked black).
+- Font audit at A5 (pt): body/captions 7.2-9; map labels 3.8-5.6 pt -> open question.
+
+FRONT v9 + BACK v32-honeycomb (PRESS, 6 Dec 2026) -- final size A5; honeycomb style only
+- Care icons: four columns evenly spaced, both label lines centred under each icon on one shared
+  baseline (old per-label offsets removed); dividers at the midpoints.
+- Scanner photo replaced by the clinic's sterilisation photo (caption غرفة التعقيم); its hex in the
+  honeycomb now shows غرفة العلاج (hx_equipment) so no photo repeats.
+- Address: en space between ق and the number (ق ٧٢٠٥).
+- Map widened 476 -> 700 ref px so labels can be print-legible at A5: labels x1.32
+  (now 5.5-7.1 pt, were 3.8-5.6 pt); QR card moved to the right edge; the مستنيين زيارتك
+  pins/swoosh block removed to make room.
+- Verification: fonts embedded PASS, TAC 256% front / 296% back PASS, crop marks K100 PASS,
+  both QR codes PASS.

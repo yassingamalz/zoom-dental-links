@@ -7,7 +7,9 @@ import json, pathlib
 
 TEAL = '#0A7183'
 HANDLE = '@zoom_dental_clinic_cairo'
-ADDRESS = 'ق٧٢٠٥ المجاورة السابعة- المعراج السفلي-المعادي-القاهرة'
+FOOT_BAR_Y, FOOT_ADDR_Y, FOOT_SOC_Y = 1323, 1396, 1436
+FOOT_ADDR_FS, FOOT_SOC_FS = 23, 19
+ADDRESS = 'ق&#8194;٧٢٠٥ المجاورة السابعة- المعراج السفلي-المعادي-القاهرة'
 PHONES = ['010 9241 9234', '010 1943 3676', '011 5222 5589', '012 2447 1397']
 OFFF = pathlib.Path(__file__).resolve().parent / 'icon_off.json'
 
@@ -57,19 +59,20 @@ def footer(box):
     seps = f"<span style='color:{TEAL};opacity:.35;margin:0 17px;font-weight:400'>|</span>"
     nums = seps.join(f"<span>{n}</span>" for n in PHONES)
     return [
-        f"<div style='{box(36, 1329, 982, 67)}background:#fff;border-radius:33.5px'></div>",
-        f"<div style='{box(36, 1329, 982, 67)}display:flex;align-items:center;justify-content:center;"
+        # v31 (6 Dec 2026): bar up 6 px; address on its own centred line, larger (19 -> 23 px = 9.2 pt);
+        # icons + handle centred on the line under it.
+        f"<div style='{box(36, FOOT_BAR_Y, 982, 67)}background:#fff;border-radius:33.5px'></div>",
+        f"<div style='{box(36, FOOT_BAR_Y, 982, 67)}display:flex;align-items:center;justify-content:center;"
         f"gap:18px;font-family:Mont;font-weight:600;font-size:27px;color:{TEAL};letter-spacing:.2px'>"
         f"<span id='wa' style='display:flex;{nudge('wa')}'>{svg_whatsapp(40)}</span>"
         f"<span id='nums' style='white-space:nowrap'>{nums}</span></div>",
-        # social row: Instagram, Facebook, TikTok, then the handle
-        f"<div style='{box(75, 1424, 440, 40)}display:flex;align-items:center;"
-        f"font-family:Mont;font-weight:500;font-size:19px;color:#fff'>"
-        f"<span id='soc' style='display:flex;gap:8px;{nudge('soc')}'>"
-        f"{svg_instagram(28)}{svg_facebook(28)}{svg_tiktok(28)}</span>"
-        f"<span id='handle' style='margin-left:12px;white-space:nowrap'>{HANDLE}</span></div>",
-        f"<div style='{box(440, 1420, 540, 44)}display:flex;align-items:center;justify-content:flex-end;"
-        f"gap:12px;direction:ltr;font-family:Cairo;font-weight:500;font-size:19px;line-height:38px;color:#fff'>"
-        f"<span id='fpin' style='display:flex;{nudge('fpin')}'>{svg_pin(32)}</span>"
+        f"<div style='{box(36, FOOT_ADDR_Y, 982, 38)}display:flex;align-items:center;justify-content:center;"
+        f"gap:10px;direction:ltr;font-family:Cairo;font-weight:600;font-size:{FOOT_ADDR_FS}px;line-height:38px;color:#fff'>"
+        f"<span id='fpin' style='display:flex;{nudge('fpin')}'>{svg_pin(30)}</span>"
         f"<span id='addr2' style='white-space:nowrap;direction:rtl'>{ADDRESS}</span></div>",
+        f"<div style='{box(36, FOOT_SOC_Y, 982, 34)}display:flex;align-items:center;justify-content:center;"
+        f"font-family:Mont;font-weight:600;font-size:{FOOT_SOC_FS}px;color:#fff'>"
+        f"<span id='soc' style='display:flex;gap:8px;{nudge('soc')}'>"
+        f"{svg_instagram(26)}{svg_facebook(26)}{svg_tiktok(26)}</span>"
+        f"<span id='handle' style='margin-left:12px;white-space:nowrap'>{HANDLE}</span></div>",
     ]
