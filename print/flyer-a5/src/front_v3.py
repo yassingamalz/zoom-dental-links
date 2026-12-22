@@ -91,7 +91,7 @@ def bolder_tagline(s):
 
 # Front v8: small text heavier, centre column follows the wider services column.
 SMALL_W = {"sd": 700, "qr": 700, "care": 700, "foot": 600}
-ADDR_STROKE = 0.6                 # ref px
+ADDR_STROKE = 0                 # ref px
 QR_LABEL_FS = 19.66               # v7: 17.45, now the same size as the caption under the QR
 CENTRE_DX = 26.0                  # centre column (رعاية متكاملة, family art, نحن نهتم) moves right
 

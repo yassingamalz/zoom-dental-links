@@ -73,7 +73,7 @@ if HC_STYLE == 'C':
 # (x, y, radius, kind) — kind is a photo asset name, 'tint', 'teal' or 'teal-logo'; drawn in order
 HC_CELLS = [(*_cell(c, r), HC_R, k) for (c, r), k in _side.items()] + \
            [(*_cell(c, r), HC_R, k) for (c, r), k in _photos.items() if (c, r) != (0, 0)] + \
-           [(*_cell(0, 0), HC_R * (1 if HC_STYLE == 'B' else HC_FEATURE), 'hx_entrance')]
+           [(*_cell(0, 0), HC_R * (1 if HC_STYLE == 'B' else HC_FEATURE), 'hx_entrance_v33')]   # v33: photo lowered so the whole sign shows
 
 # ---- Google Maps QR (v14): the clinic's listing, same Place ID as the Google review stand
 # (Zoom Dental Clinic (maadi), CID 0x33a9815ed67c250e; review link
@@ -451,7 +451,7 @@ def honeycomb(OX, OY, PW, PH):
                 s = R * 0.95
                 out.append(f"<image href='{mark_w}' x='{cx - s/2:.2f}' y='{cy - s/2:.2f}' width='{s:.2f}' height='{s:.2f}'/>")
             continue
-        centre = kind == 'hx_entrance'
+        centre = kind.startswith('hx_entrance')
         ring = 11.0 if centre else 7.0
         rin = R - ring
         defs.append(f"<clipPath id='hx{i}'><polygon points='{hex_pts(cx, cy, rin)}'/></clipPath>")

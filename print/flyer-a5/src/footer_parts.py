@@ -7,8 +7,8 @@ import json, pathlib
 
 TEAL = '#0A7183'
 HANDLE = '@zoom_dental_clinic_cairo'
-FOOT_BAR_Y, FOOT_ADDR_Y, FOOT_SOC_Y = 1323, 1396, 1436
-FOOT_ADDR_FS, FOOT_SOC_FS = 23, 19
+FOOT_BAR_Y, FOOT_ADDR_Y, FOOT_SOC_Y = 1320, 1392, 1434   # v33
+FOOT_ADDR_FS, FOOT_SOC_FS = 28, 24   # v33: +2 pt (9.2 -> 11.1 pt, 7.6 -> 9.6 pt), heavier
 ADDRESS = 'ق&#8194;٧٢٠٥ المجاورة السابعة- المعراج السفلي-المعادي-القاهرة'
 PHONES = ['010 9241 9234', '010 1943 3676', '011 5222 5589', '012 2447 1397']
 OFFF = pathlib.Path(__file__).resolve().parent / 'icon_off.json'
@@ -67,12 +67,12 @@ def footer(box):
         f"<span id='wa' style='display:flex;{nudge('wa')}'>{svg_whatsapp(40)}</span>"
         f"<span id='nums' style='white-space:nowrap'>{nums}</span></div>",
         f"<div style='{box(36, FOOT_ADDR_Y, 982, 38)}display:flex;align-items:center;justify-content:center;"
-        f"gap:10px;direction:ltr;font-family:Cairo;font-weight:600;font-size:{FOOT_ADDR_FS}px;line-height:38px;color:#fff'>"
-        f"<span id='fpin' style='display:flex;{nudge('fpin')}'>{svg_pin(30)}</span>"
+        f"gap:10px;direction:ltr;font-family:Cairo;font-weight:700;font-size:{FOOT_ADDR_FS}px;line-height:38px;color:#fff'>"
+        f"<span id='fpin' style='display:flex;{nudge('fpin')}'>{svg_pin(35)}</span>"
         f"<span id='addr2' style='white-space:nowrap;direction:rtl'>{ADDRESS}</span></div>",
         f"<div style='{box(36, FOOT_SOC_Y, 982, 34)}display:flex;align-items:center;justify-content:center;"
         f"font-family:Mont;font-weight:600;font-size:{FOOT_SOC_FS}px;color:#fff'>"
         f"<span id='soc' style='display:flex;gap:8px;{nudge('soc')}'>"
-        f"{svg_instagram(26)}{svg_facebook(26)}{svg_tiktok(26)}</span>"
+        f"{svg_instagram(31)}{svg_facebook(31)}{svg_tiktok(31)}</span>"
         f"<span id='handle' style='margin-left:12px;white-space:nowrap'>{HANDLE}</span></div>",
     ]

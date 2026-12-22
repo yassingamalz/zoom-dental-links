@@ -1,13 +1,13 @@
 # Zoom Dental A5 flyer: handoff for a new session
 
-State on 21 Dec 2026: **front v9 + back v32-honeycomb, press-ready, final size A5** (`TAGS=0 HDR=honey python3 build_all.py --front-version v9 --back-version v32-honeycomb --back-press`). Honeycomb is the only back style in use. Older releases were removed from the tree on 21 Dec; they are in git history.
+State on 21 Dec 2026: **front v10 + back v33-honeycomb, press-ready, A5** (`TAGS=0 HDR=honey python3 build_all.py --front-version v10 --back-version v33-honeycomb --back-press`). Open: TV-on photos, landline.
 
 ## What's in the package
 
 - `src/`: every builder script, font, asset and calibration file. `build_all.py` rebuilds everything.
 - `reference/`: ChatGPT comps, the doctors' hand-drawn map sketches (`map_hand_sketch_dec2026_*.jpg` is
   the one that counts now) and the Google Maps screenshots.
-- `release/front-v8_back-v27/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
+- `release/front-v10_back-v33/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
   colour spec with the full change log).
 - `README.md`: layout, common edits, versioning table.
 
