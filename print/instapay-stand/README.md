@@ -212,3 +212,9 @@ Tutti i file in `fonts/` sono istanze statiche in woff2, con le name table riscr
 | `Questrial-400` | Questrial Regular, per ZOOM e DENTAL CLINIC |
 
 Le due istanze custom sono state ricavate dai font variabili di google/fonts indicati sopra. Gli altri file sono stati estratti dal sorgente del review stand v10, dove erano già incorporati. In `buildkit/fonts/` ci sono gli stessi file: è da lì che `common.py` li incorpora nell'HTML.
+
+## v11-v13 (21-22 Dec 2026)
+- v11: doctor's notes (voice 5, photo WA0025): bigger wordmark, frame like the review stand, QR side texts +4 pt, footer texts larger. Overrides in `buildkit/v11.py`.
+- v12: wordmark matched to review stand v13/v14 (ZOOM 45.6 pt, DENTAL CLINIC 13.8 pt).
+- v13: CSS box-shadows replaced by RGBA PNGs (`buildkit/shadow.py`); the iPhone preview drew them as grey boxes. Same look.
+Build: `cd buildkit && ./export_all.sh ZoomDental_InstaPayStand_A5_v13`.
