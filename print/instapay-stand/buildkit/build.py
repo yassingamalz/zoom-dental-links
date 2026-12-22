@@ -1,4 +1,5 @@
 """Zoom Dental - InstaPay payment stand, A5 148x210. Built in comp reference px (1054x1492)."""
+import v11, shadow
 import json, base64, numpy as np, segno, sys
 from common import fontface
 from items import I, TEAL, PURP, ORNG, BLK, WHITE
@@ -105,6 +106,7 @@ def shapes_svg(bx, by):
     o = []
     # tooth watermark (traced from comp)
     o.append(f'<path d="{TR["tooth"]}" fill="{TINT}"/>')
+    o.append('<g transform="translate(-31,0)">')
     # top-right teal corner: x = T(y), continued into the bleed
     T = F['TR']; ys = np.arange(y_lo, 600, 0.25); tx = T(ys)
     end = int(np.argmax(tx >= x_hi))
@@ -123,7 +125,10 @@ def shapes_svg(bx, by):
     for cx in (828.5, 849, 869.5, 890.5, 911, 932.5):
         for cy in (79.5, 100, 120.5):
             o.append(f'<circle cx="{cx}" cy="{cy}" r="2.7" fill="{TEAL}"/>')
+    o.append('</g>')
     # bottom stripes + band
+    y_hi += 60
+    o.append(f'<g transform="translate(0,{-v11.UP})">')
     C = F['C']
     for k, col in (('Lp', PURP), ('Lo', ORNG)):
         d = F[k]; xs = np.arange(x_lo, d['x1'] + 30, 0.5)
@@ -144,7 +149,7 @@ def shapes_svg(bx, by):
     o.append(f'<polygon points="{pts(seq)}" fill="{ORNG}"/>')
     xs = np.arange(x_lo, x_hi + 0.5, 1.0)
     seq = list(zip(xs, C(xs))) + [(x_hi, y_hi), (x_lo, y_hi)]
-    o.append(f'<polygon points="{pts(seq)}" fill="{TEAL}"/>')
+    o.append(f'<polygon points="{pts(seq)}" fill="{TEAL}"/></g>')
     # hearts (traced)
     o.extend(hearts_svg())
     # logo (official brand vector, from the review stand source)
@@ -156,19 +161,20 @@ def shapes_svg(bx, by):
     # dividers
     o.append(f'<rect x="88" y="578.5" width="110" height="3" fill="{PURP}"/>')
     o.append(f'<rect x="830" y="564" width="105" height="2.6" fill="{PURP}"/>')
+    AY = 93.0
     # dashed arrows: quadratic curve measured off the comp, dashes run into the head
     def qlen(p0, p1, p2, n=400):
         t = np.linspace(0, 1, n)[:, None]
         q = (1 - t) ** 2 * np.array(p0) + 2 * (1 - t) * t * np.array(p1) + t ** 2 * np.array(p2)
         return float(np.sqrt((np.diff(q, axis=0) ** 2).sum(1)).sum())
-    for p0, p1, p2 in (((163, 797), (185, 851), (257.5, 851)), ((874, 797), (852, 851), (777.5, 851.5))):
+    for p0, p1, p2 in (((163, 797+AY), (185, 851+AY), (257.5, 851+AY)), ((874, 797+AY), (852, 851+AY), (777.5, 851.5+AY))):
         L = qlen(p0, p1, p2); dash = 6.5; n = round((L + 5) / (dash + 5)); gap = (L - n * dash) / (n - 1)
         o.append(f'<path d="M{p0[0]},{p0[1]} Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" fill="none" stroke="{PURP}" '
                  f'stroke-width="2.1" stroke-dasharray="{dash} {gap:.3f}" stroke-linecap="butt"/>')
     for m in (False, True):
         fx = (lambda x: 1038 - x) if m else (lambda x: x)
         head = [(256, 841), (279, 846.5), (262, 859.5), (264.5, 848.5)]
-        o.append(f'<polygon points="{pts([(fx(x), y) for x, y in head])}" fill="{ORNG}" '
+        o.append(f'<polygon points="{pts([(fx(x), y + AY) for x, y in head])}" fill="{ORNG}" '
                  f'stroke="{ORNG}" stroke-width="0.8" stroke-linejoin="round"/>')
     return '\n'.join(o)
 
@@ -333,11 +339,11 @@ def cards_text():
     o = []
     o.append(f'<div class="t" data-k="card_mc" lang="en" style="left:{_MC_X:.2f}px;top:{CARD_CY - 9}px;'
              f"font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:-0.3px;color:#231F20;\">mastercard</div>")
-    cx = 796.0          # centre of the right block: right edge of the longer line sits on the 935 margin
+    cx = 783.0          # centre of the right block: right edge of the longer line sits on the 935 margin
     o.append(f'<div class="t" data-k="card_ar" lang="ar" style="left:{cx}px;top:{CARD_CY - 28.5}px;transform:translateX(-50%);'
-             f"font-family:'Cairo';font-weight:800;font-size:27px;color:#FFFFFF;direction:rtl;\">نقبل فيزا وماستركارد</div>")
+             f"font-family:'Cairo';font-weight:800;font-size:28.5px;color:#FFFFFF;direction:rtl;\">نقبل فيزا وماستركارد</div>")
     o.append(f'<div class="t" data-k="card_en" lang="en" style="left:{cx}px;top:{CARD_CY + 9}px;transform:translateX(-50%);'
-             f"font-family:'Manrope';font-weight:800;font-size:16.5px;letter-spacing:0.6px;color:#FFFFFF;\">WE ACCEPT VISA &amp; MASTERCARD</div>")
+             f"font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:0.6px;color:#FFFFFF;\">WE ACCEPT VISA &amp; MASTERCARD</div>")
     return '\n'.join(o)
 
 
@@ -400,6 +406,8 @@ def text_divs():
         _, t, fam, w, ital, box, mode, al, lang, col = it
         if isinstance(col, list):
             continue          # gradient lines are SVG text, see grad_text()
+        if k in v11.SKIP:
+            continue
         p = P[k]
         if k == 'ipa_ref':
             t, fam, w, col = IPA_TEXT, 'Manrope', 500, BLK
@@ -458,17 +466,19 @@ img{{display:block}}
 .disc{{position:absolute;border-radius:50%;background:#fff}}
 </style></head><body><div id="page"><div id="stage"><div id="art">
 {svg(shapes_svg(bx, by))}
-<div class="disc" style="left:442.2px;top:343.8px;width:160.2px;height:173px;box-shadow:0 6.3px 15.7px rgba(0,0,0,.31)"></div>
-<div style="position:absolute;left:331px;top:578px;width:385px;height:396px;border-radius:47px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.11)"></div>
-<div class="disc" style="left:446px;top:1133.7px;width:160.4px;height:162.6px;box-shadow:0 3.7px 12.9px rgba(0,0,0,.38)"></div>
-{svg(phone_svg() + wallet_svg() + f'<g transform="translate(0,{FOOTER_DY})">' + footer_svg() + '</g>' + ipa_svg() + cards_svg() +
+{shadow.img(442.2,343.8+v11.DISC_DY,160.2,173,None,6.3,15.7,.31)}<div class="disc" style="left:442.2px;top:{343.8+v11.DISC_DY}px;width:160.2px;height:173px"></div>
+{shadow.img(331,578-v11.UP,385,396,47,4,14,.11)}<div style="position:absolute;left:331px;top:{578-v11.UP}px;width:385px;height:396px;border-radius:47px;background:#fff"></div>
+{shadow.img(446,1133.7-v11.UP,160.4,162.6,None,3.7,12.9,.38)}<div class="disc" style="left:446px;top:{1133.7-v11.UP}px;width:160.4px;height:162.6px"></div>
+{svg(f'<g transform="translate(0,{v11.DISC_DY})">' + phone_svg() + '</g>' + v11.dashes_svg() + f'<g transform="translate(0,{-v11.UP})">' + wallet_svg() + f'<g transform="translate(0,{FOOTER_DY})">' + footer_svg() + '</g>' + ipa_svg() + cards_svg() +
      f'<path d="M378.5,584.5H703.5A40,40 0 0 1 709.5,590.5" fill="none"/>' +
-     f'<rect x="343.5" y="590.5" width="360.5" height="371.5" rx="34.5" fill="#FFFFFF" stroke="{PURP}" stroke-width="11"/>' + qr)}
-<img src="{ipn}" style="position:absolute;left:482.75px;top:756.18px;width:82px;height:{82 * 139 / 284:.2f}px">
-<img src="{wm}" style="position:absolute;left:{WM[0]:.2f}px;top:{WM[1] - WM[2] * 88 / 719 / 2:.2f}px;width:{WM[2]:.2f}px;height:{WM[2] * 88 / 719:.2f}px">
+     f'<rect x="343.5" y="590.5" width="360.5" height="371.5" rx="34.5" fill="#FFFFFF" stroke="{PURP}" stroke-width="11"/>' + qr + '</g>')}
+<img src="{ipn}" style="position:absolute;left:482.75px;top:{756.18-v11.UP}px;width:82px;height:{82 * 139 / 284:.2f}px">
+<img src="{wm}" style="position:absolute;left:{WM[0]:.2f}px;top:{WM[1] - v11.UP - WM[2] * 88 / 719 / 2:.2f}px;width:{WM[2]:.2f}px;height:{WM[2] * 88 / 719:.2f}px">
 {text_divs()}
-{cards_text()}
+{v11.extra_text()}
+<div style="position:absolute;left:0;top:{-v11.UP}px">{cards_text()}</div>
 {svg(grad_text())}
+{svg(v11.frame_svg(W, H, KX, KY, bx, by, pts([(x, float(F['C'](x)) - v11.UP) for x in range(-5, W + 6, 5)] + [(W + 5, H + 5), (-5, H + 5)])))}
 </div></div></div></body></html>"""
     return html, (n, m)
 
