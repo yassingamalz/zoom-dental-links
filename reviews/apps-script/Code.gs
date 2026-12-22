@@ -1,4 +1,4 @@
-/**
+/** @OnlyCurrentDoc
  * Zoom Dental — private patient feedback backend (Google Apps Script, bound to a Google Sheet).
  *
  * The page only WRITES. Nothing is ever read back or shown publicly: the Sheet is for the clinic only.
@@ -104,12 +104,12 @@ function doPost(e) {
     if (!overall || !name) return json_({ ok: false, error: 'missing' });
 
     const src = clean_(body.src, 20) || 'web';
-    // Soft limit for phones: one rating per device per 12 h (the clinic iPad is exempt).
+    // Soft limit for phones: one rating per device per 6 h (cache maximum) (the clinic iPad is exempt).
     if (src !== 'ipad' && body.device) {
       const cache = CacheService.getScriptCache();
       const k = 'dev_' + clean_(body.device, 64);
       if (cache.get(k)) return json_({ ok: false, error: 'too_many' });
-      cache.put(k, '1', 12 * 3600);
+      cache.put(k, '1', 6 * 3600);
     }
 
     const a = body.aspects || {};

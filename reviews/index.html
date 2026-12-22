@@ -280,8 +280,8 @@ body.kiosk footer a{display:none}
 <script>
 /* ─────────────── CONFIG ─────────────── */
 const CONFIG = {
-  // Apps Script web-app URL (ends in /exec). Empty = preview: nothing is saved.
-  endpoint: "",
+  // Apps Script web-app URL (ends in /exec). Empty = error on send, so nothing is lost silently.
+  endpoint: "https://script.google.com/macros/s/AKfycbxpuuLI3nxvjLQDzm2pkl34SaKo8zjvl7ql2Kh_C2RIbfKK9ym6x7-tQCfyJgfslfHYEQ/exec",
   // After sending, offer the Google review link. Set false to hide it.
   askGoogle: true,
   googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJGwqoLuI5WBQRDiV81l6BqTM",
@@ -537,7 +537,7 @@ $("form").addEventListener("submit", async e => {
   const btn = $("send"); btn.disabled = true; $("send-txt").textContent = t.sending;
   try {
     let j;
-    if (!CONFIG.endpoint) { await new Promise(r => setTimeout(r, 600)); j = { ok: true }; }
+    if (!CONFIG.endpoint) { j = { ok: false }; }
     else {
       const res = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       j = await res.json();

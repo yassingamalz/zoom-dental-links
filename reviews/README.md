@@ -30,6 +30,11 @@ no public review wall, no consent-to-publish, no approval column. Everything goe
 4. Deploy → New deployment → Web app. Execute as **Me**, access **Anyone** → copy the `/exec` URL.
 5. Paste it into `CONFIG.endpoint` in `index.html`, then deploy the site.
 
+## Status (22 Dec 2026)
+
+- Sheet `Zoom Dental — Patient feedback` created in `06_ADMIN`; `setup` run; web app v1 deployed; URL set in `CONFIG.endpoint`.
+- Still to do: publish the page on Cloudflare, then send one test review.
+
 ## Before going live
 
 - Confirm the spelling of Dr. Muhammad Abu El-Yazid and Dr. Omniya in `CONFIG.doctors`.
