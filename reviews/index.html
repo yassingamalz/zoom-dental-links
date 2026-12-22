@@ -503,6 +503,11 @@ function deviceId() {
   if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("zd_dev", id); }
   return id;
 }
+// Arabic digits become 0-9, and a space after the 4th digit stops the Sheet from dropping the leading 0.
+function cleanPhone(v) {
+  const d = v.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6F0).replace(/[^\d+]/g, "");
+  return d.replace(/^(\+?\d{4})(\d+)$/, "$1 $2");
+}
 function showErr(msg) { $("err").textContent = msg; $("err").hidden = false; }
 
 $("form").addEventListener("submit", async e => {
@@ -518,7 +523,7 @@ $("form").addEventListener("submit", async e => {
   const payload = {
     src: mode, lang,
     name: $("name").value.trim(),
-    phone: $("phone").value.trim(),
+    phone: cleanPhone($("phone").value),
     heard: heard ? (heard.other ? `${heard.ar}: ${$("heard-other").value.trim()}` : heard.ar) : "",
     doctor: CONFIG.doctors[state.doctor] ? CONFIG.doctors[state.doctor].ar : "",
     reason: reasons.map(s => s.other ? `${s.ar}: ${$("reason-other").value.trim()}` : s.ar).join("، "),
