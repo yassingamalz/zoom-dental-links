@@ -33,9 +33,10 @@ no public review wall, no consent-to-publish, no approval column. Everything goe
 ## Status (22 Dec 2026)
 
 - Sheet `Zoom Dental — Patient feedback` created in `06_ADMIN`; `setup` run; web app v1 deployed; URL set in `CONFIG.endpoint`.
-- Still to do: publish the page on Cloudflare, then send one test review.
+- Live at https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/reviews. Test reviews reached the Sheet (Arabic and English, `?src=ipad`).
+- Production deploys from `main` of `zoomdentalcliniccairo-lgtm/zoom-dental-links`: copy only `reviews/index.html` there; the push publishes it.
+- Clinic guide in Arabic: `guide/`.
 
 ## Before going live
 
 - Confirm the spelling of Dr. Muhammad Abu El-Yazid and Dr. Omniya in `CONFIG.doctors`.
-- The live landing page is not in this repo. Copy this folder into whatever the Worker deploys from.
