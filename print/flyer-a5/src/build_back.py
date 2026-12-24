@@ -51,8 +51,8 @@ def _cell(col, row):
 # v15: the clinic's real photos (Dec 2026), square-cropped in prep so the subject sits centred and
 # the ratio is never distorted (the hexagon then crops a square with 'slice'). The reception photo
 # is used twice, in two cells far apart: (-1,-1) and (1,1).
-_photos = {(0, 0): 'hx_entrance', (-1, -1): 'hx_reception', (0, -1): 'hx_treatment',
-           (-1, 0): 'hx_office', (1, 0): 'hx_waiting_tv_v34', (-1, 1): 'hx_waiting', (0, 1): 'hx_sterilisation',
+_photos = {(0, 0): 'hx_entrance', (-1, -1): 'hx_reception', (0, -1): 'hx_treatment_tv_v35',
+           (-1, 0): 'hx_office_tv_v35', (1, 0): 'hx_waiting_tv_v34', (-1, 1): 'hx_waiting', (0, 1): 'hx_sterilisation',
            (1, 1): 'hx_reception'}
 _side = {(-2, -1): 'tint', (-2, 0): 'tint', (2, 0): 'teal', (-2, 1): 'teal-logo',
          (-3, -1): 'tint', (-3, 1): 'tint', (2, 1): 'tint', (2, -1): 'tint', (1, -1): 'tint'}
@@ -66,7 +66,7 @@ if HC_V31:
     _side[(-2, 1)] = 'hx_treatment_yellow_dec6'
     _side[(2, 0)] = 'tint'
     _photos[(1, 1)] = 'hx_office_dec6'
-    _photos[(0, 1)] = 'hx_equipment'   # v32: sterilisation moved to the care section, so this hex gets غرفة العلاج
+    _photos[(0, 1)] = 'hx_equipment_tv_v35'   # v32: sterilisation moved to the care section, so this hex gets غرفة العلاج
 if HC_STYLE == 'C':
     _side[(-2, -1)] = 'hx_lounge'
     _side[(-2, 1)] = 'hx_office'
@@ -290,13 +290,13 @@ def build(bleed_mm=0.0, marks_mm=0.0):
     if HDR in ('frames', 'honey'):   # v20 frames, v32 honeycomb: sterilisation photo in place of the scanner, same frame style as the gallery
         P.append(f"<div style='{box(709, 663, 308, 324)}box-sizing:border-box;border:2.6px solid {TEAL};"
                  f"border-radius:10px 40px 10px 40px;background:#fff;padding:{FR_RING - 2.6:.2f}px;"
-                 f"box-shadow:0 6px 14px rgba(1,82,90,.22)'><div style='width:100%;height:100%;"
+                 f"'><div style='width:100%;height:100%;"
                  f"border-radius:4px 34px 4px 34px;overflow:hidden;background:url({b64(A / 'hx_sterilisation.jpg', 'image/jpeg')}) "
                  f"45% 60%/cover no-repeat'></div></div>")
         ph = FR_CAP_FS * 1.75
         P.append(f"<div id='capster' style='{box(709 + 154, 663 + 324 - FR_RING - 12 - ph)}transform:translateX(-50%);"
                  f"height:{ph:.2f}px;padding:0 {FR_CAP_FS * 0.95:.2f}px;display:flex;align-items:center;background:{TEAL};"
-                 f"border:2px solid #fff;border-radius:{ph:.2f}px;white-space:nowrap;direction:rtl;font-family:Cairo;"
+                 f"border-radius:{ph:.2f}px;white-space:nowrap;direction:rtl;font-family:Cairo;"
                  f"font-weight:700;font-size:{FR_CAP_FS}px;line-height:1;color:#fff'>"
                  f"<span style='position:relative;top:{FR_CAP_FS * 0.06:.2f}px'>غرفة التعقيم</span></div>")
     else:
