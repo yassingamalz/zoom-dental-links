@@ -52,7 +52,7 @@ def _cell(col, row):
 # the ratio is never distorted (the hexagon then crops a square with 'slice'). The reception photo
 # is used twice, in two cells far apart: (-1,-1) and (1,1).
 _photos = {(0, 0): 'hx_entrance', (-1, -1): 'hx_reception', (0, -1): 'hx_treatment',
-           (-1, 0): 'hx_office', (1, 0): 'hx_waiting_tv', (-1, 1): 'hx_waiting', (0, 1): 'hx_sterilisation',
+           (-1, 0): 'hx_office', (1, 0): 'hx_waiting_tv_v34', (-1, 1): 'hx_waiting', (0, 1): 'hx_sterilisation',
            (1, 1): 'hx_reception'}
 _side = {(-2, -1): 'tint', (-2, 0): 'tint', (2, 0): 'teal', (-2, 1): 'teal-logo',
          (-3, -1): 'tint', (-3, 1): 'tint', (2, 1): 'tint', (2, -1): 'tint', (1, -1): 'tint'}

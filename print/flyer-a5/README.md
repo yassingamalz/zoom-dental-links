@@ -132,3 +132,4 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v8_back-v29` | v8 | v29 | back: ش الإسراء restored as in the sketch |
 | `flyer-a5/front-v8_back-v30` | v8 | v30, v30-honeycomb | back PRESS: final map, framed gallery and honeycomb versions |
 | `flyer-a5/front-v9_back-v32` | v9 | v32-honeycomb | PRESS: honeycomb only, wider legible map, icons aligned, sterilisation photo, address spacing |
+| `flyer-a5/front-v11_back-v34` | v11 | v34-honeycomb | PROOF: landline in the phone bar, waiting room photo with TV on |
