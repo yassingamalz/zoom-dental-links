@@ -1,5 +1,5 @@
-A sheet of three separate objects in one row, equal cells, wide empty gaps, every object the same visual size and the same camera angle:
+A sheet of three separate objects in one row, equal cells, each object inside the middle 75% of its own cell, wide empty gaps so nothing comes near a neighbouring cell, every object the same visual size and the same camera angle:
 1. a teal smartphone standing upright with a blank white screen and one blank white speech bubble with a gold dot
-2. an open glass clinic door in a teal frame with a gold handle and a small plant beside it
+2. one narrow half-open frosted glass door in a teal frame with a gold handle, and a small potted plant standing close in front of the frame. Behind the door there is only plain soft white: no room, no furniture, no interior
 3. a white document with four blank grey lines, a gold pen lying across it and a teal round seal with a white check mark
 Landscape canvas 1536x1024.

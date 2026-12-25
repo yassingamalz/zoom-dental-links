@@ -8,7 +8,8 @@
 You can also save images made by hand in ChatGPT as raw/<name>.png and run --check.
 Codex output -> raw/   Finished files -> ../assets-in/   Proof -> raw/_proof.png
 """
-import json, os, shutil, subprocess, sys, pathlib, time
+import json, os, re, shutil, subprocess, sys, pathlib, time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 R = pathlib.Path(__file__).resolve().parent; RAW = R/'raw'; OUT = R.parent/'assets-in'
@@ -37,14 +38,17 @@ def generate(n):
     with open(RAW/f'{n}.log', 'w', encoding='utf-8') as log:
         try: rc = subprocess.run(cmd, input=msg.encode('utf-8'), cwd=RAW, stdout=log, stderr=subprocess.STDOUT, timeout=900).returncode
         except subprocess.TimeoutExpired: rc = 'timeout'
-    new = sorted(stored() - before, key=lambda p: p.stat().st_mtime)
+    sid = re.search(r'session id: (\S+)', (RAW/f'{n}.log').read_text(encoding='utf-8', errors='replace'))
+    new = sorted((p for p in stored() - before if sid and sid[1] in p.parts), key=lambda p: p.stat().st_mtime)   # own session only: several run at once
     if new: Image.open(new[-1]).save(dst)           # the untouched original beats a copy Codex may have resized
     ok = dst.exists(); print(f'[{n}]', f'done in {time.time()-t:.0f} s' if ok else f'FAILED (exit {rc}), see raw/{n}.log'); return ok
 
 def cutout(im):
     """Keep native alpha; otherwise remove the flat magenta key and its spill."""
     a = np.asarray(im.convert('RGBA')).astype(np.float32)
-    if (a[..., 3] < 10).mean() > .05: return a, 'native alpha'
+    if (a[..., 3] < 10).mean() > .05:
+        a[..., 3] = np.clip((a[..., 3] - 16) / (250 - 16), 0, 1) * 255   # drop the faint veil around the subject
+        return a, 'native alpha'
     c = np.concatenate([a[:6, :, :3].reshape(-1, 3), a[-6:, :, :3].reshape(-1, 3), a[:, :6, :3].reshape(-1, 3), a[:, -6:, :3].reshape(-1, 3)])
     key = np.median(c, 0)
     if not (key[0] > 180 and key[2] > 180 and key[1] < 90): return a, 'NO TRANSPARENCY'
@@ -94,6 +98,5 @@ if __name__ == '__main__':
     if set(names) - set(A): sys.exit('Unknown: ' + ', '.join(set(names) - set(A)))
     RAW.mkdir(exist_ok=True)
     if '--check' not in sys.argv:
-        for n in names:
-            if arg or not (RAW/f'{n}.png').exists(): generate(n)
+        with ThreadPoolExecutor(3) as ex: list(ex.map(generate, [n for n in names if arg or not (RAW/f'{n}.png').exists()]))
     sys.exit(1 if check(names) else 0)

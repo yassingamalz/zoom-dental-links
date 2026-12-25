@@ -10,6 +10,7 @@ sys.path[:0] = [str(R), str(F)]
 import build_back as BB, footer_parts as FP
 from content import AR, EN
 from tools import browser
+import art, flyer as FL
 W, H, B = 148, 210, 3
 T, D, G, C, L = '#0A7183', '#01525A', '#C89E4B', '#F8F6F4', '#DFECEE'
 def d64(p, m): return f'data:{m};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
@@ -51,6 +52,14 @@ class P:
     def pill(s, st, y, t, end=False):
         side = ('left' if s.ar else 'right') if end else ('right' if s.ar else 'left')
         s.raw(f"<div class='a pill' style='{side}:{st}mm;top:{y}mm'>{t}</div>")
+    def art(s, n, st, y, w, flip=False, gain=1.0, shadow=None):
+        """cut-out artwork; st = reading-start side. shadow = (dx, dy, blur, opacity) in mm, light from the upper left"""
+        w, h = art.size(n, w=w); lx = s.x(st, w)
+        if shadow:
+            dx, dy, bl, op = shadow; u, pad = art.cast(n, w, bl, op, flip=flip)
+            s.img(u, lx-pad+dx, y-pad+dy, w+2*pad, h+2*pad)
+        s.img(art.sprite(n, w, flip, gain), lx, y, w, h)
+    def img(s, u, lx, y, w, h): s.raw(f"<img class='a' src='{u}' style='left:{lx:.3f}mm;top:{y:.3f}mm;width:{w:.3f}mm;height:{h:.3f}mm'>")
     def html(s):
         fam = 'ar' if s.ar else 'en'
         return f"<section class='{fam}' dir='{'rtl' if s.ar else 'ltr'}' style='background:{s.bg}'><div class='t'>{''.join(s.h)}</div></section>"
@@ -67,16 +76,18 @@ def logo(p, st, y, k, col='#fff', mark=MW):
           f"<div style='font-size:{9.6*k}pt;line-height:{4.6*k}mm;-webkit-text-stroke:{.12*k}mm {col}'>DENTAL CLINIC</div></div>")
 
 def cover(c, ar):
-    p = P(ar, D)
-    # lens centre is measured from the outer edge, i.e. the reading END of the cover
-    cst, cy, r = W - 60, 170, 80
-    if ar: p.lens('hx_reception_full', 6, 84, 172, 129, cst, cy, r)
-    else:  p.lens('hx_lobby_dec6', W-60-88, 84, 172, 129, cst, cy, r)
-    p.ring(cst, cy, r+.1, 1.5, '#fff'); p.ring(cst, cy, r+5, .7, G)
-    logo(p, 13, 12, 1.15)
+    """Flyer look: white paper, corner sweep, stacked logo, one whole photo between two parallel waves.
+    The English cover mirrors the Arabic one, so the waves meet at the spine."""
+    p = P(ar); fl = not ar
+    p.pic('hx_reception_full' if ar else 'hx_lobby_dec6', -3, 92, W+6, 115.6)      # full 4:3 frame, nothing cut at the sides
+    p.raw(FL.wave(98, fl, 'above', '#fff'))
+    p.raw(FL.wave(96.2, fl, 'line', stroke=G, sw=.5))
+    p.raw(FL.wave(179, fl, 'below', T, '#fff', 1.6))
+    p.raw(FL.corner(fl))
+    p.raw(FL.lockup(W/2, 9.5 if ar else 12, .92, MK, tag=ar))
     for i, t in enumerate(c['cover']):
-        p.tx(13, 41 + i*(14.6 if ar else 13), 125, 33 if ar else 31, 900 if ar else 700, '#fff', t, 1.25 if ar else 1.1, 'white-space:nowrap')
-    p.tx(13, 73.5 if ar else 70.5, 125, 12.5 if ar else 11, 600, '#E3C486', c['cover_sub'])
+        p.tx(8, (65.5 if ar else 62.5) + i*(15 if ar else 14), W-16, 36 if ar else 33, 900 if ar else 700, T, t, 1.2 if ar else 1.15, 'white-space:nowrap;text-align:center;')
+    p.tx(8, 196 if ar else 196.6, W-16, 13.5 if ar else 11.5, 700 if ar else 600, '#fff', c['cover_sub'], 1.4, 'text-align:center;')
     return p
 
 def s1_photo(c, ar):
@@ -97,29 +108,39 @@ def s1_letter(c, ar):
     p.tx(15, 161.5, 100, 12 if ar else 10.5, 600, D, '<br>'.join(c['docs']), 1.65)
     return p
 
+SERV = [f'services-{k}-{i}' for k in 'ab' for i in range(1, 7)]      # same order as content.serv
 def s2_list(c, ar):
     p = P(ar)
-    p.ring(W+4, -6, 48, .35, G, .8); p.disc(W+4, -6, 42, L)
-    head(p, 15, 16, c['serv_h'])
-    y0, st = 37, 13.1
+    # heading between two rules, as on the flyer
+    p.tx(13, 12, W-26, 27 if ar else 23, 800 if ar else 700, T, c['serv_h'], 1.3, 'text-align:center;')
+    for st in (13, W-13-30): p.box(st, 20.3 if ar else 18.6, 30, .5, f'background:{T};border-radius:1mm')
+    cw, y0, rh, r = (W-26)/3, 33.5, 43, 13.5
     for i, t in enumerate(c['serv']):
-        y = y0 + i*st
-        chk = f"<svg viewBox='0 0 24 24' style='width:100%;display:block'><circle cx='12' cy='12' r='12' fill='{T}'/><path d='M6.8 12.4l3.5 3.5 7-7.4' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-        p.box(15, y+3.6, 5.4, 5.4, '', chk)
-        p.box(25, y, 110, st, f'display:flex;align-items:center;font-size:{13.5 if ar else 11.8}pt;font-weight:{700 if ar else 600};color:{D};line-height:1', f'<span>{t}</span>')
-        if i < 11: p.box(25, y+st-.1, 108, .2, 'background:#BFD9DD')
+        st, y = 13 + i%3*cw, y0 + i//3*rh
+        mid = st+cw/2
+        p.disc(mid, y+r, r, '#E4F0F2'); p.ring(mid, y+r, r, .4, T)
+        # same optical size everywhere: single teeth by height, rows of teeth by width
+        w, h = art.fit(SERV[i], 23.2, 17.8 if i in (0, 1, 3, 4, 6) else 19.4)
+        fw = round(w*.9, 2); p.img(art.floor(fw, 3, .5), p.x(mid-fw/2, fw), y+r+h/2-1.6, fw, 3)
+        p.art(SERV[i], mid-w/2, y+r-h/2, w, gain=1.0 if i < 6 else 1.05)
+        t = t.replace(' و ', ' و\u00a0').replace('Root canal ', 'Root canal<br>').replace('E-max', "<span style='white-space:nowrap'>E-max</span>")
+        p.tx(st+.6, y+2*r+1.5, cw-1.2, 11.5 if ar else 10, 800 if ar else 600, D, t, 1.25, 'text-align:center;text-wrap:balance;')
     return p
 
 def s2_photo(c, ar):
-    p = P(ar, T)
-    p.lens('hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6', -3, -3, W+6, 121, 52, -62, 178)
-    p.ring(52, -62, 181.5, .6, G)
-    head(p, 15, 128, c['path_h'], '#fff', 21 if ar else 17.5)
+    p = P(ar, T); fl = not ar
+    p.pic('hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6', -3, -3, W+6, 115.6)     # whole photo
+    p.raw(FL.wave(97, fl, 'below', T, '#fff', 1.6))
+    head(p, 13, 113 if ar else 114, c['path_h'].replace('الكشف ', 'الكشف<br>').replace('check-up ', 'check-up<br>'), '#fff', 23 if ar else 19, 70)
+    y0, dy, d = 140, 20.5, 14
     for i, (a, b) in enumerate(c['path']):
-        y = 146 + i*17
-        p.box(15, y+1.4, .9, 11.5, f'background:{G}')
-        p.tx(20, y, 114, 13.5 if ar else 11.8, 800 if ar else 700, '#fff', a, 1.4)
-        p.tx(20, y+(6.6 if ar else 5.9), 114, 12 if ar else 10.4, 500, '#E2F0F2', b, 1.45)
+        y = y0 + i*dy
+        p.box(13, y, d, d, 'border:.45mm solid #fff;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center',
+              f"<img src='{FL.step_icon(i)}' style='max-width:8.6mm;max-height:8.6mm'>")
+        p.tx(30.5, y-1.2 if ar else y-.6, 48, 14 if ar else 12.5, 800 if ar else 700, '#fff', a, 1.4)
+        p.tx(30.5, y+(5.6 if ar else 5.4), 45 if ar else 43, 11.5 if ar else 10, 500, '#E2F0F2', b, 1.4)
+    dw = 67; dh = art.size('dentist', w=dw)[1]
+    p.art('dentist', W-dw-4.5, H+B-dh+7, dw, flip=not ar, shadow=(2, 2, 3.5, .35))
     return p
 
 def s3_a(c, ar):
