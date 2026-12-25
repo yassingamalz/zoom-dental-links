@@ -3,7 +3,7 @@
 Sent to companies to propose a collaboration. Saddle stitched, bound on the right. Arabic runs from page 1,
 English from page 20 inwards; both meet on the shared centre spread (10-11).
 
-Current version: v4, in the look of the approved A5 flyer. Brief and decisions in `BRIEF.md`, artwork through `codex/generate.py`.
+Current version: v5, in the look of the approved A5 flyer. Brief and decisions in `BRIEF.md`, artwork through `codex/generate.py`.
 
 - `src/content.py`: all the copy
 - `src/build.py`: layout. Fonts, photos, logo, map and icons come from `../flyer-a5/src`
@@ -17,16 +17,17 @@ Current version: v4, in the look of the approved A5 flyer. Brief and decisions i
 
 Setup: `pip install -r requirements.txt`, plus Chrome, Ghostscript and Poppler.
 
-Rebuild: `cd src && python3 tile_retouch.py && python3 build.py && python3 export.py v4 && python3 spec.py`
+Rebuild: `cd src && python3 tile_retouch.py && python3 tv_on_wide.py && python3 build.py && python3 export.py v5 && python3 spec.py`
 
 Services wording: doctors' list, Oct 2026. Landline left out of the text (02 2447 1825 vs 24473794 on the sign, not confirmed).
 No prices, discounts or opening hours: not approved or not confirmed.
 PDFs are written to `out/`; copy them to `release/<version>/`.
 
-Status: v4, proof. Needs the doctors' approval before printing.
+Status: v5, proof. Needs the doctors' approval before printing.
 
 | Version | What changed |
 |---|---|
+| v5 | Clinic album: the full 4:3 originals instead of the flyer's square crops (TVs on through `src/tv_on_wide.py`), entrance as wide as the page, one page-wide photo ending in a curve plus a second photo with round corners, a title and one line on pages 5-7 and 14-16. The three check-up steps page made room for it |
 | v4 | One strict grid for every page, teal rail from the flyer's corner, one curve across each open spread and across the two covers, hexagons for services and steps |
 | v3 | The clinic comes first: every inside photo whole with the room name underneath, entrance and sterilisation room as large as the page, no illustrated people, honeycomb decoration, all TVs on |
 | v2 | Flyer look, stacked logo, full-width photos, illustrated team and dentist, services as a 3 x 4 grid of objects, three-step cards, payment marks, entrance in the hexagon |

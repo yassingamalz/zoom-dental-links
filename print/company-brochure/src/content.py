@@ -13,7 +13,7 @@ AR = dict(
   'تركيبات الزيركون و الايماكس','ابتسامة هوليوود الثابتة و المتحركة','تنظيف و تلميع الاسنان','تبييض الاسنان','زراعة الاسنان'],
  path_h='من الكشف إلى العلاج',
  path=[('الكشف','فحص شامل ودقيق'),('التشخيص','تشخيص صحيح وخطة علاج مناسبة'),('العلاج','علاج آمن بالتقنيات الحديثة')],
- tour_h='جولة داخل العيادة', tour2_h='غرف الكشف والعلاج', tour_p='صور من الاستقبال وصالات الانتظار وغرف الكشف والعلاج.',
+ tour_h='جولة داخل العيادة', tour2_h='غرف العيادة', tour_p='صور من الاستقبال وصالات الانتظار وغرف الكشف والعلاج.',
  care_h='رعاية دقيقة بالتقنيات الحديثة', care_p='نحرص على راحة كل مريض، ونستخدم التقنيات المناسبة لتشخيص دقيق وخطة علاج تناسب احتياجاته.',
  care=['راحة واهتمام','تشخيص دقيق','خطة علاج مناسبة','تعقيم وأمان'], ster='غرفة التعقيم',
  how_h='كيف نبدأ التعاون',
@@ -23,6 +23,7 @@ AR = dict(
  pay_h='طرق الدفع', pay='إنستاباي وبطاقات فيزا وماستركارد',
  meet_h='نلتقي في العيادة', addr=['ق ٧٢٠٥ المجاورة السابعة', 'المعراج السفلي، المعادي، القاهرة'], near='أمام سوبر ماركت أسواق الفتح',
  wa='واتساب', call='اتصال', mail='البريد الإلكتروني', qr='كل روابط العيادة', qrm='الموقع على خرائط جوجل',
+ album=dict(wait=('صالات الانتظار','كنب مريح وشاشة وحوض سمك، لكم ولمن يأتي معكم.'), treat=('غرف العلاج','لكل غرفة كرسي أسنان وإضاءة وشاشة خاصة بها.'), last=('الكشف وخطة العلاج','نكشف أولاً، ثم نتكلم معكم عن الخطة في مكتب الطبيب.')),
  rooms=dict(entrance='مدخل العيادة', reception='الاستقبال', lobby='صالة الانتظار', sofa='ركن الانتظار', lounge='صالة الانتظار', exam='غرفة الكشف', room='غرفة العلاج', office='مكتب الطبيب'),
 )
 EN = dict(
@@ -49,5 +50,6 @@ EN = dict(
  pay_h='Payment', pay='InstaPay, Visa and Mastercard',
  meet_h='Meet us at the clinic', addr=['7205 El Mearag El Sofly', '7th District, Maadi, Cairo'], near='Opposite Aswaq El Fath supermarket',
  wa='WhatsApp', call='Call', mail='Email', qr='All clinic links', qrm='Find us on Google Maps',
+ album=dict(wait=('Waiting rooms','Comfortable sofas, a screen and an aquarium, for you and whoever comes with you.'), treat=('Treatment rooms','Each room has its own dental chair, light and screen.'), last=('Check-up and plan',"First the check-up, then we talk through the plan in the dentist's office.")),
  rooms=dict(entrance='The clinic entrance', reception='Reception', lobby='Waiting lounge', sofa='Waiting area', lounge='Waiting room', exam='Examination room', room='Treatment room', office="Dentist's office"),
 )

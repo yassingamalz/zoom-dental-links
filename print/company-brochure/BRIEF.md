@@ -19,7 +19,17 @@ La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
 5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
 6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
 
-## Scelta di Yassin per la v4: griglia (vale sopra tutto il resto)
+## Correzioni di Yassin per la v5 (valgono sopra tutto il resto)
+Al dottore piacciono tutte le foto della clinica: si devono vedere benissimo, come in un album, tagliate il meno possibile, soprattutto l'ingresso. Non una griglia di foto: curve, un po' di testo, composizione creativa.
+- Si usano i file interi di `photos-src` (4:3 o verticali), non i ritagli quadrati del flyer. Tv accese con `src/tv_on_wide.py` (montaggio, da approvare).
+- Ingresso largo quanto la pagina (2 e 19), circa 180 dpi. La foto in uso è quadrata: non esiste una versione più ampia dello stesso scatto. Le "original" di ingresso e sterilizzazione restano sostituite.
+- Album a pagina 5-7 e 14-16: una foto larga quanto la pagina che finisce in una curva, una seconda con due angoli tondi e bordo oro, titolo e una riga. La stessa curva passa da una pagina all'altra.
+- Reception e sala grande sono sulle copertine, tra due curve.
+- La pagina "Dal controllo alla cura" è uscita per fare posto. I testi restano in `content.py` (`path`).
+- Testi nuovi in `album`, da confermare con i dottori.
+- Fuori: corridoio (`hx_doctor`, si vede la porta del bagno) e poltrona (`hx_waiting_original`, non usata nel flyer finale).
+
+## Scelta di Yassin per la v4: griglia
 La v3 era "sfarfallata, non organizzata". Tra tre proposte (`codex/comps/`) ha scelto la A, griglia, da rendere più professionale con logo, curve ed esagoni già confermati nel flyer.
 - Una sola griglia: testo e foto larghi 117 mm, 19 mm dal bordo esterno e 12 mm dalla piega. Titolo, filetto oro e inizio del contenuto sempre alla stessa altezza.
 - Fascia teal sul bordo esterno, che nasce dalla curva d'angolo del flyer, con simbolo e nome.

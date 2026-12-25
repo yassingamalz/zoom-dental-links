@@ -86,17 +86,19 @@ def logo(p, st, y, k, col='#fff', mark=MW):
 # text block 117 mm wide: 19 mm from the outer edge (rail), 12 mm from the spine
 # title at y 11, gold rule at y 27.5, content from y 34 to y 194
 CW, Y0 = 117, 34
+TL = '#B5D3D8'
 def page(i, ar):
     """i = page number inside its language, 1 = cover. The rail stands on the outer edge."""
     p = P(ar); p.i = i; p.left = ar == bool(i % 2); p.m = 12 if i % 2 else 19
     return p
-def rail(p):
-    """the flyer's corner sweep running down into a narrow band, with the clinic's name"""
+def rail(p, plain=False):
+    """the flyer's corner sweep running down into a narrow band, with the clinic's name; plain = band only, on album pages"""
     f = (lambda d: d) if p.left else (lambda d: W-d)
     q = lambda *a: ' '.join(f'{f(a[k]):.2f} {a[k+1]:.2f}' for k in range(0, len(a), 2))
     p.raw(f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'>"
+          + (f"<path d='M {q(-4,-4)} L {q(9.5,-4)} L {q(9.5,H+4)} L {q(-4,H+4)} Z' fill='{T}'/><path d='M {q(11.3,-4)} L {q(11.3,H+4)}' fill='none' stroke='{G}' stroke-width='.45'/></svg>" if plain else
           f"<path d='M {q(-4,-4)} L {q(34,-4)} C {q(17,-1.5, 9.5,5, 9.5,29)} L {q(9.5,H+4)} L {q(-4,H+4)} Z' fill='{T}'/>"
-          f"<path d='M {q(40,-4)} C {q(20,-.5, 11.3,6, 11.3,29)} L {q(11.3,H+4)}' fill='none' stroke='{G}' stroke-width='.45'/></svg>")
+          f"<path d='M {q(40,-4)} C {q(20,-.5, 11.3,6, 11.3,29)} L {q(11.3,H+4)}' fill='none' stroke='{G}' stroke-width='.45'/></svg>"))
     s = 'left' if p.left else 'right'
     p.raw(f"<img class='a' src='{MW}' style='{s}:1.4mm;top:4mm;width:9mm;height:9mm'>")
     p.raw(f"<div class='a' dir='ltr' style='{s}:0;top:60mm;width:9.5mm;height:90mm;display:flex;align-items:center;justify-content:center'>"
@@ -123,25 +125,28 @@ def hexa(p, cx, cy, r, inner, w, fill='#fff', stroke=T, sw=.5):
     if inner: p.raw(f"<div class='a' style='left:{x-w/2}mm;top:{cy-w/2}mm;width:{w}mm;height:{w}mm;display:flex;align-items:center;justify-content:center'>{inner}</div>")
 
 def cover(c, ar):
-    """front and back cover are one picture: one curve above, one below, both across the spine"""
-    p = page(1, ar)
-    p.pic('hx_reception_full' if ar else 'hx_lobby_tv_on', -3, 90, W+6, 115.5)
-    sweep(p, 107, 9, 'above', '#fff'); sweep(p, 107, 9, 'line', stroke='#fff', sw=2.6); sweep(p, 105.2, 9, 'line', stroke=G, sw=.7)
-    sweep(p, 185, 8, fill=T, op=.55); sweep(p, 191, 8, fill=T, stroke='#fff', sw=1.8)
+    """front and back cover are one picture: two photos meeting at the spine between the same two curves"""
+    p = page(1, ar); w = W+B; y = 84
+    # the other cover's photo continues past the spine, so a shifted fold never shows white
+    p.raw(f"<div class='a' style='left:{W if p.left else -w}mm;top:{y}mm;width:{w}mm;height:{w*.75}mm;background:{ph('hx_lobby_tv_on' if ar else 'hx_reception_full')} 0 0/100% 100% no-repeat'></div>")
+    p.raw(f"<div class='a' style='left:{-B if p.left else 0}mm;top:{y}mm;width:{w}mm;height:{w*.75}mm;background:{ph('hx_reception_full' if ar else 'hx_lobby_tv_on')} 0 0/100% 100% no-repeat'></div>")
+    sweep(p, 88.5, 4.5, 'above', fill='#fff'); sweep(p, 88.5, 4.5, 'line', stroke=G, sw=.9)
+    sweep(p, 190, -5, fill='#fff'); sweep(p, 191.4, -5, fill=T)
     p.raw(FL.corner(not p.left))
-    p.raw(FL.lockup(W/2, 8, .96, MK, tag=ar))
+    p.raw(FL.lockup(W/2, 5, .86, MK, tag=ar))
     for i, t in enumerate(c['cover']):
-        p.tx(8, (65.5 if ar else 64) + i*(14 if ar else 13), W-16, 34 if ar else 31, 900 if ar else 700, T, t, 1.2 if ar else 1.15, 'white-space:nowrap;text-align:center;')
-    p.tx(8, 199.6, W-16, 13.5 if ar else 11.5, 700 if ar else 600, '#fff', c['cover_sub'], 1.35, 'text-align:center;')
+        p.tx(8, (53.6 if ar else 51.5) + i*(12.6 if ar else 12.4), W-16, 31 if ar else 29, 900 if ar else 700, T, t, 1.2 if ar else 1.15, 'white-space:nowrap;text-align:center;')
+    p.tx(8, 198.5, W-16, 14 if ar else 12, 700 if ar else 600, '#fff', c['cover_sub'], 1.3, 'text-align:center;')
     return p
 
 def s1_photo(c, ar):
+    """the entrance as wide as the page"""
     p = page(2, ar)
-    title(p, c['rooms']['entrance'])
-    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
-    p.box(p.m-1.6, Y0-1.6, CW+3.2, CW+3.2, 'background:#fff'); shot(p, 'hx_entrance', p.m, Y0, CW, 1)
-    rail(p)
-    p.tx(p.m, 180, CW, 13 if ar else 11, 700 if ar else 600, '#fff', '<br>'.join(c['addr']), 1.55)
+    p.raw(f"<div class='a' style='left:{-B}mm;top:26mm;width:{W+2*B}mm;height:{W+2*B}mm;background:{ph('hx_entrance')} 0 0/100% 100% no-repeat'></div>")
+    sweep(p, 178, 5, fill=TL); sweep(p, 181, 5, fill=T)
+    p.raw(FL.corner(not p.left))
+    p.tx(20, 7 if ar else 8.6, W-40, 26 if ar else 22, 800 if ar else 700, T, c['rooms']['entrance'], 1.3, 'white-space:nowrap;text-align:center;')
+    p.tx(12, 189, W-24, 13 if ar else 11, 700 if ar else 600, '#fff', '<br>'.join(c['addr']), 1.45, 'text-align:center;')
     return p
 
 def s1_letter(c, ar):
@@ -150,10 +155,10 @@ def s1_letter(c, ar):
     body = ''.join(f"<p style='margin:0 0 3.2mm;{'font-weight:800;color:'+T if i==0 else ''}'>{t}</p>" for i, t in enumerate(c['letter']))
     body += f"<p style='margin:9mm 0 0'>{c['sign'][0]}<br><b style='color:{T};font-size:1.15em'>{c['sign'][1]}</b></p>"
     p.tx(p.m, Y0+1, CW, 14 if ar else 12.2, 500, '#24474C', body, 1.7 if ar else 1.6)
-    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    sweep(p, 178, 5, fill=TL); sweep(p, 181, 5, fill=T)
     rail(p)
-    p.tx(p.m, 179, CW, 12.5 if ar else 11, 800 if ar else 700, '#fff', c['docs_h'], 1.4)
-    p.tx(p.m, 187.5 if ar else 187, CW, 12.5 if ar else 10, 600, '#fff', f"<span style='color:#E6C887;padding:0 1.4mm'>|</span>".join(f"<span style='white-space:nowrap'>{x}</span>" for x in c['docs']), 1.5, 'white-space:nowrap;')
+    p.tx(p.m, 186.5, CW, 12.5 if ar else 11, 800 if ar else 700, '#fff', c['docs_h'], 1.4)
+    p.tx(p.m, 194.5 if ar else 194, CW, 12.5 if ar else 10, 600, '#fff', f"<span style='color:#E6C887;padding:0 1.4mm'>|</span>".join(f"<span style='white-space:nowrap'>{x}</span>" for x in c['docs']), 1.5, 'white-space:nowrap;')
     return p
 
 SERV = [f'services-{k}-{i}' for k in 'ab' for i in range(1, 7)]      # same order as content.serv
@@ -169,37 +174,51 @@ def s2_list(c, ar):
         p.tx(st+.4, y+2*r+.9, cw-.8, 11.3 if ar else 9.8, 800 if ar else 600, D, t, 1.22, 'text-align:center;text-wrap:balance;')
     return p
 
+# ---- the album: one photo as wide as the page ending in a curve, a second one with two round corners, a title and one line.
+def leaf(p, img, st, y, w, ratio, t, flip=False, r=19):
+    """photo with two opposite round corners and the same shape in gold behind it; name underneath"""
+    h = w/ratio; x = W-st-w if p.ar else st; q = f'{r}mm 1.5mm' if not flip else f'1.5mm {r}mm'
+    d = -2 if flip else 2
+    p.raw(f"<div class='a' style='left:{x+d}mm;top:{y+2}mm;width:{w}mm;height:{h}mm;box-sizing:border-box;border:.6mm solid {G};border-radius:{q}'></div>"
+          f"<div class='a' style='left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm;border-radius:{q};background:{ph(img)} 0 0/100% 100% no-repeat'></div>")
+    if t: p.tx(st, y+h+3, w, 11.5 if p.ar else 10, 700 if p.ar else 600, D, t, 1.35, 'white-space:nowrap;')
+def words(p, st, y, w, h, t):
+    ar = p.ar
+    p.box(st, y, 16, .9, f'background:{G}')
+    p.tx(st, y+3.5, w, 12.5 if ar else 10.8, 500, '#24474C', f"<b style='display:block;font-weight:{800 if ar else 700};font-size:{21 if ar else 17}pt;line-height:1.25;color:{T};margin-bottom:2mm'>{h}</b>{t}", 1.6)
+def wide(i, c, ar, big, small, key):
+    """page 6: large photo on top. page 7: at the foot. The same ribbon runs through both."""
+    p = page(i, ar); top = i == 6; h = (W+2*B)*.75; k = c['rooms']; tt, tx = c['album'][key]
+    p.raw(f"<div class='a' style='left:{-B}mm;top:{-B if top else H+B-h}mm;width:{W+2*B}mm;height:{h}mm;background:{ph(big)} 0 0/100% 100% no-repeat'></div>")
+    sweep(p, 105, 8, 'below' if top else 'above', fill='#fff')
+    sweep(p, 105, 8, 'line', stroke=T, sw=3); sweep(p, 107.6 if top else 102.4, 8, 'line', stroke=G, sw=.6)
+    w = 80; y = 128 if top else 14; m = 12
+    if top: leaf(p, small[0], W-m-w, y, w, 4/3, k[small[1]]); words(p, m, y, W-2*m-w-7, tt, tx)
+    else:   leaf(p, small[0], m, y, w, 4/3, k[small[1]], True); words(p, m+w+7, y, W-2*m-w-7, tt, tx)
+    return p
 def s2_photo(c, ar):
-    p = page(5, ar); rail(p); title(p, c['path_h'])
-    shot(p, 'hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6', p.m, Y0, CW, 4/3)
-    cw, r, yc = CW/3, 14, 146
-    p.box(p.m+cw/2, yc-.25, CW-cw, .5, f'background:{G}')
-    for i, (a, b) in enumerate(c['path']):
-        st = p.m+i*cw
-        p.box(st+cw/2-r-1, yc-2, 2*r+2, 4, 'background:#fff')
-        hexa(p, st+cw/2, yc, r, f"<img src='{FL.step_icon(i)}' style='max-width:100%;max-height:100%'>", 13.5, T)
-        p.tx(st, yc+r+3, cw, 15.5 if ar else 13, 800 if ar else 700, T, a, 1.4, 'text-align:center;')
-        p.tx(st+.8, yc+r+(11.5 if ar else 11), cw-1.6, 11.5 if ar else 10, 500, '#24474C', b, 1.45, 'text-align:center;text-wrap:balance;')
+    """waiting rooms: the sofa photo runs off the outer corner of the page"""
+    p = page(5, ar); s = 119; x = -B if ar else W+B-s; tt, tx = c['album']['wait']
+    q = '0 0 34mm 0' if ar else '0 0 0 34mm'
+    for g, col in ((3.9, G), (3.3, '#fff'), (2.6, T)):
+        p.raw(f"<div class='a' style='left:{x-(0 if ar else g)}mm;top:{-B}mm;width:{s+g}mm;height:{s+g}mm;border-radius:{q.replace('34', str(34+g))};background:{col}'></div>")
+    p.raw(f"<div class='a' style='left:{x}mm;top:{-B}mm;width:{s}mm;height:{s}mm;border-radius:{q};background:{ph('hx_waiting')} 0 0/100% 100% no-repeat'></div>")
+    r = 7
+    for j, f in enumerate((T, '#E3F0F2', '#E3F0F2')):
+        hexa(p, 12+(j%2)*(r*.866+.6), 19+j*(1.5*r+1), r, f"<img src='{MW}' style='width:100%'>" if j == 0 else '', 7.5, f, f)
+    leaf(p, 'hx_waiting_tv_smile_dec24_original', 12, 126, 56, 3/4, None, not ar, 17)
+    words(p, 78, 134, 58, tt, tx)
     return p
-
-GAP = 4; SQ = (CW-GAP)/2; YR = Y0 + CW*.75 + 9                      # second row of the tour
-def tour(p, big, a, b, k):
-    shot(p, big[0], p.m, Y0, CW, 4/3, k[big[1]])
-    for j, (im, n) in enumerate((a, b)): shot(p, im, p.m+j*(SQ+GAP), YR, SQ, 1, k[n])
 def s3_a(c, ar):
-    p = page(6, ar); rail(p); title(p, c['tour_h'])
-    tour(p, ('hx_reception_full', 'reception') if ar else ('hx_lobby_tv_on', 'lobby'), ('hx_waiting', 'sofa'), ('hx_waiting_tv_v34', 'lounge'), c['rooms'])
-    return p
+    return wide(6, c, ar, 'hx_treatment_green_dec6', ('hx_treatment_yellow_dec6', 'room'), 'treat')
 def s3_b(c, ar):
-    p = page(7, ar); rail(p); title(p, c['tour2_h'])
-    tour(p, ('hx_treatment_yellow_dec6', 'room') if ar else ('hx_office_dec6', 'office'), ('hx_treatment_tv_v35', 'exam'),
-         ('hx_office_tv_v35', 'office') if ar else ('hx_equipment_tv_v35', 'room'), c['rooms'])
-    return p
+    return wide(7, c, ar, 'hx_treatment_wide', ('hx_office_dec6', 'office'), 'last') if ar else \
+           wide(7, c, ar, 'hx_office_wide', ('hx_equipment_wide', 'room'), 'last')
 
 def s4_care(c, ar):
     p = page(8, ar); title(p, c['ster'])
-    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
-    p.box(p.m-1.6, Y0-1.6, CW+3.2, CW+3.2, 'background:#fff'); shot(p, 'hx_sterilisation_clean', p.m, Y0, CW, 1)
+    sweep(p, 170, 7, fill=T, op=.3); sweep(p, 174, 7, fill=T)
+    leaf(p, 'hx_sterilisation_clean', 18, Y0, 122, 1, None, False, 24)
     rail(p)
     for i, t in enumerate(c['care']):
         cw = CW/4; st = p.m+i*cw
@@ -226,7 +245,7 @@ def s4_how(c, ar):
         s = p.m+36
         p.tx(s, cy-(14 if ar else 13), CW-36, 17 if ar else 14.5, 800 if ar else 700, T, f"<span style='color:{G}'>{n}</span>&ensp;{a}", 1.4, 'white-space:nowrap;')
         p.tx(s, cy-(3.4 if ar else 4), CW-36, 12.5 if ar else 10.5, 500, '#24474C', b, 1.55)
-    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    sweep(p, 170, 7, fill=T, op=.3); sweep(p, 174, 7, fill=T)
     rail(p)
     p.box(p.m, 182, CW, 15, 'background:#fff;border-radius:7.5mm;box-sizing:border-box;padding:0 6.5mm;display:flex;align-items:center;justify-content:space-between',
           f"<b style='font-size:{13 if ar else 11}pt;font-weight:800;color:{T}'>{c['pay_h']}</b>" + pay_marks(6.6))
