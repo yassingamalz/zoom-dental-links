@@ -556,7 +556,9 @@ def map_svg():
         from كارفور الدائري down the east road, from مول 50 up the east road,
         then west along ش عبد الرسول. All arrows point towards the clinic, white on the teal roads."""
         yn = YS - 10.5                              # north half of ش عبد الرسول (names sit on the south half)
-        return (chain([(XL - 5.4, 22), (XL - 5.4, YS - 26)]) + chain([(XL + 27, yn), (XC - 22, yn)])
+        return (chain([(XL - 5.4, 22), (XL - 5.4, 214)])
+                # v40 (user, 25 Dec 2026): the arrows go on to the end; below the junction the road is two-way
+                + ''.join(arr(XL + 5.4, y + 11, XL + 5.4, y, '#fff', w=2.1, h=3.4) for y in (158.5, 179.5, 200.5)) + chain([(XL + 27, yn), (XC - 22, yn)])
                 + chain([(XR, 26), (XR, YS - 18)]) + chain([(XR, 192), (XR, YS + 18)], step=19)
                 + chain([(XR - 16, yn), (XC + 26, yn)]) + arr(XI, 97, XI, 110, '#fff', w=2.1, h=3.4))
 
