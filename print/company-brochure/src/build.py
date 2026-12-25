@@ -82,128 +82,130 @@ def logo(p, st, y, k, col='#fff', mark=MW):
           f"<div style='font-size:{26*k}pt;line-height:{9.2*k}mm;letter-spacing:{.4*k}mm;margin-right:-{.4*k}mm;-webkit-text-stroke:{.32*k}mm {col}'>ZOOM</div>"
           f"<div style='font-size:{9.6*k}pt;line-height:{4.6*k}mm;-webkit-text-stroke:{.12*k}mm {col}'>DENTAL CLINIC</div></div>")
 
+# ---- one grid for every inside page -------------------------------------------------
+# text block 117 mm wide: 19 mm from the outer edge (rail), 12 mm from the spine
+# title at y 11, gold rule at y 27.5, content from y 34 to y 194
+CW, Y0 = 117, 34
+def page(i, ar):
+    """i = page number inside its language, 1 = cover. The rail stands on the outer edge."""
+    p = P(ar); p.i = i; p.left = ar == bool(i % 2); p.m = 12 if i % 2 else 19
+    return p
+def rail(p):
+    """the flyer's corner sweep running down into a narrow band, with the clinic's name"""
+    f = (lambda d: d) if p.left else (lambda d: W-d)
+    q = lambda *a: ' '.join(f'{f(a[k]):.2f} {a[k+1]:.2f}' for k in range(0, len(a), 2))
+    p.raw(f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'>"
+          f"<path d='M {q(-4,-4)} L {q(34,-4)} C {q(17,-1.5, 9.5,5, 9.5,29)} L {q(9.5,H+4)} L {q(-4,H+4)} Z' fill='{T}'/>"
+          f"<path d='M {q(40,-4)} C {q(20,-.5, 11.3,6, 11.3,29)} L {q(11.3,H+4)}' fill='none' stroke='{G}' stroke-width='.45'/></svg>")
+    s = 'left' if p.left else 'right'
+    p.raw(f"<img class='a' src='{MW}' style='{s}:1.4mm;top:4mm;width:9mm;height:9mm'>")
+    p.raw(f"<div class='a' dir='ltr' style='{s}:0;top:60mm;width:9.5mm;height:90mm;display:flex;align-items:center;justify-content:center'>"
+          f"<span style='writing-mode:vertical-rl;{'transform:rotate(180deg);' if p.left else ''}font-family:Quest;font-size:8.5pt;letter-spacing:.9mm;color:#fff;white-space:nowrap'>ZOOM DENTAL CLINIC</span></div>")
+def title(p, t):
+    p.tx(p.m, 10 if p.ar else 12.2, CW, 26 if p.ar else 22, 800 if p.ar else 700, T, t, 1.3 if p.ar else 1.2, 'white-space:nowrap;')
+    p.box(p.m, 27.5, 24, .8, f'background:{G}')
+def sweep(p, y, a, side='below', fill='none', stroke=None, sw=0, op=1):
+    """one curve across the open spread; each page shows its half"""
+    o = 0 if p.left else -W
+    d = f'M {o-4} {y+a} C {o+58} {y-a*1.05} {o+100} {y-a*1.0} {o+148} {y} S {o+238} {y+a*1.05} {o+300} {y-a}'
+    e = H+4 if side == 'below' else -4
+    if side != 'line': d += f' L {o+300} {e} L {o-4} {e} Z'
+    st = f"stroke='{stroke}' stroke-width='{sw}'" if stroke else ''
+    p.raw(f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'><path d='{d}' fill='{fill}' fill-opacity='{op}' {st}/></svg>")
+def shot(p, img, st, y, w, ratio, t=None):
+    """whole photo, square corners, name underneath"""
+    h = w/ratio; p.pic(img, st, y, w, h)
+    if t: p.tx(st, y+h+1.3, w, 11.5 if p.ar else 10, 700 if p.ar else 600, D, t, 1.35, 'white-space:nowrap;')
+def hexa(p, cx, cy, r, inner, w, fill='#fff', stroke=T, sw=.5):
+    """the flyer's hexagon; cx from the reading-start edge, inner = markup w mm wide"""
+    x = W-cx if p.ar else cx
+    p.raw(f"<svg class='a' style='left:{x-r}mm;top:{cy-r-1}mm;width:{2*r}mm;height:{2*r+2}mm' viewBox='{-r} {-r-1} {2*r} {2*r+2}'><polygon points='{FL.HEX(0,0,r)}' fill='{fill}' stroke='{stroke}' stroke-width='{sw}' stroke-linejoin='round'/></svg>")
+    if inner: p.raw(f"<div class='a' style='left:{x-w/2}mm;top:{cy-w/2}mm;width:{w}mm;height:{w}mm;display:flex;align-items:center;justify-content:center'>{inner}</div>")
+
 def cover(c, ar):
-    """Flyer look: white paper, corner sweep, stacked logo, one whole photo between two parallel waves.
-    The English cover mirrors the Arabic one, so the waves meet at the spine."""
-    p = P(ar); fl = not ar
-    p.pic('hx_reception_full' if ar else 'hx_lobby_tv_on', -3, 92, W+6, 115.6)      # full 4:3 frame, nothing cut at the sides
-    p.raw(FL.wave(98, fl, 'above', '#fff'))
-    p.raw(FL.wave(96.2, fl, 'line', stroke=G, sw=.5))
-    p.raw(FL.wave(173, fl, fill=T, op=.5)); p.raw(FL.wave(179, fl, 'below', T, '#fff', 1.6))
-    p.raw(FL.corner(fl))
-    p.raw(FL.lockup(W/2, 9.5 if ar else 12, .92, MK, tag=ar))
+    """front and back cover are one picture: one curve above, one below, both across the spine"""
+    p = page(1, ar)
+    p.pic('hx_reception_full' if ar else 'hx_lobby_tv_on', -3, 90, W+6, 115.5)
+    sweep(p, 107, 9, 'above', '#fff'); sweep(p, 107, 9, 'line', stroke='#fff', sw=2.6); sweep(p, 105.2, 9, 'line', stroke=G, sw=.7)
+    sweep(p, 185, 8, fill=T, op=.55); sweep(p, 191, 8, fill=T, stroke='#fff', sw=1.8)
+    p.raw(FL.corner(not p.left))
+    p.raw(FL.lockup(W/2, 8, .96, MK, tag=ar))
     for i, t in enumerate(c['cover']):
-        p.tx(8, (65.5 if ar else 62.5) + i*(15 if ar else 14), W-16, 36 if ar else 33, 900 if ar else 700, T, t, 1.2 if ar else 1.15, 'white-space:nowrap;text-align:center;')
-    p.tx(8, 196 if ar else 196.6, W-16, 13.5 if ar else 11.5, 700 if ar else 600, '#fff', c['cover_sub'], 1.4, 'text-align:center;')
+        p.tx(8, (65.5 if ar else 64) + i*(14 if ar else 13), W-16, 34 if ar else 31, 900 if ar else 700, T, t, 1.2 if ar else 1.15, 'white-space:nowrap;text-align:center;')
+    p.tx(8, 199.6, W-16, 13.5 if ar else 11.5, 700 if ar else 600, '#fff', c['cover_sub'], 1.35, 'text-align:center;')
     return p
 
-def comb(p, x, y, cells, **k):
-    """honeycomb decoration, mirrored with the page; x = from the reading-start edge"""
-    m = -1 if p.ar else 1
-    p.raw(FL.comb([(W-x if p.ar else x, y)] + [(m*a - (1 if p.ar and b % 2 else 0), b) for a, b in cells], **k))
-
-def whole(p, img, y=-3, ratio=4/3):
-    """a photo as wide as the trimmed page, whole; the 3 mm bleed is its own edge mirrored. Returns its lower edge."""
-    h = W/ratio - y; p.pic(img+'__bleed', -3, y, W+6, h); p.box(-3, y+h, W+6, .9, f'background:{G}')
-    return y+h+.9
-
-def shot(p, img, st, y, w, t, ratio=4/3):
-    """a whole photo with its room name underneath, nothing on top of it"""
-    h = w/ratio; p.pic(img, st, y, w, h, css='border-radius:2mm;')
-    name(p, st, y+h+1.6, w, t)
-def name(p, st, y, w, t, col=T):
-    p.tx(st, y, w, 12 if p.ar else 10.5, 800 if p.ar else 700, col, f"<span style='display:inline-block;width:5mm;height:.7mm;background:{G};vertical-align:middle;margin-inline-end:2mm'></span>{t}", 1.4, 'white-space:nowrap;')
-
 def s1_photo(c, ar):
-    """the entrance, whole"""
-    p = P(ar, T); fl = not ar
-    y = whole(p, 'hx_entrance', ratio=1)
-    p.raw(FL.wave(178, fl, fill=D, op=.55))
-    comb(p, 128, 166, [(0,0),(1,0),(0,1),(-1,1),(0,2),(1,2)], gold=(3,))
-    p.tx(13, 160, 110, 25 if ar else 21, 800 if ar else 700, '#fff', c['rooms']['entrance'], 1.3)
-    p.box(13, 175.5 if ar else 173, 18, .7, f'background:{G}')
-    p.tx(13, 179 if ar else 177, 110, 14 if ar else 12, 600, '#E2F0F2', c['tag'], 1.4)
+    p = page(2, ar)
+    title(p, c['rooms']['entrance'])
+    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    p.box(p.m-1.6, Y0-1.6, CW+3.2, CW+3.2, 'background:#fff'); shot(p, 'hx_entrance', p.m, Y0, CW, 1)
+    rail(p)
+    p.tx(p.m, 180, CW, 13 if ar else 11, 700 if ar else 600, '#fff', '<br>'.join(c['addr']), 1.55)
     return p
 
 def s1_letter(c, ar):
-    p = P(ar); fl = not ar
-    p.raw(FL.corner(fl, .8))
-    head(p, 13, 14, c['hello'], T, 28 if ar else 24)
-    body = ''.join(f"<p style='margin:0 0 {3 if ar else 2.8}mm;{'font-weight:800;color:'+T if i==0 else ''}'>{t}</p>" for i, t in enumerate(c['letter']))
-    p.tx(13, 33 if ar else 32, 122, 12.8 if ar else 11.8, 500, '#24474C', body, 1.65 if ar else 1.55)
-    # signature: the clinic and its dentists on one line, well away from the illustrated group
-    p.tx(13, 98.5, 122, 12 if ar else 10.5, 500, '#24474C', f"{c['sign'][0]}<br><b style='color:{T};font-size:1.12em'>{c['sign'][1]}</b>", 1.55)
-    p.box(13, 117, 122, .35, f'background:{T};opacity:.45')
-    p.tx(13, 119, 122, 11.5 if ar else 10, 600, D, f"<b style='color:{T};font-weight:800'>{c['docs_h']}</b><br>" + f"<span style='color:{G};padding:0 1.3mm'>•</span>".join(f"<span style='white-space:nowrap'>{x}</span>" for x in c['docs']), 1.6)
-    p.raw(FL.wave(142, fl, fill=T, op=.3)); p.raw(FL.wave(147, fl, fill=T))
-    comb(p, W/2, 181, [(a, b) for b in (-1, 1) for a in (-4,-3,-2,1,2,3)] + [(a, 0) for a in (-3,-2,2,3)], gold=(1, 10))
-    m = 38; p.box((W-m)/2, 162, m, m, '', f"<img src='{MW}' style='width:100%;height:100%;display:block'>")
+    p = page(3, ar)
+    title(p, c['hello'])
+    body = ''.join(f"<p style='margin:0 0 3.2mm;{'font-weight:800;color:'+T if i==0 else ''}'>{t}</p>" for i, t in enumerate(c['letter']))
+    body += f"<p style='margin:9mm 0 0'>{c['sign'][0]}<br><b style='color:{T};font-size:1.15em'>{c['sign'][1]}</b></p>"
+    p.tx(p.m, Y0+1, CW, 14 if ar else 12.2, 500, '#24474C', body, 1.7 if ar else 1.6)
+    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    rail(p)
+    p.tx(p.m, 179, CW, 12.5 if ar else 11, 800 if ar else 700, '#fff', c['docs_h'], 1.4)
+    p.tx(p.m, 187.5 if ar else 187, CW, 12.5 if ar else 10, 600, '#fff', f"<span style='color:#E6C887;padding:0 1.4mm'>|</span>".join(f"<span style='white-space:nowrap'>{x}</span>" for x in c['docs']), 1.5, 'white-space:nowrap;')
     return p
 
 SERV = [f'services-{k}-{i}' for k in 'ab' for i in range(1, 7)]      # same order as content.serv
 def s2_list(c, ar):
-    p = P(ar)
-    # heading between two rules, as on the flyer
-    p.tx(13, 12, W-26, 27 if ar else 23, 800 if ar else 700, T, c['serv_h'], 1.3, 'text-align:center;')
-    for st in (13, W-13-30): p.box(st, 20.3 if ar else 18.6, 30, .5, f'background:{T};border-radius:1mm')
-    cw, y0, rh, r = (W-26)/3, 33.5, 43, 13.5
+    p = page(4, ar); rail(p); title(p, c['serv_h'])
+    cw, rh, r = CW/3, 40.6, 14
     for i, t in enumerate(c['serv']):
-        st, y = 13 + i%3*cw, y0 + i//3*rh
-        mid = st+cw/2
-        p.disc(mid, y+r, r, '#E4F0F2'); p.ring(mid, y+r, r, .4, T)
-        # same optical size everywhere: single teeth by height, rows of teeth by width
-        w, h = art.fit(SERV[i], 23.2, 17.8 if i in (0, 1, 3, 4, 6) else 19.4)
-        fw = round(w*.9, 2); p.img(art.floor(fw, 3, .5), p.x(mid-fw/2, fw), y+r+h/2-1.6, fw, 3)
+        st, y = p.m + i%3*cw, Y0 + i//3*rh; mid = st+cw/2
+        hexa(p, mid, y+r, r, '', 0, '#E4F0F2')
+        w, h = art.fit(SERV[i], 20.5, 17.2 if i in (0, 1, 3, 4, 6) else 18.6)
         p.art(SERV[i], mid-w/2, y+r-h/2, w, gain=1.0 if i < 6 else 1.05)
         t = t.replace(' و ', ' و\u00a0').replace('Root canal ', 'Root canal<br>').replace('E-max', "<span style='white-space:nowrap'>E-max</span>")
-        p.tx(st+.6, y+2*r+1.5, cw-1.2, 11.5 if ar else 10, 800 if ar else 600, D, t, 1.25, 'text-align:center;text-wrap:balance;')
+        p.tx(st+.4, y+2*r+.9, cw-.8, 11.3 if ar else 9.8, 800 if ar else 600, D, t, 1.22, 'text-align:center;text-wrap:balance;')
     return p
 
 def s2_photo(c, ar):
-    """whole treatment room, then the three steps on one line"""
-    p = P(ar, T); fl = not ar
-    y = whole(p, 'hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6')
-    p.raw(FL.wave(182, fl, fill=D, op=.55))
-    comb(p, 4, 196, [(0,0),(1,0),(5,0),(6,0)], op=.16)
-    p.tx(13, 119.5 if ar else 121, 122, 25 if ar else 20, 800 if ar else 700, '#fff', c['path_h'], 1.3, 'text-align:center;white-space:nowrap;')
-    cw, d, yi = 122/3, 23, 141
-    p.box(13+cw/2, yi+d/2-.25, 122-cw, .5, f'background:{G}')
+    p = page(5, ar); rail(p); title(p, c['path_h'])
+    shot(p, 'hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6', p.m, Y0, CW, 4/3)
+    cw, r, yc = CW/3, 14, 146
+    p.box(p.m+cw/2, yc-.25, CW-cw, .5, f'background:{G}')
     for i, (a, b) in enumerate(c['path']):
-        st = 13+i*cw
-        p.box(st+(cw-d)/2, yi, d, d, f'background:{T};border:.5mm solid #fff;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.4mm {T}',
-              f"<img src='{FL.step_icon(i)}' style='max-width:13.5mm;max-height:13.5mm'>")
-        p.tx(st, yi+d+2.5, cw, 15.5 if ar else 13, 800 if ar else 700, '#fff', a, 1.4, 'text-align:center;')
-        p.tx(st+1.5, yi+d+(10.5 if ar else 10), cw-3, 11.5 if ar else 10, 500, '#E2F0F2', b, 1.45, 'text-align:center;text-wrap:balance;')
+        st = p.m+i*cw
+        p.box(st+cw/2-r-1, yc-2, 2*r+2, 4, 'background:#fff')
+        hexa(p, st+cw/2, yc, r, f"<img src='{FL.step_icon(i)}' style='max-width:100%;max-height:100%'>", 13.5, T)
+        p.tx(st, yc+r+3, cw, 15.5 if ar else 13, 800 if ar else 700, T, a, 1.4, 'text-align:center;')
+        p.tx(st+.8, yc+r+(11.5 if ar else 11), cw-1.6, 11.5 if ar else 10, 500, '#24474C', b, 1.45, 'text-align:center;text-wrap:balance;')
     return p
 
+GAP = 4; SQ = (CW-GAP)/2; YR = Y0 + CW*.75 + 9                      # second row of the tour
+def tour(p, big, a, b, k):
+    shot(p, big[0], p.m, Y0, CW, 4/3, k[big[1]])
+    for j, (im, n) in enumerate((a, b)): shot(p, im, p.m+j*(SQ+GAP), YR, SQ, 1, k[n])
 def s3_a(c, ar):
-    """the tour: every photo whole, the room names underneath"""
-    p = P(ar); fl = not ar; k = c['rooms']
-    p.raw(FL.corner(fl, .8))
-    head(p, 13, 9.5 if ar else 11, c['tour_h'], T, 28 if ar else 25)
-    shot(p, 'hx_reception_full' if ar else 'hx_lobby_tv_on', 13, 29, 122, k['reception' if ar else 'lobby'])
-    shot(p, 'hx_waiting', 13, 132, 59, k['sofa'], 1)
-    shot(p, 'hx_waiting_tv_v34', 76, 132, 59, k['lounge'], 1)
+    p = page(6, ar); rail(p); title(p, c['tour_h'])
+    tour(p, ('hx_reception_full', 'reception') if ar else ('hx_lobby_tv_on', 'lobby'), ('hx_waiting', 'sofa'), ('hx_waiting_tv_v34', 'lounge'), c['rooms'])
     return p
-
 def s3_b(c, ar):
-    p = P(ar); k = c['rooms']
-    y = whole(p, 'hx_treatment_yellow_dec6' if ar else 'hx_office_dec6')
-    name(p, 13, y+3.5, 122, k['room' if ar else 'office'])
-    shot(p, 'hx_treatment_tv_v35', 13, 132, 59, k['exam'], 1)
-    shot(p, 'hx_office_tv_v35' if ar else 'hx_equipment_tv_v35', 76, 132, 59, k['office' if ar else 'room'], 1)
+    p = page(7, ar); rail(p); title(p, c['tour2_h'])
+    tour(p, ('hx_treatment_yellow_dec6', 'room') if ar else ('hx_office_dec6', 'office'), ('hx_treatment_tv_v35', 'exam'),
+         ('hx_office_tv_v35', 'office') if ar else ('hx_equipment_tv_v35', 'room'), c['rooms'])
     return p
 
 def s4_care(c, ar):
-    """the sterilisation room, whole"""
-    p = P(ar)
-    y = whole(p, 'hx_sterilisation_clean', ratio=1)
-    p.tx(13, 155 if ar else 156, 122, 23 if ar else 20, 800 if ar else 700, T, c['ster'], 1.3)
+    p = page(8, ar); title(p, c['ster'])
+    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    p.box(p.m-1.6, Y0-1.6, CW+3.2, CW+3.2, 'background:#fff'); shot(p, 'hx_sterilisation_clean', p.m, Y0, CW, 1)
+    rail(p)
     for i, t in enumerate(c['care']):
-        cw = 122/4; st = 13+i*cw
-        p.box(st+cw/2-7.5, 171, 15, 15, f'border:.45mm solid {T};border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff', f"<div style='width:8.6mm'>{FL.care_icon(i)}</div>")
-        p.tx(st+.5, 187.5, cw-1, 11 if ar else 9.5, 800 if ar else 600, D, t, 1.25, 'text-align:center;text-wrap:balance;')
-        if i: p.box(st-.1, 173, .25, 22, f'background:{T};opacity:.4')
+        cw = CW/4; st = p.m+i*cw
+        p.box(st+cw/2-5, 179.5, 10, 10, '', FL.care_icon(i, '#fff'))
+        p.tx(st+.3, 191, cw-.6, 10.5 if ar else 9, 700 if ar else 600, '#fff', t, 1.2, 'text-align:center;text-wrap:balance;')
+        if i: p.box(st-.1, 181, .25, 18, 'background:#fff;opacity:.4')
     return p
 
 def pay_marks(h):
@@ -214,21 +216,19 @@ def pay_marks(h):
             f"<svg viewBox='0 0 32 20' style='height:{h*1.15}mm;display:block'><circle cx='10' cy='10' r='10' fill='#EB001B'/><circle cx='22' cy='10' r='10' fill='#F79E1B'/><path d='M16 2 a10 10 0 0 1 0 16 a10 10 0 0 1 0 -16z' fill='#FF5F00'/></svg>")
 
 def s4_how(c, ar):
-    """three white cards, each with its object standing out of the top edge"""
-    p = P(ar, T); fl = not ar
-    p.raw(FL.wave(24, fl, fill=D)); p.raw(FL.wave(22.2, fl, 'line', stroke=G, sw=.5))
-    p.tx(13, 8, 122, 27 if ar else 24, 800 if ar else 700, '#fff', c['how_h'], 1.3, 'text-align:center;')
-    y0, ch, dy = 48, 37, 45
+    p = page(9, ar); title(p, c['how_h'])
+    dy, r = 42, 16.5
+    p.box(p.m+r*.866-.25, Y0+r, .5, 2*dy, f'background:{G}')
     for i, (a, b) in enumerate(c['how']):
-        y = y0+i*dy; n = '١٢٣'[i] if ar else str(i+1)
-        p.box(13, y, 122, ch, 'background:#fff;border-radius:6mm')
-        w, h = art.fit(f'steps-{i+1}', 34, 40); mid = 34
-        fw = round(w*1.02, 2); p.img(art.floor(fw, 4.6, .6), p.x(mid-fw/2, fw), y+ch-4.9, fw, 4.6)
-        p.art(f'steps-{i+1}', mid-w/2, y+ch-2.6-h, w)
-        p.box(56.5, y+5, 10, 10, f"background:{G};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:{16 if ar else 14}pt;font-weight:800;color:#fff;line-height:1", f'<span>{n}</span>')
-        p.tx(69.5, y+(4.6 if ar else 5.6), 62, 16.5 if ar else 14, 800 if ar else 700, T, a, 1.4)
-        p.tx(56.5, y+(17 if ar else 17.4), 74, 11.5 if ar else 10, 500, '#24474C', b, 1.55 if ar else 1.5)
-    p.box(13, 185, 122, 14, 'background:#fff;border-radius:7mm;box-sizing:border-box;padding:0 7mm;display:flex;align-items:center;justify-content:space-between',
+        cy = Y0+1+r+i*dy; n = '١٢٣'[i] if ar else str(i+1)
+        p.box(p.m, cy-r-2, 2*r*.866, 2*r+4, 'background:#fff')
+        hexa(p, p.m+r*.866+.3, cy, r, FL.how_icon(i), 15.5, T)
+        s = p.m+36
+        p.tx(s, cy-(14 if ar else 13), CW-36, 17 if ar else 14.5, 800 if ar else 700, T, f"<span style='color:{G}'>{n}</span>&ensp;{a}", 1.4, 'white-space:nowrap;')
+        p.tx(s, cy-(3.4 if ar else 4), CW-36, 12.5 if ar else 10.5, 500, '#24474C', b, 1.55)
+    sweep(p, 168, 7, fill=T, op=.3); sweep(p, 172, 7, fill=T)
+    rail(p)
+    p.box(p.m, 182, CW, 15, 'background:#fff;border-radius:7.5mm;box-sizing:border-box;padding:0 6.5mm;display:flex;align-items:center;justify-content:space-between',
           f"<b style='font-size:{13 if ar else 11}pt;font-weight:800;color:{T}'>{c['pay_h']}</b>" + pay_marks(6.6))
     return p
 
@@ -240,26 +240,27 @@ QL = 'https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=brochure'
 
 def centre(c, ar):
     """Half of the centre spread. The spine is the reading END edge on both halves."""
-    p = P(ar); fl = not ar; sx = 0 if ar else W                    # physical x of the spine
-    p.raw(FL.wave(113, ar, fill=T, op=.3)); p.raw(FL.wave(118, ar, fill=T))
+    p = page(10, ar); sx = 0 if ar else W                    # physical x of the spine
+    sweep(p, 118, 8, fill=T, op=.3); sweep(p, 122, 8, fill=T)
     # the entrance, whole, across the spine
     p.raw(f"<div class='a' style='left:{sx-52}mm;top:8mm;width:104mm;height:104mm;box-sizing:border-box;border:.9mm solid {T};border-radius:4mm;background:#fff'></div>"
           f"<div class='a' style='left:{sx-50}mm;top:10mm;width:100mm;height:100mm;border-radius:2.4mm;background:{ph('hx_entrance')} 0 0/100% 100% no-repeat'></div>")
-    head(p, 13, 22, c['meet_h'].replace(' ', '<br>', 1) if ar else 'Meet us at<br>the clinic', T, 27 if ar else 22, 74)
-    p.box(13, 50 if ar else 46, 18, .7, f'background:{G}')
-    p.tx(13, 54 if ar else 50, 82, 12.2 if ar else 10.4, 700, D, '<br>'.join(c['addr']), 1.65, 'white-space:nowrap;')
-    p.tx(13, 69.5 if ar else 63.5, 82, 11.5 if ar else 9.6, 500, '#24474C', c['near'], 1.6, 'white-space:nowrap;' if ar else '')
+    rail(p)
+    p.tx(p.m, 10 if ar else 12.2, 76, 26 if ar else 22, 800 if ar else 700, T, c['meet_h'].replace(' ', '<br>', 1) if ar else 'Meet us at<br>the clinic', 1.3 if ar else 1.2)
+    p.box(p.m, 40 if ar else 35, 24, .8, f'background:{G}')
+    p.tx(p.m, 47 if ar else 43, 76, 11.8 if ar else 10, 700, D, '<br>'.join(c['addr']), 1.7, 'white-space:nowrap;')
+    p.tx(p.m, 62.5 if ar else 57, 72, 11.5 if ar else 9.6, 500, '#24474C', c['near'], 1.6)
     url = QL if ar else BB.QR_MAPS
     s, n = qr(url)
-    p.box(13, 143, 32, 32, 'background:#fff;border-radius:3mm;box-sizing:border-box;padding:3mm', s)
-    p.tx(5, 177, 48, 10.5 if ar else 9, 700, '#fff', c['qr'] if ar else c['qrm'], 1.4, 'text-align:center;white-space:nowrap;')
-    p.raw(f"<div class='a' style='left:{sx-86}mm;top:133mm;width:172mm;height:53.07mm;border-radius:3.4mm;overflow:hidden;direction:ltr;box-shadow:0 0 0 .8mm #fff'>"
-          f"<div style='zoom:{172/25.4*96/BB.MAP_W}'>{MAP}</div></div>")
+    p.box(p.m, 144, 32, 32, 'background:#fff;border-radius:3mm;box-sizing:border-box;padding:3mm', s)
+    p.tx(p.m-7, 177.5, 46, 10.5 if ar else 9, 700, '#fff', c['qr'] if ar else c['qrm'], 1.4, 'text-align:center;white-space:nowrap;')
+    p.raw(f"<div class='a' style='left:{sx-82}mm;top:134mm;width:164mm;height:50.6mm;border-radius:3.4mm;overflow:hidden;direction:ltr;box-shadow:0 0 0 .8mm #fff'>"
+          f"<div style='zoom:{164/25.4*96/BB.MAP_W}'>{MAP}</div></div>")
     # contacts in the flyer's white bar
     r = lambda ic, t: f"<span style='display:inline-flex;align-items:center;gap:1.8mm;white-space:nowrap'>{ic}<span dir='ltr'>{t}</span></span>"
     items = [r(FP.svg_whatsapp(23), '010 1943 3676'), r(FP.svg_phone(23), '010 9241 9234')] if ar else \
             [r(FP.svg_instagram(17).replace('#fff', T).replace('#FFFFFF', T), 'zoom_dental_clinic_cairo'), "<span dir='ltr'>zoomdentalcliniccairo@gmail.com</span>"]
-    p.box(13, 190, 122, 11.5, f'background:#fff;border-radius:6mm;box-sizing:border-box;padding:0 4mm;display:flex;align-items:center;justify-content:{"space-around" if ar else "space-between"};color:{T};font-family:Mont;font-weight:700;font-size:{13 if ar else 9}pt', ''.join(items))
+    p.box(p.m, 190, CW, 11.5, f'background:#fff;border-radius:6mm;box-sizing:border-box;padding:0 3mm;display:flex;align-items:center;justify-content:{"space-around" if ar else "space-between"};color:{T};font-family:Mont;font-weight:700;font-size:{13 if ar else 9}pt', ''.join(items))
     return p
 MAP = BB.map_svg()
 

@@ -19,6 +19,13 @@ La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
 5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
 6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
 
+## Scelta di Yassin per la v4: griglia (vale sopra tutto il resto)
+La v3 era "sfarfallata, non organizzata". Tra tre proposte (`codex/comps/`) ha scelto la A, griglia, da rendere più professionale con logo, curve ed esagoni già confermati nel flyer.
+- Una sola griglia: testo e foto larghi 117 mm, 19 mm dal bordo esterno e 12 mm dalla piega. Titolo, filetto oro e inizio del contenuto sempre alla stessa altezza.
+- Fascia teal sul bordo esterno, che nasce dalla curva d'angolo del flyer, con simbolo e nome.
+- Una sola onda attraversa le due pagine aperte. Le due copertine si completano con la stessa curva.
+- Foto rettangolari e intere, nome sotto. Esagoni del flyer per servizi e passaggi. Niente personaggi.
+
 ## Correzioni di Yassin per la v3 (valgono sopra tutto il resto)
 Il dottore tiene molto alla clinica: il giro nelle stanze è la parte più importante.
 - Foto intere, senza onde, etichette o oggetti sopra. Il nome della stanza sta sotto. Fanno eccezione le copertine.

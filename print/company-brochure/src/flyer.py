@@ -88,3 +88,10 @@ def care_icon(n, col='#0A7183'):
          "<rect x='9' y='9' width='30' height='34' rx='4'/><path d='M18 9 V7.5 C18 6 19 5 20.5 5 H27.5 C29 5 30 6 30 7.5 V12.5 H18 Z'/><path d='M16 22 L18.5 24.5 L22.5 20 M27 22.5 H33 M16 33 L18.5 35.5 L22.5 31 M27 33.5 H33'/>",
          "<path d='M24 5 L39 10.5 V22 C39 32 32.5 39.5 24 43.5 C15.5 39.5 9 32 9 22 V10.5 Z'/><path d='M16.5 24 L22 29.5 L31.5 19'/>"][n]
     return f"<svg viewBox='0 0 48 48' style='width:100%;display:block' fill='none' stroke='{col}' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'>{b}</svg>"
+
+def how_icon(n, col='#fff'):
+    """get in touch / visit / agree, same stroke as care_icon"""
+    b = ["<path d='M9 8 H39 C41.2 8 43 9.8 43 12 V31 C43 33.2 41.2 35 39 35 H22 L12 43 V35 H9 C6.8 35 5 33.2 5 31 V12 C5 9.8 6.8 8 9 8 Z'/><path d='M14 18 H34 M14 25.5 H27'/>",
+         "<path d='M24 44 C14 33 8.5 26 8.5 19.5 C8.5 10.9 15.4 4.5 24 4.5 C32.6 4.5 39.5 10.9 39.5 19.5 C39.5 26 34 33 24 44 Z'/><path d='M16.5 20.5 L24 14 L31.5 20.5 M18.5 19.5 V27.5 H29.5 V19.5'/>",
+         "<path d='M29 5 H12 C10 5 8.5 6.5 8.5 8.5 V39.5 C8.5 41.5 10 43 12 43 H36 C38 43 39.5 41.5 39.5 39.5 V15.5 Z M29 5 V15.5 H39.5'/><path d='M16 22 H32 M16 28 H25 M17 35.5 L20.5 39 L27 32'/>"][n]
+    return f"<svg viewBox='0 0 48 48' style='width:100%;display:block' fill='none' stroke='{col}' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'>{b}</svg>"

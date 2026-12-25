@@ -58,4 +58,4 @@ with tempfile.TemporaryDirectory() as t:
     print()
     subprocess.run([poppler('pdftoppm'),'-r','300','-f','10','-l','11','-png',str(z),t+'/q'],check=True)
     for f in sorted(glob.glob(t+'/q*.png')):
-        im = cv2.imread(f); h = im.shape[0]; ok = [cv2.QRCodeDetector().detectAndDecode(im[int(h*.62):int(h*.88), a:b])[0] for a,b in ((0,im.shape[1]//3),(im.shape[1]*2//3,im.shape[1]))]; print(ok)
+        im = cv2.imread(f); h = im.shape[0]; ok = [cv2.QRCodeDetector().detectAndDecode(im[int(h*.62):int(h*.88), a:b])[0] for a,b in ((0,im.shape[1]//2),(im.shape[1]//2,im.shape[1]))]; print(ok)
