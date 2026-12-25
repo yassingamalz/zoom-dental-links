@@ -1,0 +1,8 @@
+A sheet of six separate small objects in a strict grid, 3 columns by 2 rows, equal cells, wide empty gaps, every object the same visual size and the same camera angle. In reading order from the top left:
+1. a white tooth with a teal magnifying glass in front of it
+2. a small smiling-shaped milk tooth, simple and round, with a tiny gold star beside it
+3. a row of three white teeth with teal orthodontic brackets joined by a thin gold wire
+4. a white tooth with a glossy teal filling on its crown
+5. a white tooth cut open to show two clean teal root canals
+6. an arch of four white teeth resting on a teal base (a prosthesis)
+Landscape canvas 1536x1024.

@@ -3,6 +3,7 @@
 import subprocess, pathlib, sys, glob, tempfile
 import pikepdf, cv2, numpy as np
 from pypdf import PdfReader, PdfWriter, PageObject, Transformation
+from tools import gs, poppler
 from pypdf.generic import RectangleObject
 V = sys.argv[1] if len(sys.argv) > 1 else 'v1'
 o = pathlib.Path(__file__).resolve().parent.parent/'out'; mm = 72/25.4
@@ -26,7 +27,7 @@ for l, r in [(0,19)] + [(i+1, i) for i in range(1,19,2)]:
     w.add_page(pg)
 w.compress_identical_objects(); a = o/f'Zoom_Dental_Company_Brochure_{V}_preview.pdf'; w.write(str(a)); meta(a, 'Zoom Dental Clinic, company brochure')
 # press
-subprocess.run(['gs','-dBATCH','-dNOPAUSE','-dSAFER','-dQUIET','-sDEVICE=pdfwrite','-dProcessColorModel=/DeviceCMYK','-sColorConversionStrategy=CMYK',
+subprocess.run([gs(),'-dBATCH','-dNOPAUSE','-dSAFER','-dQUIET','-sDEVICE=pdfwrite','-dProcessColorModel=/DeviceCMYK','-sColorConversionStrategy=CMYK',
  '-dAutoFilterColorImages=false','-dColorImageFilter=/FlateEncode','-dDownsampleColorImages=false','-dEmbedAllFonts=true','-dSubsetFonts=true','-dPDFSETTINGS=/prepress',
  '-dDownsampleColorImages=false',f'-sOutputFile={cm}',str(src)],check=True)
 off = M; PW, PH = W+2*(B+M), H+2*(B+M); t0x, t1x, t0y, t1y = B+M, B+M+W, B+M, B+M+H; g0, g1 = 8*mm, 4*mm
@@ -43,9 +44,11 @@ for q in art.pages:
     pg.trimbox = RectangleObject((t0x,t0y,t1x,t1y)); pg.bleedbox = RectangleObject((M,M,PW-M,PH-M)); w.add_page(pg)
 w.compress_identical_objects(); z = o/f'Zoom_Dental_Company_Brochure_{V}_PRESS_CMYK.pdf'; w.write(str(z)); meta(z, 'Zoom Dental Clinic, company brochure, print', rtl=True)
 # checks on the exported files
-print(subprocess.run(f"pdfinfo {z} | grep -E 'Pages|Page size|File size'; echo not embedded: $(pdffonts {z} | awk 'NR>2' | grep -cE ' no +(yes|no) +(yes|no) +[0-9]'); pdffonts {z} | awk 'NR>2{{print $1}}' | sed 's/.*+//' | sort | uniq -c",shell=True,capture_output=True,text=True).stdout)
+print(z.name, len(PdfReader(str(z)).pages), 'pages')
+rows = subprocess.run([poppler('pdffonts'), str(z)], capture_output=True, text=True).stdout.splitlines()[2:]
+print('fonts', len(rows), 'not embedded', sum(r.split()[-5] == 'no' for r in rows))
 with tempfile.TemporaryDirectory() as t:
-    subprocess.run(['gs','-dBATCH','-dNOPAUSE','-dQUIET','-sDEVICE=tiff32nc','-r100',f'-sOutputFile={t}/c%02d.tif',str(z)],check=True)
+    subprocess.run([gs(),'-dBATCH','-dNOPAUSE','-dQUIET','-sDEVICE=tiff32nc','-r100',f'-sOutputFile={t}/c%02d.tif',str(z)],check=True)
     from PIL import Image
     for n, f in enumerate(sorted(glob.glob(t+'/c*.tif')),1):
         c = np.asarray(Image.open(f)).astype(np.uint16); s = c.sum(2)/2.55
@@ -53,6 +56,6 @@ with tempfile.TemporaryDirectory() as t:
             y = int((PH-(t1y+6*mm))/72*100); x = int(t0x/72*100); print('mark CMYK', c[y,x-2:x+3].max(0))
         print(n, 'TAC max %.0f, over 300: %.2f%%' % (s.max(), (s>300).mean()*100), end=' | ')
     print()
-    subprocess.run(['pdftoppm','-r','300','-f','10','-l','11','-png',str(z),t+'/q'],check=True)
+    subprocess.run([poppler('pdftoppm'),'-r','300','-f','10','-l','11','-png',str(z),t+'/q'],check=True)
     for f in sorted(glob.glob(t+'/q*.png')):
         im = cv2.imread(f); h = im.shape[0]; ok = [cv2.QRCodeDetector().detectAndDecode(im[int(h*.62):int(h*.88), a:b])[0] for a,b in ((0,im.shape[1]//3),(im.shape[1]*2//3,im.shape[1]))]; print(ok)

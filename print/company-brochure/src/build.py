@@ -9,11 +9,12 @@ F = R.parent.parent / 'flyer-a5' / 'src'
 sys.path[:0] = [str(R), str(F)]
 import build_back as BB, footer_parts as FP
 from content import AR, EN
+from tools import browser
 W, H, B = 148, 210, 3
 T, D, G, C, L = '#0A7183', '#01525A', '#C89E4B', '#F8F6F4', '#DFECEE'
 def d64(p, m): return f'data:{m};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 def svg(p):
-    x = re.sub(r'<metadata>.*?</metadata>', '', pathlib.Path(p).read_text(), flags=re.S)
+    x = re.sub(r'<metadata>.*?</metadata>', '', pathlib.Path(p).read_text(encoding='utf-8'), flags=re.S)
     return 'data:image/svg+xml;base64,' + base64.b64encode(x.encode()).decode()
 MW, MK = svg(F/'assets/zoom-logo-mark-white.svg'), svg(F/'assets/zoom-logo-mark.svg')
 used = {}
@@ -223,6 +224,6 @@ if __name__ == '__main__':
     (out/'brochure.html').write_text(build(), encoding='utf-8')
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path='/usr/bin/google-chrome'); g = b.new_page()
+        b = browser(pw); g = b.new_page()
         g.goto((out/'brochure.html').as_uri()); g.evaluate('document.fonts.ready')
         g.pdf(path=str(out/'bleed_rgb.pdf'), prefer_css_page_size=True, print_background=True); b.close()

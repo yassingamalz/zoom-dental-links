@@ -1,0 +1,75 @@
+# Brochure aziende A5: brief per la v2
+
+Riscontro di Yassin sulla v1 (25 dicembre 2026): l'idea è buona, livello professionale e presentazione devono salire. Gli asset nuovi si generano con Codex.
+
+La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
+
+## Cosa resta
+- A5, 20 pagine, punto metallico a destra. Arabo da pagina 1, inglese da pagina 20, incontro a 10-11.
+- Testi in `src/content.py`. L'elenco dei 12 servizi è dei dottori: parole e ordine non si toccano.
+- Colori: teal `#0A7183`, teal scuro `#01525A`, oro `#C89E4B`, crema `#F8F6F4`.
+- Font: Cairo (arabo), Montserrat (latino e numeri), Questrial (ZOOM). Non se ne aggiungono altri.
+- Logo, mappa, QR e testi sono sempre vettoriali o testo vero, mai generati.
+
+## Cosa non va nella v1
+1. La copertina è corretta ma prevedibile: foto in un cerchio e titolo su fondo piatto. Manca profondità.
+2. Si parla di dipendenti e famiglie, ma in 20 pagine non c'è una persona.
+3. I servizi sono un elenco con spunte. Un responsabile HR deve capirli a colpo d'occhio.
+4. Metà araba e metà inglese ripetono sterilizzazione e sala visita. La reception e la sala d'attesa compaiono sia in copertina sia dentro.
+5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
+6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
+
+## Direzione della v2
+Un solo linguaggio: il cerchio "zoom" della v1 più una famiglia di oggetti 3D in ceramica bianca, teal e oro, la stessa del dente del flyer. Gli oggetti escono dal cerchio e dalle fasce, così la pagina ha profondità. Niente altre decorazioni. Una sola immagine dominante per pagina.
+
+| Pagine AR / EN | v2 | Asset |
+|---|---|---|
+| 1 / 20 | Fondo `cover-bg` continuo su tutte e due le copertine. Cerchio con la foto e `cover-tooth` davanti, che supera il bordo del cerchio. Titolo più grande. | `cover-bg`, `cover-tooth` |
+| 2 / 19 | Foto a tutta pagina, come ora | nessuno |
+| 3 / 18 | Lettera più grande nella metà alta, `team` in basso su una fascia curva teal chiaro. Nomi dei dottori in una riga ordinata, non in fondo da soli. | `team` |
+| 4 / 17 | Griglia 3 x 4: oggetto 3D e nome del servizio sotto. Ordine di lettura da destra in arabo, da sinistra in inglese. | `services-a-1..6`, `services-b-1..6` |
+| 5 / 16 | Foto della sala in alto, `dentist` che esce dalla fascia teal accanto ai tre passaggi | `dentist` |
+| 6-7 / 14-15 | Album. Nessuna foto ripetuta tra le due lingue finché ce ne sono di diverse. | nessuno |
+| 8 / 13 | Sterilizzazione. Icone ridisegnate in SVG, un solo spessore. Foto o taglio diverso tra arabo e inglese. | nessuno |
+| 9 / 12 | Tre passi con oggetti 3D grandi e numeri. Riquadro del pagamento allineato alla griglia. | `steps-1..3` |
+| 10-11 | Ingresso, mappa, QR. Struttura della v1, con margini e gerarchia rifiniti. | nessuno |
+
+Abbinamento servizi e immagini, nell'ordine del flyer:
+- `services-a`: 1 كشف شامل, 2 علاج أسنان الأطفال, 3 تقويم الأسنان, 4 حشوات تجميلية, 5 علاج الجذور, 6 التركيبات الثابتة و المتحركة
+- `services-b`: 1 الڤينيرز, 2 تركيبات الزيركون و الايماكس, 3 ابتسامة هوليوود الثابتة و المتحركة, 4 تنظيف و تلميع الاسنان, 5 تبييض الاسنان, 6 زراعة الاسنان
+
+Regole tipografiche (A5): titoli 24-30 pt, testo almeno 11 pt in arabo e 10 pt in inglese, didascalie almeno 9 pt. Margini di 13 mm. Una griglia sola per tutte le pagine interne.
+
+## Asset
+Prompt in `codex/prompts/`, elenco e misure in `codex/assets.json`, script in `codex/generate.py`.
+
+```
+cd print/company-brochure/codex
+python generate.py          # crea quelli che mancano
+python generate.py team     # ne rifà uno, tiene il vecchio
+python generate.py --check  # solo ritaglio e controlli
+```
+
+- Lo script chiama `codex exec`, recupera l'immagine, toglie il fondo, divide i fogli in oggetti singoli e controlla la risoluzione. I file pronti vanno in `assets-in/`.
+- Lo script è stato provato solo con un Codex simulato. Se la vera CLI si comporta in modo diverso, leggere `codex/raw/<nome>.log` e correggere `generate()`.
+- Se Codex non risponde: generare in ChatGPT con lo stesso prompt (più `_style.txt`, tranne `cover-bg`), salvare in `codex/raw/<nome>.png`, poi `--check`.
+- Guardare sempre `codex/raw/_proof.png`: mani, denti, scritte finte, bordi magenta, luce uguale. Se un'immagine non va, correggere il prompt e rifarla. Massimo 3 tentativi, poi chiedere a Yassin.
+- Le ombre a terra vanno in un PNG sfocato sotto l'oggetto. Niente ombre CSS e maschere SVG: in anteprima sul telefono possono uscire grigie.
+
+## Limiti
+- **Le foto della clinica non si passano a un generatore.** Mostrano un posto vero che l'azienda visiterà. Vanno bene luce, colore, taglio e ingrandimento.
+- **Le persone restano chiaramente illustrate.** Non devono sembrare foto dei dottori, dello staff o di pazienti. Nessun nome accanto ai personaggi.
+- Niente sconti, prezzi, orari, anni di esperienza, numero di pazienti o certificazioni: non sono confermati.
+- Il numero fisso non si scrive: `02 2447 1825` e `24473794` (insegna) non coincidono.
+- Nei PDF per i dottori nessun riferimento agli strumenti usati, anche nei metadati. Se i dottori chiedono come sono fatte le immagini, si risponde con la verità.
+
+## Note tecniche
+- Nel PDF un elemento CSS più alto della pagina si spezza e si deforma: cerchi e archi grandi si disegnano con `P.disc` e `P.ring` (SVG a pagina intera).
+- Asset grandi: PNG ridotto alla misura stampata a 300 dpi, per tenere leggero il PDF.
+- Riga sottile alla piega in anteprima: viene dall'unione di due pagine. Per eliminarla, comporre le doppie pagine direttamente in HTML.
+
+## Finito quando
+1. 20 pagine 148 x 210 mm, abbondanza 3 mm, font incorporati, inchiostro sotto il 300%, segni di taglio solo K100, i due QR letti dal PDF finale (`src/export.py v2`).
+2. Ogni pagina è stata guardata a 150 dpi, da sola e in doppia pagina, accanto alla v1.
+3. Un responsabile HR capisce in 10 secondi chi è la clinica, cosa offre e come iniziare.
+4. File in `release/v2/`. La v1 non si tocca.

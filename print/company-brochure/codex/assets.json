@@ -1,0 +1,9 @@
+{
+  "cover-tooth": {"kind": "cutout", "size": [1024,1536], "refs": ["tooth_flyer.png"], "placed_mm": [70,95], "pages": "1, 20"},
+  "team":        {"kind": "cutout", "size": [1536,1024], "refs": [], "placed_mm": [125,83], "pages": "3, 18"},
+  "dentist":     {"kind": "cutout", "size": [1024,1536], "refs": [], "placed_mm": [60,90], "pages": "5, 16"},
+  "services-a":  {"kind": "cutout", "size": [1536,1024], "grid": [3,2], "refs": ["tooth_flyer.png"], "placed_mm": [90,60], "pages": "4, 17"},
+  "services-b":  {"kind": "cutout", "size": [1536,1024], "grid": [3,2], "refs": ["tooth_flyer.png"], "placed_mm": [90,60], "pages": "4, 17"},
+  "steps":       {"kind": "cutout", "size": [1536,1024], "grid": [3,1], "refs": ["tooth_flyer.png"], "placed_mm": [105,70], "pages": "9, 12"},
+  "cover-bg":    {"kind": "opaque", "size": [1536,1024], "refs": ["cover_v1.jpg"], "placed_mm": [302,216], "min_dpi": 100, "pages": "1, 20"}
+}

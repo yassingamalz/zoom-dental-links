@@ -1,0 +1,9 @@
+numpy
+pillow
+playwright
+opencv-python
+fonttools
+brotli
+pikepdf
+pypdf
+segno

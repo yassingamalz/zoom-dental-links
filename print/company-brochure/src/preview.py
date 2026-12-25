@@ -1,9 +1,10 @@
 """Reading spreads (trim size) as PNGs from the bleed PDF."""
 import subprocess, pathlib, sys
 from PIL import Image
+from tools import poppler
 o = pathlib.Path(__file__).resolve().parent.parent/'out'; dpi = int(sys.argv[1]) if len(sys.argv)>1 else 110
 d = o/'pg'; d.mkdir(exist_ok=True); [f.unlink() for f in d.glob('*')]
-subprocess.run(['pdftoppm','-r',str(dpi),'-png',str(o/'bleed_rgb.pdf'),str(d/'p')],check=True)
+subprocess.run([poppler('pdftoppm'),'-r',str(dpi),'-png',str(o/'bleed_rgb.pdf'),str(d/'p')],check=True)
 b = 3/25.4*dpi; P=[]
 for f in sorted(d.glob('p-*.png')):
     i=Image.open(f); P.append(i.crop((round(b),round(b),round(b+148/25.4*dpi),round(b+210/25.4*dpi))))
