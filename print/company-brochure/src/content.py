@@ -21,9 +21,9 @@ AR = dict(
       ('زوروا العيادة','نستقبلكم في جولة داخل العيادة ونجيب عن أسئلتكم.'),
       ('نتفق على التفاصيل','نحدد معكم الخدمات المشمولة والأسعار وطريقة الحجز، ونكتبها في اتفاق واضح.')],
  pay_h='طرق الدفع', pay='إنستاباي وبطاقات فيزا وماستركارد',
- meet_h='نلتقي في العيادة', addr=['ق ٧٢٠٥ المجاورة السابعة', 'المعراج السفلي، المعادي، القاهرة'], near='أمام سوبر ماركت أسواق الفتح',
+ meet_h='نلتقي في العيادة', addr=['ق ٧٢٠٥ المجاورة السابعة', 'المعراج السفلي، المعادي، القاهرة'], addr2=['ق ٧٢٠٥ المجاورة السابعة', 'المعراج السفلي', 'المعادي، القاهرة'], near='أمام سوبر ماركت أسواق الفتح',
  wa='واتساب', call='اتصال', mail='البريد الإلكتروني', qr='كل روابط العيادة', qrm='الموقع على خرائط جوجل',
- album=dict(wait=('صالات الانتظار','كنب مريح وشاشة وحوض سمك، لكم ولمن يأتي معكم.'), treat=('غرف العلاج','لكل غرفة كرسي أسنان وإضاءة وشاشة خاصة بها.'), last=('الكشف وخطة العلاج','نكشف أولاً، ثم نتكلم معكم عن الخطة في مكتب الطبيب.')),
+ album=dict(wait=('صالات الانتظار','كنب مريح وشاشة وحوض سمك، لكم ولمن يأتي معكم.'), treat=('غرف الكشف والعلاج','لكل غرفة كرسي أسنان وإضاءة وشاشة خاصة بها. وبعد الكشف نتكلم معكم عن خطة العلاج في مكتب الطبيب.')),
  rooms=dict(entrance='مدخل العيادة', reception='الاستقبال', lobby='صالة الانتظار', sofa='ركن الانتظار', lounge='صالة الانتظار', exam='غرفة الكشف', room='غرفة العلاج', office='مكتب الطبيب'),
 )
 EN = dict(
@@ -48,8 +48,8 @@ EN = dict(
       ('Visit the clinic','We show you around and answer your questions.'),
       ('Agree the details','Together we set the services covered, the prices and how to book, in a clear written agreement.')],
  pay_h='Payment', pay='InstaPay, Visa and Mastercard',
- meet_h='Meet us at the clinic', addr=['7205 El Mearag El Sofly', '7th District, Maadi, Cairo'], near='Opposite Aswaq El Fath supermarket',
+ meet_h='Meet us at the clinic', addr=['7205 El Mearag El Sofly', '7th District, Maadi, Cairo'], addr2=['7205 El Mearag El Sofly', '7th District', 'Maadi, Cairo'], near='Opposite Aswaq El Fath supermarket',
  wa='WhatsApp', call='Call', mail='Email', qr='All clinic links', qrm='Find us on Google Maps',
- album=dict(wait=('Waiting rooms','Comfortable sofas, a screen and an aquarium, for you and whoever comes with you.'), treat=('Treatment rooms','Each room has its own dental chair, light and screen.'), last=('Check-up and plan',"First the check-up, then we talk through the plan in the dentist's office.")),
+ album=dict(wait=('Waiting rooms','Comfortable sofas, a screen and an aquarium, for you and whoever comes with you.'), treat=('Treatment rooms',"Each room has its own dental chair, light and screen. After the check-up we talk through the plan in the dentist's office.")),
  rooms=dict(entrance='The clinic entrance', reception='Reception', lobby='Waiting lounge', sofa='Waiting area', lounge='Waiting room', exam='Examination room', room='Treatment room', office="Dentist's office"),
 )

@@ -19,7 +19,16 @@ La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
 5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
 6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
 
-## Correzioni di Yassin per la v5 (valgono sopra tutto il resto)
+## Scelte per la v6 (valgono sopra tutto il resto)
+La v5 "non era professionale". Riferimenti di stile in `codex/comps/v6/` (nessuna foto della clinica passata al generatore).
+- Carta crema `#F8F6F4`, titoli grandi e leggeri (Cairo 400, Montserrat 300), testo piccolo, molto spazio.
+- Ogni doppia pagina è una composizione sola, con una foto dominante. In 6-7 e 14-15 la foto grande attraversa la piega.
+- Una sola famiglia di curve: fascia che si assottiglia, con filetto oro, come l'anello del logo. Niente fasce laterali, esagoni o cornici.
+- Tutte le foto con la stessa luce (`src/grade.py`): solo luce e colore. Le strisce blu del soffitto diventano bianco caldo, come già nel flyer. Da far vedere ai dottori.
+- Ingresso intero: pagina 2 e 19 a tutta larghezza, e al centro.
+- Le quattro qualità e i pagamenti restano, senza riquadri.
+
+## Correzioni di Yassin per la v5
 Al dottore piacciono tutte le foto della clinica: si devono vedere benissimo, come in un album, tagliate il meno possibile, soprattutto l'ingresso. Non una griglia di foto: curve, un po' di testo, composizione creativa.
 - Si usano i file interi di `photos-src` (4:3 o verticali), non i ritagli quadrati del flyer. Tv accese con `src/tv_on_wide.py` (montaggio, da approvare).
 - Ingresso largo quanto la pagina (2 e 19), circa 180 dpi. La foto in uso è quadrata: non esiste una versione più ampia dello stesso scatto. Le "original" di ingresso e sterilizzazione restano sostituite.

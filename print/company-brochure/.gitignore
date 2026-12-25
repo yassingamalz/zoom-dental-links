@@ -5,3 +5,4 @@ codex/raw/_proof.png
 codex/raw/*_old*.png
 codex/comps/*.log
 codex/comps/*.full
+codex/comps/**/*.log
