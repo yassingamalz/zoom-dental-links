@@ -486,7 +486,7 @@ def map_svg():
     T, BG = TEAL, '#DFECEE'
     XL, XR = 86, 456                    # ش الزهراء (west road) and the east road, centre lines
     YS, HW = 135, 16                    # main street centre line and half width
-    XC = 286                            # the clinic, south side (sketch x 735)
+    XC = 244                            # v39 (doctor, 25 Dec 2026): the clinic faces ماركت الفتح
     XI = 387                            # ش الإسراء meets the street (sketch x 1010); restored in v29
 
     SX, FK = MAP_SX, MAP_FK
@@ -515,7 +515,7 @@ def map_svg():
                 f"rx='{hh/2:.2f}' fill='#fff' stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3 * FK, s, fs, halo=False) + "</g>")
 
     grid = ''.join(f"<path d='{d}'/>" for d in [
-        'M 207 24 L 207 119', 'M 263 -4 L 263 62', 'M 215 151 L 215 220'])
+        'M 207 24 L 207 119', 'M 263 -4 L 263 62', 'M 173 151 L 173 220'])
     # pin: stands on the south side, tip on the clinic's door (south kerb zone)
     ty, R = 186, 22                     # v25: tip raised so the name fits under it
     py = ty - 54
@@ -571,16 +571,16 @@ def map_svg():
             + arr(201, 10, 213, 10, '#fff', w=1.8, h=3.0) + arr(213, 10, 201, 10, '#fff', w=1.8, h=3.0) +
             # every road in the same teal, all joined: ش الزهراء (down from the Autostrad, curving into
             # the street), the east road (كارفور الدائري - مول 50) and ش الإسراء and ش عبد الرسول (v29: ش الإسراء restored, as in the sketch)
-            # v37: roads drawn unstretched, west road and main street are ONE stroke of the same width; every
-            # T-junction gets rounded corners
+            # v37: roads drawn unstretched; every T-junction gets rounded corners
+            # v39 (doctor): the west road is one long straight road; ش عبد الرسول is a branch of it
             f"<g transform='scale({1/SX:.5f} 1)' fill='none' stroke='{T}'>"
-            f"<path d='M {XL*SX:.1f} -4 V {YS - 30} A 30 30 0 0 0 {XL*SX + 30:.1f} {YS} H {XR*SX:.1f}' stroke-width='{2*HW}'/>"
+            f"<path d='M {XL*SX:.1f} -4 V 220 M {XL*SX:.1f} {YS} H {XR*SX:.1f}' stroke-width='{2*HW}'/>"
             f"<path d='M {XR*SX:.1f} -4 V 220' stroke-width='22'/><path d='M {XI*SX:.1f} -4 V {YS}' stroke-width='22'/>"
             + ''.join(f"<path d='M {x:.1f} {y:.1f} h {9*dx} a 9 9 0 0 {1 if dx*dy < 0 else 0} {-9*dx} {9*dy} z' fill='{T}' stroke='none'/>" for x, y, dx, dy in (
-                (XL*SX + HW - .3, 19.7, 1, 1), (XL*SX - HW + .3, 19.7, -1, 1), (XI*SX - 10.7, YS - HW + .3, -1, -1), (XI*SX + 10.7, YS - HW + .3, 1, -1),
+                (XL*SX + HW - .3, 19.7, 1, 1), (XL*SX - HW + .3, 19.7, -1, 1), (XL*SX + HW - .3, YS - HW + .3, 1, -1), (XL*SX + HW - .3, YS + HW - .3, 1, 1), (XI*SX - 10.7, YS - HW + .3, -1, -1), (XI*SX + 10.7, YS - HW + .3, 1, -1),
                 (XR*SX - 10.7, YS - HW + .3, -1, -1), (XR*SX - 10.7, YS + HW - .3, -1, 1)))
             + "</g>"
-            + t(190, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False)
+            + t(179, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False)
             + t(374, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False) +
             # traffic arrows, copied from the sketch (white on teal roads, teal on white roads)
             arrows() +
@@ -594,13 +594,14 @@ def map_svg():
             + t(XL + 6.7, 66, 'ش الزهراء الرئيسي', 9.3, 800, '#fff', rot=-90, halo=False)   # v28: name confirmed by the user (4 Dec)
             + box(150.5, 58, 80, 'مسجد الزهراء')
             + t(151, 101, 'عمارة هايبر إلكتريك', 11.2)
-            + t(134, 173, 'ماركت المصطفى') + t(166, 198, 'صيدلية سلام')
+            + t(134, 173, 'ماركت', 11.5) + t(134, 190, 'المصطفى', 11.5)
+            + t(211, 173, 'صيدلية', 11.5) + t(211, 190, 'سلام', 11.5)   # v39: under the ش of ش عبد الرسول
             # east sheet, north side
             # v24: one row in the sketch's order, each name on two lines as the doctors wrote them
             + t(244, 85, 'ماركت', 11.5) + t(244, 102, 'الفتح', 11.5)
             + t(281.5, 85, 'أسواق', 11.5) + t(281.5, 102, 'عرفة', 11.5)
             + t(318, 85, 'ماركت', 11.5) + t(318, 102, 'الربيع', 11.5)
-            + t(357.5, 93, 'صيدلية', 11.5)
+            + t(357.5, 85, 'صيدلية', 11.5) + t(357.5, 102, 'جبر', 11.5)
             + box(339, 48, 76, 'مسجد المعراج', 11.5)
             + t(XI + 3.2, 55, 'ش الإسراء', 10, 800, '#fff', rot=-90, halo=False)
             + t(422, 60, 'عمارة', 11.5) + t(422, 78, 'كنتاكي', 11.5) + t(422, 96, 'ومؤمن', 11.5)   # v30: عمارة as in the sketch
@@ -611,7 +612,7 @@ def map_svg():
             # clinic
             f"<g{un(XC, ty)}><path d='{pin}' fill='{T}' stroke='#fff' stroke-width='2.6' stroke-linejoin='round'/>"
             f"<image href='{MARK_W}' x='{XC - 18}' y='{py - 18}' width='36' height='36'/></g>"
-            + t(XC, 207, 'عيادة زووم للأسنان', 13.5, 800) +   # v25: name under the pin
+            + t(XC + 32, 207, 'عيادة زووم للأسنان', 13.5, 800) +   # v25: name under the pin
             f"</g></svg>")
 
 

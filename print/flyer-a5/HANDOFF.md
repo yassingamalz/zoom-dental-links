@@ -1,13 +1,13 @@
 # Zoom Dental A5 flyer: handoff for a new session
 
-State on 24 Dec 2026: **front v11 + back v38-honeycomb, proof, A5** (`TAGS=0 HDR=honey python3 build_all.py --front-version v11 --back-version v38-honeycomb --back-press`). Open: landline differs from the sign in the photo (24473794); doctor ok on the TV montage (src/tv_on.py).
+State on 24 Dec 2026: **front v11 + back v39-honeycomb, proof, A5** (`TAGS=0 HDR=honey python3 build_all.py --front-version v11 --back-version v39-honeycomb --back-press`). Open: landline differs from the sign in the photo (24473794); doctor ok on the TV montage (src/tv_on.py).
 
 ## What's in the package
 
 - `src/`: every builder script, font, asset and calibration file. `build_all.py` rebuilds everything.
 - `reference/`: ChatGPT comps, the doctors' hand-drawn map sketches (`map_hand_sketch_dec2026_*.jpg` is
   the one that counts now) and the Google Maps screenshots.
-- `release/front-v11_back-v38/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
+- `release/front-v11_back-v39/`: the latest verified outputs (front press set, back proofs, 2-page PDFs,
   colour spec with the full change log).
 - `README.md`: layout, common edits, versioning table.
 
