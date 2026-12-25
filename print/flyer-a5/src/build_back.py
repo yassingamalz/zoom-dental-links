@@ -584,9 +584,11 @@ def map_svg():
             # army wall, south side of the east part
             f"<path d='M 318 {YS + HW + 7} L 398 {YS + HW + 7}' stroke='#9CC4CB' stroke-width='6' stroke-linecap='round'/>"
             # west sheet
-            + t(19, 32, 'بنزينة', 11)
-            + t(13.5, 76, 'التوحيد', 10.5, rot=-90) + t(24.5, 76, 'والنور', 10.5, rot=-90)
-            + box(19, 124, 34, 'مسجد', 11)
+            + t(18.3, 36.5, 'بنزينة', 10.5)
+            + t(18.3, 54, 'التوحيد', 10) + t(18.3, 69, 'والنور', 10)
+            # v36 (doctor, 25 Dec 2026): مسجد الصديق, beside the west road and above the junction with ش عبد الرسول
+            + f"<rect{un(18.3, 94)} x='{18.3 - 24.5:.2f}' y='77' width='49' height='35' rx='4' fill='#fff' stroke='{T}' stroke-width='1.4'/>"
+            + t(18.3, 91.8, 'مسجد', 9.6, 800, halo=False) + t(18.3, 106, 'الصديق', 9.4, 800, halo=False)
             + t(58, 68, 'شارع الزهراء', 10.5, rot=-90) + t(71, 68, 'الرئيسي', 10.5, rot=-90)   # v28: name confirmed by the user (4 Dec)
             + box(128, 62, 84, 'مسجد الزهراء')
             + t(124, 106, 'عمارة هايبر إلكتريك', 11.5)

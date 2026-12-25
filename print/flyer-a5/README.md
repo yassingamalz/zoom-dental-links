@@ -134,3 +134,4 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v9_back-v32` | v9 | v32-honeycomb | PRESS: honeycomb only, wider legible map, icons aligned, sterilisation photo, address spacing |
 | `flyer-a5/front-v11_back-v34` | v11 | v34-honeycomb | PROOF: landline in the phone bar, waiting room photo with TV on |
 | `flyer-a5/front-v11_back-v35` | v11 | v35-honeycomb | PROOF: three dark TVs switched on (montage), no highlight around the sterilisation photo |
+| `flyer-a5/front-v11_back-v36` | v11 | v36-honeycomb | PROOF: map, مسجد الصديق on the west road before the junction |
