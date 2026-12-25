@@ -136,3 +136,4 @@ spec, commit, and tag `flyer-a5/front-vX_back-vY`.
 | `flyer-a5/front-v11_back-v35` | v11 | v35-honeycomb | PROOF: three dark TVs switched on (montage), no highlight around the sterilisation photo |
 | `flyer-a5/front-v11_back-v36` | v11 | v36-honeycomb | PROOF: map, مسجد الصديق on the west road before the junction |
 | `flyer-a5/front-v11_back-v37` | v11 | v37-honeycomb | PROOF: map roads and junctions redrawn, labels spread out |
+| `flyer-a5/front-v11_back-v38` | v11 | v38-honeycomb | PROOF: map, wider west strip, places clearly separated |

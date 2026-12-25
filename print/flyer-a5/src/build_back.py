@@ -484,7 +484,7 @@ def map_svg():
     """
     MARK_W = b64(A / 'zoom-logo-mark-white.svg', 'image/svg+xml')
     T, BG = TEAL, '#DFECEE'
-    XL, XR = 60, 456                    # ش الزهراء (west road) and the east road, centre lines
+    XL, XR = 86, 456                    # ش الزهراء (west road) and the east road, centre lines
     YS, HW = 135, 16                    # main street centre line and half width
     XC = 286                            # the clinic, south side (sketch x 735)
     XI = 387                            # ش الإسراء meets the street (sketch x 1010); restored in v29
@@ -515,7 +515,7 @@ def map_svg():
                 f"rx='{hh/2:.2f}' fill='#fff' stroke='{T}' stroke-width='1.4'/>" + t(x, y + 4.3 * FK, s, fs, halo=False) + "</g>")
 
     grid = ''.join(f"<path d='{d}'/>" for d in [
-        'M 186 24 L 186 119', 'M 263 -4 L 263 62', 'M 202 151 L 202 220'])
+        'M 207 24 L 207 119', 'M 263 -4 L 263 62', 'M 215 151 L 215 220'])
     # pin: stands on the south side, tip on the clinic's door (south kerb zone)
     ty, R = 186, 22                     # v25: tip raised so the name fits under it
     py = ty - 54
@@ -564,11 +564,11 @@ def map_svg():
             f"<rect width='{MAP_W:.2f}' height='216' fill='{BG}'/><g transform='scale({SX:.5f} 1)'>"
             f"<g stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none'>{grid}</g>"
             # Autostrad (teal, top left) and the main street
-            f"<rect x='-4' y='0' width='214' height='20' fill='{T}'/>"
-            + t(138, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False)
+            f"<rect x='-4' y='0' width='236' height='20' fill='{T}'/>"
+            + t(162, 15, 'الأوتوستراد', 14, 800, '#fff', halo=False)
             # v24: the sketch marks the Autostrad two-way (double arrow at each end)
-            + arr(86, 10, 98, 10, '#fff', w=1.8, h=3.0) + arr(98, 10, 86, 10, '#fff', w=1.8, h=3.0)
-            + arr(178, 10, 190, 10, '#fff', w=1.8, h=3.0) + arr(190, 10, 178, 10, '#fff', w=1.8, h=3.0) +
+            + arr(111, 10, 123, 10, '#fff', w=1.8, h=3.0) + arr(123, 10, 111, 10, '#fff', w=1.8, h=3.0)
+            + arr(201, 10, 213, 10, '#fff', w=1.8, h=3.0) + arr(213, 10, 201, 10, '#fff', w=1.8, h=3.0) +
             # every road in the same teal, all joined: ش الزهراء (down from the Autostrad, curving into
             # the street), the east road (كارفور الدائري - مول 50) and ش الإسراء and ش عبد الرسول (v29: ش الإسراء restored, as in the sketch)
             # v37: roads drawn unstretched, west road and main street are ONE stroke of the same width; every
@@ -580,22 +580,21 @@ def map_svg():
                 (XL*SX + HW - .3, 19.7, 1, 1), (XL*SX - HW + .3, 19.7, -1, 1), (XI*SX - 10.7, YS - HW + .3, -1, -1), (XI*SX + 10.7, YS - HW + .3, 1, -1),
                 (XR*SX - 10.7, YS - HW + .3, -1, -1), (XR*SX - 10.7, YS + HW - .3, -1, 1)))
             + "</g>"
-            + t(172, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False)
+            + t(190, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False)
             + t(374, YS + 10, 'ش عبد الرسول', 12.5, 800, '#fff', halo=False) +
             # traffic arrows, copied from the sketch (white on teal roads, teal on white roads)
             arrows() +
             # army wall, south side of the east part
             f"<path d='M 318 {YS + HW + 7} L 398 {YS + HW + 7}' stroke='#9CC4CB' stroke-width='6' stroke-linecap='round'/>"
             # west sheet
-            + t(24.5, 36.5, 'بنزينة', 11)
-            + t(24.5, 55.5, 'التوحيد', 10.5) + t(24.5, 70, 'والنور', 10.5)
-            # v36 (doctor, 25 Dec 2026): مسجد الصديق, beside the west road and above the junction with ش عبد الرسول
-            + f"<rect{un(24.5, 96)} x='{24.5 - 28:.2f}' y='79' width='56' height='34' rx='4' fill='#fff' stroke='{T}' stroke-width='1.4'/>"
-            + t(24.5, 93.5, 'مسجد', 10.2, 800, halo=False) + t(24.5, 108, 'الصديق', 10.2, 800, halo=False)
+            # v38: wider west strip, one line per place with clear gaps (user, 25 Dec 2026); مسجد الصديق stays
+            # beside the west road and above the junction with ش عبد الرسول (doctor)
+            + t(37.5, 40, 'بنزينة', 11.5) + t(37.5, 66.5, 'التوحيد والنور', 11)
+            + box(37.5, 97, 74, 'مسجد الصديق', 10.2)
             + t(XL + 6.7, 66, 'ش الزهراء الرئيسي', 9.3, 800, '#fff', rot=-90, halo=False)   # v28: name confirmed by the user (4 Dec)
-            + box(128, 58, 84, 'مسجد الزهراء')
-            + t(128, 103, 'عمارة هايبر إلكتريك', 11.5)
-            + t(104, 172, 'ماركت المصطفى') + t(158, 196, 'صيدلية سلام')
+            + box(150.5, 58, 80, 'مسجد الزهراء')
+            + t(151, 101, 'عمارة هايبر إلكتريك', 11.2)
+            + t(134, 173, 'ماركت المصطفى') + t(166, 198, 'صيدلية سلام')
             # east sheet, north side
             # v24: one row in the sketch's order, each name on two lines as the doctors wrote them
             + t(244, 85, 'ماركت', 11.5) + t(244, 102, 'الفتح', 11.5)
