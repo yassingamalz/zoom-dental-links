@@ -3,28 +3,30 @@
 Sent to companies to propose a collaboration. Saddle stitched, bound on the right. Arabic runs from page 1,
 English from page 20 inwards; both meet on the shared centre spread (10-11).
 
-Current version: v2, in the look of the approved A5 flyer. Brief and decisions in `BRIEF.md`, artwork through `codex/generate.py`.
+Current version: v3, in the look of the approved A5 flyer. Brief and decisions in `BRIEF.md`, artwork through `codex/generate.py`.
 
 - `src/content.py`: all the copy
 - `src/build.py`: layout. Fonts, photos, logo, map and icons come from `../flyer-a5/src`
 - `src/flyer.py`: logo lockup, corner, wave, hexagon and icons with the flyer's own measurements
 - `src/art.py`: generated artwork (`assets-in/`) at printed size, with soft shadows
 - `src/assets/pay/`: InstaPay and Visa marks, from the InstaPay stand
+- `src/tv_on_lobby.py`: switches on the TV in the lobby photo (montage)
 - `src/tile_retouch.py`: removes the "Kitchen Classe" tile lettering from the sterilisation photo
 - `src/export.py v1`: approval PDF, press PDF (CMYK, 3 mm bleed, K100 marks), checks
 - `src/spec.py`: Arabic sheet for the print shop
 
 Setup: `pip install -r requirements.txt`, plus Chrome, Ghostscript and Poppler.
 
-Rebuild: `cd src && python3 tile_retouch.py && python3 build.py && python3 export.py v2 && python3 spec.py`
+Rebuild: `cd src && python3 tile_retouch.py && python3 build.py && python3 export.py v3 && python3 spec.py`
 
 Services wording: doctors' list, Oct 2026. Landline left out of the text (02 2447 1825 vs 24473794 on the sign, not confirmed).
 No prices, discounts or opening hours: not approved or not confirmed.
 PDFs are written to `out/`; copy them to `release/<version>/`.
 
-Status: v2, proof. Needs the doctors' approval before printing.
+Status: v3, proof. Needs the doctors' approval before printing.
 
 | Version | What changed |
 |---|---|
+| v3 | The clinic comes first: every inside photo whole with the room name underneath, entrance and sterilisation room as large as the page, no illustrated people, honeycomb decoration, all TVs on |
 | v2 | Flyer look, stacked logo, full-width photos, illustrated team and dentist, services as a 3 x 4 grid of objects, three-step cards, payment marks, entrance in the hexagon |
 | v1 | First proof |

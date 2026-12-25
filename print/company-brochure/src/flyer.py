@@ -74,6 +74,13 @@ def hexagon(photo_uri, cx, cy, r, size):
     return (f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'><clipPath id='hx{int(cx)}'><polygon points='{HEX(cx,cy,r)}'/></clipPath>"
             f"<polygon points='{HEX(cx,cy,r+3.6)}' fill='#fff'/><polygon points='{HEX(cx,cy,r+1.9)}' fill='#fff' stroke='#0A7183' stroke-width='1' stroke-linejoin='round'/>"
             f"<image href='{photo_uri}' x='{cx-size/2}' y='{cy-size/2}' width='{size}' height='{size}' clip-path='url(#hx{int(cx)})'/></svg>")
+def comb(cells, r=13, col='#fff', op=.22, sw=.4, gold=()):
+    """decoration: outlines of the flyer's honeycomb. cells = (column, row) from the cell centred at 0,0 of `at`"""
+    at, cells = cells[0], cells[1:]; dx, dy = r*1.7321, r*1.5; o = ''
+    for i, (a, b) in enumerate(cells):
+        x, y = at[0]+(a+(b % 2)/2)*dx, at[1]+b*dy; g = i in gold
+        o += f"<polygon points='{HEX(x, y, r*.93)}' fill='none' stroke='{'#C89E4B' if g else col}' stroke-width='{sw}' stroke-opacity='{1 if g else op}' stroke-linejoin='round'/>"
+    return f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'>{o}</svg>"
 # care icons, one stroke weight, 48 px grid
 def care_icon(n, col='#0A7183'):
     b = ["<path d='M24 40 C10 30.5 6 24 6 17.5 C6 11.8 10.2 8 15 8 C19 8 22.3 10.2 24 13.6 C25.7 10.2 29 8 33 8 C37.8 8 42 11.8 42 17.5 C42 24 38 30.5 24 40 Z'/><path d='M16 21.5 C18 26.5 30 26.5 32 21.5'/>",

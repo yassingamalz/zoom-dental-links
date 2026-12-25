@@ -19,6 +19,13 @@ La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
 5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
 6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
 
+## Correzioni di Yassin per la v3 (valgono sopra tutto il resto)
+Il dottore tiene molto alla clinica: il giro nelle stanze è la parte più importante.
+- Foto intere, senza onde, etichette o oggetti sopra. Il nome della stanza sta sotto. Fanno eccezione le copertine.
+- Ingresso intero a pagina 2 e 19 e al centro. Sterilizzazione intera a pagina 8 e 13.
+- Niente personaggi illustrati (`team`, `dentist`). Al loro posto decorazioni del flyer: esagoni, onde, filetti oro, simbolo del logo.
+- Televisori sempre accesi. Quello della sala d'attesa si accende con `src/tv_on_lobby.py` (montaggio).
+
 ## Decisione finale di Yassin sulla v2
 La prima prova (fondo teal scuro, foto nel cerchio, dente davanti, logo orizzontale) è stata scartata: logo, foto, posizioni e misure non andavano. La v2 segue il flyer approvato, e dove è diversa dalla tabella sotto vale questa sezione:
 - Fondo bianco, angolo curvo e onda del flyer (`src/flyer.py`, stesse misure). Niente cerchi grandi.
