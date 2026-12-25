@@ -1,9 +1,9 @@
 # Stand social media A5: brief per la v2
 
-La v1 è pronta (`final/`). La v2 tiene la stessa struttura e sostituisce le due illustrazioni con asset 3D generati in ChatGPT.
+La base è la v1b (`final/`, `src/build.py`), con la disposizione corretta il 25 dicembre 2026. La v2 tiene la stessa struttura e le stesse posizioni e sostituisce le due illustrazioni con asset 3D generati in ChatGPT.
 
 ## Cosa resta uguale
-- Formato A5, 148 x 210 mm, abbondanza 3 mm. Cornice, logo, fascia teal, font e testi della v1.
+- Formato A5, 148 x 210 mm, abbondanza 3 mm. Cornice, logo, fascia teal, font, testi e posizioni della v1b.
 - QR: https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=stand
 - Loghi social, scritte e marchio Zoom sono vettoriali: non vanno mai generati.
 - Colori: teal #0A7183, teal scuro #01525A, oro #BD8634.
@@ -36,12 +36,12 @@ no watermark, no border, no frame. Do not add any element that is not described 
 
 ## Controlli quando arrivano
 - Trasparenza vera (provarli su fondo teal), nessuna scritta, nessun logo inventato.
-- Spazio a disposizione: telefono circa 28 x 45 mm, gruppo circa 28 x 26 mm. Servono almeno 330 x 530 px e 330 x 310 px.
+- Spazio a disposizione: telefono circa 30 x 45 mm, gruppo circa 30 x 28 mm. Servono almeno 330 x 530 px e 330 x 310 px.
 
 ## Lavoro da fare
 1. In `src/build.py` sostituire `phone()` con `phone.png` e disegnarci sopra, in vettoriale, marchio Zoom e icone Instagram, Facebook, TikTok, WhatsApp (`src/icons/`).
 2. Sostituire l'immagine `bubble` con `social-bubbles.png`.
 3. Niente ombre CSS e niente maschere SVG: in anteprima sul telefono possono uscire grigie.
-4. Esportare come `ZoomDental_SocialStand_A5_v2` con `src/export.sh` (cambiare `S=`). Non sovrascrivere la v1.
+4. Esportare come `ZoomDental_SocialStand_A5_v2` con `src/export.sh` (cambiare `S=`). Non sovrascrivere v1 e v1b.
 5. Verificare sul PDF finale: QR leggibile, font incorporati, inchiostro sotto il 300%, segni di taglio solo K100.
 6. Caricare sorgenti e `final/` nel branch `print/stands-sources`.

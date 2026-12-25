@@ -12,9 +12,9 @@ head = SRC[:SRC.index('<body>')]
 svgs = re.findall(r'<svg style="position:absolute;left:0;top:0;overflow:visible".*?</svg>', SRC, re.S)
 a, b = svgs[0], svgs[1]
 base = a[:a.index('<line x1="873.2"')]                       # frame, band, logo mark, dashes, hearts, dots
-assert base.count('translate(379.00,448.50)') == 1
-base = re.sub(r'<mask id="arcmask".*?</mask>', '', base).replace(' mask="url(#arcmask)"', '')
-base = base.replace('translate(379.00,448.50)', 'translate(470.00,447.00)')
+base = re.sub(r'<mask id="arcmask".*?</mask>', '', base).replace(' mask="url(#arcmask)"', '')   # no soft mask
+base = base.replace('translate(379.00,448.50)', 'translate(262.00,868.00)')
+base = re.sub(r'<g transform="translate\(936\.50,531\.50\).*?</g>', '', base, flags=re.S)
 word = b[:b.index('<path d="M269.91')] + '</svg>'            # ZOOM + DENTAL CLINIC
 mark = re.search(r'<g transform="translate\(438\.550,82\.740\) scale\(0\.044412\)">(.*?</g>)\s*</g>', a, re.S)[1]
 bubble = re.search(r'<img src="([^"]+)" style="position:absolute;left:78\.0px', SRC)[1]
@@ -31,7 +31,7 @@ def shadow(w, h, a):                                          # image with alpha
 
 
 def qr():
-    q = segno.make(URL, error='q', boost_error=False); m = [list(r) for r in q.matrix]; n = len(m); S = 262; u = S / n; x0, y0 = 512 - S/2, 893.5
+    q = segno.make(URL, error='q', boost_error=False); m = [list(r) for r in q.matrix]; n = len(m); S = 306; u = S / n; x0, y0 = 512 - S/2, 818
     c = n / 2; o = []
     for j, r in enumerate(m):
         i = 0
@@ -61,17 +61,16 @@ def phone():
 
 ray = lambda x1, y1, x2, y2: f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{T}" stroke-width="5" stroke-linecap="round"/>'
 star = f'<defs><linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1590A3"/><stop offset="1" stop-color="{T}"/></linearGradient></defs>'
-art = [star, '<rect x="372" y="1264" width="280" height="11.5" fill="#fff"/>',   # hides the thin arc under the QR panel
-       f'<rect x="511.9" y="418" width="2" height="139" fill="{T}"/><rect x="511.9" y="619" width="2" height="177" fill="{T}"/>',
+art = [star, f'<rect x="511.9" y="412" width="2" height="145" fill="{T}"/><rect x="511.9" y="619" width="2" height="133" fill="{T}"/>',
        re.search(r'<path d="M512\.60,572\.68[^>]*>', a)[0],
-       f'<rect x="136" y="608" width="120" height="4" rx="2" fill="{G}"/><rect x="768" y="608" width="120" height="4" rx="2" fill="{G}"/>',
-       f'<rect x="340.5" y="865.5" width="343" height="399" rx="39.5" fill="#fff" stroke="{T}" stroke-width="9"/>', qr(),
-       f'<rect x="363" y="1178" width="298" height="64" rx="18" fill="{T}"/><rect x="383.1" y="1192" width="18.6" height="36" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="392.4" cy="1223" r="1.5" fill="#fff"/><rect x="521" y="1199" width="1.9" height="22.5" fill="#fff"/>',
-       f'<g transform="translate(742,884) rotate(8 89 153)">{phone()}</g>', ray(951, 872, 957, 850), ray(971, 886, 988, 868), ray(980, 908, 1001, 902)]
-COL = [(150+48, 'whatsapp', 'واتساب', 'WHATSAPP'), (405, 'tiktok', 'تيك توك', 'TIKTOK'), (612, 'facebook', 'فيسبوك', 'FACEBOOK'), (822, 'instagram', 'إنستجرام', 'INSTAGRAM')]
+       f'<rect x="120" y="590" width="120" height="4" rx="2" fill="{G}"/><rect x="784" y="590" width="120" height="4" rx="2" fill="{G}"/>',
+       f'<rect x="317" y="788" width="390" height="448" rx="42" fill="#fff" stroke="{T}" stroke-width="9"/>', qr(),
+       f'<rect x="359" y="1145" width="306" height="68" rx="19" fill="{T}"/><rect x="382" y="1161" width="18.6" height="36" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="391.3" cy="1192" r="1.5" fill="#fff"/><rect x="520.5" y="1167.5" width="1.9" height="22.5" fill="#fff"/>',
+       f'<g transform="translate(772,842) rotate(8 89 153)">{phone()}</g>', ray(955, 834, 959, 815), ray(973, 843, 986, 829), ray(982, 861, 1000, 856)]
+COL = [(211, 'whatsapp', 'واتساب', 'WHATSAPP'), (411.5, 'tiktok', 'تيك توك', 'TIKTOK'), (612.5, 'facebook', 'فيسبوك', 'FACEBOOK'), (813, 'instagram', 'إنستجرام', 'INSTAGRAM')]
 for cx, n, *_ in COL:
     art.append(f'<circle cx="{cx}" cy="1345" r="35" fill="none" stroke="#fff" stroke-width="3"/>{ic(n, cx, 1345, 37, "#fff")}')
-for x in (301.5, 508.5, 717): art.append(f'<rect x="{x-1}" y="1318" width="2" height="120" fill="#fff"/>')
+for x in (311, 512, 713): art.append(f'<rect x="{x-1}" y="1318" width="2" height="120" fill="#fff"/>')
 X = []
 
 
@@ -81,15 +80,15 @@ def t(s, x, cy, fam, wt, size, col, al='c', w=0, ar=False):
     X.append(f"<div class='t' {'lang=ar' if ar else 'lang=en'} data-w='{w}' style=\"left:{x}px;top:{cy}px;transform:translate({tx},-50%);font-family:'{fam}';font-weight:{wt};font-size:{size}px;color:{col};direction:{'rtl' if ar else 'ltr'}\">{s}</div>")
 
 
-t("LET'S STAY", 135, 470, 'PlusJakartaSans', 800, 55, T, 'l', 296)
-t('CONNECTED', 135, 543, 'PlusJakartaSans', 800, 55, T, 'l', 340)
-for i, (s, c) in enumerate((('Scan the code to follow us', K), ('and book your appointment.', K), ('All our links in one place', T))):
-    t(s, 135, 660 + i * 42, 'Manrope', 600 if c == K else 700, 25.2, c, 'l')
-t('تابعونا', 888, 455, 'Cairo', 900, 104, T, 'r', 292, True)
-t('وتواصلوا معنا', 888, 549, 'Cairo', 800, 54, T, 'r', 292, True)
-for i, (s, c) in enumerate((('امسح الكود وتابع صفحاتنا', K), ('واحجز موعدك بسهولة', K), ('كل الروابط في مكان واحد', T))):
-    t(s, 888, 658 + i * 44, 'Cairo', 600 if c == K else 800, 29, c, 'r', 0, True)
-t('امسح هنا', 463, 1209, 'Cairo', 700, 23, '#fff', 'c', 0, True); t('SCAN HERE', 588, 1210, 'Manrope', 700, 19.5, '#fff')
+t("LET'S STAY", 118, 456, 'PlusJakartaSans', 800, 54.5, T, 'l')
+t('CONNECTED', 118, 527, 'PlusJakartaSans', 800, 54.5, T, 'l')
+for i, (x, c) in enumerate((('Scan the code to follow us', K), ('and book your appointment.', K), ('All our links in one place', T))):
+    t(x, 120, 643 + i * 43, 'Manrope', 600 if c == K else 700, 26.5, c, 'l')
+t('تابعونا', 906, 441, 'Cairo', 900, 88, T, 'r', 0, True)
+t('وتواصلوا معنا', 906, 530, 'Cairo', 800, 52, T, 'r', 0, True)
+for i, (x, c) in enumerate((('امسح الكود وتابع صفحاتنا', K), ('واحجز موعدك بسهولة', K), ('كل الروابط في مكان واحد', T))):
+    t(x, 904, 641 + i * 43, 'Cairo', 600 if c == K else 800, 29.5, c, 'r', 0, True)
+t('امسح هنا', 462, 1178, 'Cairo', 700, 23, '#fff', 'c', 0, True); t('SCAN HERE', 591, 1179.5, 'Manrope', 700, 20.5, '#fff')
 for cx, _, ar, en in COL:
     t(ar, cx, 1402, 'Cairo', 700, 27, '#fff', 'c', 0, True); t(en, cx, 1432, 'Manrope', 600, 18.5, '#fff')
 t('@zoom_dental_clinic_cairo', 512, 1473, 'Manrope', 700, 29, '#fff')
@@ -103,7 +102,7 @@ def page(B):
     if B:
         h = h.replace('148mm', f'{148+2*B}mm').replace('210mm', f'{210+2*B}mm').replace('width:1082.514px;height:1536.000px', f'width:{1082.514+2*BB:.3f}px;height:{1536+2*BB:.3f}px')
     return (h + f'<body><div id="page"><div id="stage"><div style="position:absolute;left:{S+BB:.3f}px;top:{BB:.3f}px;width:1024px;height:1536px">'
-            + base + '</svg>' + word + img(shadow(340, 60, .55), 96, 1104, 170, 30) + img(shadow(340, 60, .5), 748, 1176, 190, 32) + img(bubble, 78, 931, 204, 188)
+            + base + '</svg>' + word + img(shadow(340, 60, .55), 78, 1086, 184, 32) + img(shadow(340, 60, .5), 766, 1148, 190, 30) + img(bubble, 58, 899, 222, 204.6)
             + '<svg style="position:absolute;left:0;top:0;overflow:visible" width="1024" height="1536" viewBox="0 0 1024 1536">' + ''.join(art) + '</svg>' + ''.join(X)
             + '</div></div></div>' + FIT + '</body></html>')
 

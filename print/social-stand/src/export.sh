@@ -1,5 +1,5 @@
 set -e
-S=ZoomDental_SocialStand_A5_v1; P=${1:-/home/claude/st/print/instapay-stand/scripts}; F=${2:-/home/claude/st/print/review-stand/src/finish.py}
+S=ZoomDental_SocialStand_A5_v1b; P=${1:-/home/claude/st/print/instapay-stand/scripts}; F=${2:-/home/claude/st/print/review-stand/src/finish.py}
 python3 build.py; mkdir -p out
 python3 -c "
 import sys; sys.path.insert(0,'$P')
