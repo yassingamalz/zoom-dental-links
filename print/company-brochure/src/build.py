@@ -82,7 +82,7 @@ def cover(c, ar):
     p.pic('hx_reception_full' if ar else 'hx_lobby_dec6', -3, 92, W+6, 115.6)      # full 4:3 frame, nothing cut at the sides
     p.raw(FL.wave(98, fl, 'above', '#fff'))
     p.raw(FL.wave(96.2, fl, 'line', stroke=G, sw=.5))
-    p.raw(FL.wave(179, fl, 'below', T, '#fff', 1.6))
+    p.raw(FL.wave(173, fl, fill=T, op=.5)); p.raw(FL.wave(179, fl, 'below', T, '#fff', 1.6))
     p.raw(FL.corner(fl))
     p.raw(FL.lockup(W/2, 9.5 if ar else 12, .92, MK, tag=ar))
     for i, t in enumerate(c['cover']):
@@ -91,21 +91,26 @@ def cover(c, ar):
     return p
 
 def s1_photo(c, ar):
-    p = P(ar)
-    if ar: p.pic('hx_doctor_original', -3, -3, W+6, H+6, '20% 50%')
+    p = P(ar); fl = not ar
+    if ar: p.pic('hx_doctor_original', -3, -3, W+6, H+6, '0% 40%', 'background-size:auto 108%;')
     else:  p.pic('hx_waiting_tv_smile_dec24_original', -3, -3, W+6, H+6)
+    p.raw(FL.wave(175, not fl, fill=T, op=.55)); p.raw(FL.wave(181, not fl, 'below', T, '#fff', 1.6))
+    p.tx(8, 197.8, W-16, 15 if ar else 12.5, 800 if ar else 600, '#fff', c['tag'], 1.3, 'text-align:center;')
     return p
 
 def s1_letter(c, ar):
-    p = P(ar, C)
-    p.ring(W+6, 214, 62, .35, G, .8); p.disc(W+6, 214, 56, L)
-    head(p, 15, 22, c['hello'])
-    body = ''.join(f"<p style='margin:0 0 3.6mm;{'font-weight:700;color:'+D if i==0 else ''}'>{t}</p>" for i, t in enumerate(c['letter']))
-    p.tx(15, 42, 116, 12.5 if ar else 11, 500, '#24474C', body, 1.75 if ar else 1.6)
-    p.tx(15, 122 if ar else 120, 110, 12 if ar else 10.5, 500, '#24474C', f"{c['sign'][0]}<br><b style='color:{T}'>{c['sign'][1]}</b>", 1.7)
-    p.box(15, 149, 26, .6, f'background:{G}')
-    p.tx(15, 152.5, 100, 13 if ar else 11.5, 800 if ar else 700, T, c['docs_h'])
-    p.tx(15, 161.5, 100, 12 if ar else 10.5, 600, D, '<br>'.join(c['docs']), 1.65)
+    p = P(ar); fl = not ar
+    p.raw(FL.corner(fl, .8))
+    head(p, 13, 14, c['hello'], T, 28 if ar else 24)
+    body = ''.join(f"<p style='margin:0 0 {3 if ar else 2.8}mm;{'font-weight:800;color:'+T if i==0 else ''}'>{t}</p>" for i, t in enumerate(c['letter']))
+    p.tx(13, 33 if ar else 32, 122, 12.8 if ar else 11.8, 500, '#24474C', body, 1.65 if ar else 1.55)
+    # signature: the clinic and its dentists on one line, well away from the illustrated group
+    p.tx(13, 98.5, 122, 12 if ar else 10.5, 500, '#24474C', f"{c['sign'][0]}<br><b style='color:{T};font-size:1.12em'>{c['sign'][1]}</b>", 1.55)
+    p.box(13, 117, 122, .35, f'background:{T};opacity:.45')
+    p.tx(13, 119, 122, 11.5 if ar else 10, 600, D, f"<b style='color:{T};font-weight:800'>{c['docs_h']}</b><br>" + f"<span style='color:{G};padding:0 1.3mm'>•</span>".join(f"<span style='white-space:nowrap'>{x}</span>" for x in c['docs']), 1.6)
+    p.raw(FL.wave(163, fl, fill='#DCECEF')); p.raw(FL.wave(161.5, fl, 'line', stroke=T, sw=.45))
+    tw = 112; th = art.size('team', w=tw)[1]
+    p.art('team', (W-tw)/2, H+B-th+4, tw, shadow=(1.5, 2, 3, .18))
     return p
 
 SERV = [f'services-{k}-{i}' for k in 'ab' for i in range(1, 7)]      # same order as content.serv
@@ -130,7 +135,7 @@ def s2_list(c, ar):
 def s2_photo(c, ar):
     p = P(ar, T); fl = not ar
     p.pic('hx_treatment_green_dec6' if ar else 'hx_treatment_yellow_dec6', -3, -3, W+6, 115.6)     # whole photo
-    p.raw(FL.wave(97, fl, 'below', T, '#fff', 1.6))
+    p.raw(FL.wave(91, fl, fill=T, op=.5)); p.raw(FL.wave(97, fl, 'below', T, '#fff', 1.6))
     head(p, 13, 113 if ar else 114, c['path_h'].replace('الكشف ', 'الكشف<br>').replace('check-up ', 'check-up<br>'), '#fff', 23 if ar else 19, 70)
     y0, dy, d = 140, 20.5, 14
     for i, (a, b) in enumerate(c['path']):
@@ -143,53 +148,68 @@ def s2_photo(c, ar):
     p.art('dentist', W-dw-4.5, H+B-dh+7, dw, flip=not ar, shadow=(2, 2, 3.5, .35))
     return p
 
+def frame(p, img, st, y, w, h, pos='50% 50%'):
+    """the flyer's framed photo: teal outline, white gap"""
+    p.box(st, y, w, h, f'border:.55mm solid {T};border-radius:6mm;box-sizing:border-box;background:#fff')
+    p.pic(img, st+1.6, y+1.6, w-3.2, h-3.2, pos, 'border-radius:4.6mm;')
+
 def s3_a(c, ar):
-    p = P(ar, C); k = c['caps']
-    p.pic('hx_lobby_dec6' if ar else 'hx_reception_full', -3, -3, W+6, 115.5)
-    p.pill(8, 103, k['lobby'])
-    p.pic('hx_waiting' if ar else 'hx_office_dec6', 66, 114.5, W+3-66, 98.5, '35% 60%' if ar else '52% 60%')
-    p.pill(8, 199, k['sofa'], end=True)
-    head(p, 13, 124, c['tour_h'].replace(' ', '<br>', 1) if ar else 'Inside<br>the clinic', T, 20 if ar else 17, 50)
-    p.box(13, 145, 16, .6, f'background:{G}')
-    p.tx(13, 149, 46, 11.5 if ar else 10, 500, '#24474C', c['tour_p'], 1.65)
+    p = P(ar); fl = not ar; k = c['caps']
+    p.pic('hx_waiting' if ar else 'hx_office_dec6', -3, 66, W+6, 147, '50% 100%' if ar else '0% 50%')
+    p.raw(FL.wave(66, fl, 'above', '#fff')); p.raw(FL.wave(64.2, fl, 'line', stroke=G, sw=.5))
+    p.raw(FL.corner(fl, .8))
+    head(p, 13, 15, c['tour_h'], T, 28 if ar else 25)
+    p.tx(13, 33 if ar else 31, 100, 13 if ar else 11.5, 500, '#24474C', c['tour_p'], 1.6)
+    p.pill(13, 194, k['big'])
     return p
 
 def s3_b(c, ar):
-    p = P(ar, '#fff'); k = c['caps']
-    p.pic('hx_office_tv_v35' if ar else 'hx_equipment_tv_v35', -3, -3, W+6, 107, '50% 40%')
-    p.pic('hx_treatment_tv_v35', -3, 106, W+6, 107, '50% 62%')
-    p.pill(8, 92, k['office'], end=True); p.pill(8, 199, k['treat'], end=True)
+    p = P(ar); fl = not ar; k = c['caps']
+    p.pic('hx_treatment_tv_v35' if ar else 'hx_equipment_tv_v35', -3, -3, W+6, 126, '50% 72%' if ar else '50% 60%')
+    p.raw(FL.wave(104, fl, op=.5, fill=T)); p.raw(FL.wave(110, fl, 'below', T, '#fff', 1.6))
+    p.pill(13, 90, k['room'], end=not ar)
+    frame(p, 'hx_office_tv_v35' if ar else 'hx_reception_full', 13, 128, 122, 70, '50% 72%' if ar else '50% 68%')
+    p.pill(19, 186, k['small'])
     return p
 
 def s4_care(c, ar):
-    p = P(ar)
-    head(p, 15, 18, c['care_h'], T, 20 if ar else 17.5)
-    p.tx(15, 31, 118, 12 if ar else 10, 500, '#24474C', c['care_p'], 1.65)
-    icons = [BB.ICON_PERSON, BB.ICON_SEARCH, BB.ICON_TOOTH, BB.ICON_SHIELD]
+    p = P(ar); fl = not ar
+    p.pic('hx_sterilisation_clean', -3, 82, W+6, 131, '50% 10%' if ar else '50% 0%')
+    p.raw(FL.wave(83, False, 'above', '#fff')); p.raw(FL.wave(81.2, False, 'line', stroke=G, sw=.5))
+    p.tx(13, 14, 122, 22.5 if ar else 19, 800 if ar else 700, T, c['care_h'], 1.3, 'text-align:center;white-space:nowrap;')
+    p.tx(16, 28 if ar else 26.5, 116, 12 if ar else 10.2, 500, '#24474C', c['care_p'], 1.6, 'text-align:center;text-wrap:balance;')
     for i, t in enumerate(c['care']):
-        st = 15 + i*30
-        p.box(st+4.5, 52, 19, 19, f'border:.45mm solid {T};border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center', BB.ico(icons[i], 40))
-        p.tx(st-.5, 73, 29, 10.8 if ar else 9.2, 700, D, t, 1.35, 'text-align:center;')
-    cst = W-108 if ar else 108          # arc peaks over the room sign, on the same physical side in both languages
-    p.lens('hx_sterilisation_clean', -3, 84, W+6, 129, cst, 268, 180, '50% 0%')
-    p.ring(cst, 268, 183.5, .6, G)
-    p.pill(13, 197, c['ster'])
+        cw = 122/4; st = 13+i*cw
+        p.box(st+cw/2-9.5, 47, 19, 19, f'border:.45mm solid {T};border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff', f"<div style='width:10.6mm'>{FL.care_icon(i)}</div>")
+        p.tx(st+.5, 68, cw-1, 11 if ar else 9.5, 800 if ar else 600, D, t, 1.3, 'text-align:center;text-wrap:balance;')
+        if i: p.box(st-.1, 49, .25, 26, f'background:{T};opacity:.4')
+    p.pill(13, 194, c['ster'])
     return p
 
+def pay_marks(h):
+    pay = R/'assets/pay'
+    visa = re.search(r'<path.*?/>', (pay/'visa.svg').read_text())[0].replace('<path', "<path fill='#1434CB'")
+    return (f"<img src='{d64(pay/'instapay.png','image/png')}' style='height:{h*.62}mm;display:block'>"
+            f"<svg viewBox='0 7.9 24 8.2' style='height:{h*.8}mm;display:block'>{visa}</svg>"
+            f"<svg viewBox='0 0 32 20' style='height:{h*1.15}mm;display:block'><circle cx='10' cy='10' r='10' fill='#EB001B'/><circle cx='22' cy='10' r='10' fill='#F79E1B'/><path d='M16 2 a10 10 0 0 1 0 16 a10 10 0 0 1 0 -16z' fill='#FF5F00'/></svg>")
+
 def s4_how(c, ar):
-    p = P(ar, D)
-    for rr, o in ((36,.35),(45,.25),(54,.15)): p.ring(W+4, -4, rr, .3, '#8FC3CB', o)
-    head(p, 15, 22, c['how_h'], '#fff')
-    ys = (47, 84, 121)
-    p.box(22.3, 55, .4, 78, f'background:{G};opacity:.7')
+    """three white cards, each with its object standing out of the top edge"""
+    p = P(ar, T); fl = not ar
+    p.raw(FL.wave(24, fl, fill=D)); p.raw(FL.wave(22.2, fl, 'line', stroke=G, sw=.5))
+    p.tx(13, 8, 122, 27 if ar else 24, 800 if ar else 700, '#fff', c['how_h'], 1.3, 'text-align:center;')
+    y0, ch, dy = 48, 37, 45
     for i, (a, b) in enumerate(c['how']):
-        n = '١٢٣'[i] if ar else str(i+1)
-        p.box(15, ys[i], 15, 15, f"background:{D};border:.6mm solid {G};border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:19pt;font-weight:700;color:#E3C486;line-height:1", f'<span>{n}</span>')
-        p.tx(36, ys[i]+(.8 if ar else 1.6), 98, 16 if ar else 14, 800 if ar else 700, '#fff', a, 1.4)
-        p.tx(36, ys[i]+(10.2 if ar else 9.4), 96, 12 if ar else 10.5, 500, '#D6E8EA', b, 1.65)
-    p.box(15, 167, 118, 22, f'background:{T};border-radius:3mm')
-    p.tx(21, 169.6 if ar else 170.6, 106, 11.5 if ar else 10, 600, '#E3C486', c['pay_h'], 1.5)
-    p.tx(21, 176.6 if ar else 177, 106, 13 if ar else 11.5, 700, '#fff', c['pay'], 1.5)
+        y = y0+i*dy; n = '١٢٣'[i] if ar else str(i+1)
+        p.box(13, y, 122, ch, 'background:#fff;border-radius:6mm')
+        w, h = art.fit(f'steps-{i+1}', 34, 40); mid = 34
+        fw = round(w*1.02, 2); p.img(art.floor(fw, 4.6, .6), p.x(mid-fw/2, fw), y+ch-4.9, fw, 4.6)
+        p.art(f'steps-{i+1}', mid-w/2, y+ch-2.6-h, w)
+        p.box(56.5, y+5, 10, 10, f"background:{G};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:{16 if ar else 14}pt;font-weight:800;color:#fff;line-height:1", f'<span>{n}</span>')
+        p.tx(69.5, y+(4.6 if ar else 5.6), 62, 16.5 if ar else 14, 800 if ar else 700, T, a, 1.4)
+        p.tx(56.5, y+(17 if ar else 17.4), 74, 11.5 if ar else 10, 500, '#24474C', b, 1.55 if ar else 1.5)
+    p.box(13, 185, 122, 14, 'background:#fff;border-radius:7mm;box-sizing:border-box;padding:0 7mm;display:flex;align-items:center;justify-content:space-between',
+          f"<b style='font-size:{13 if ar else 11}pt;font-weight:800;color:{T}'>{c['pay_h']}</b>" + pay_marks(6.6))
     return p
 
 def qr(url):
@@ -200,30 +220,24 @@ QL = 'https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=brochure'
 
 def centre(c, ar):
     """Half of the centre spread. The spine is the reading END edge on both halves."""
-    p = P(ar)
-    # teal ground, one arc over both pages, centred on the spine
-    p.disc(W, 118+520, 520, T)
-    p.ring(W, 118+520-3, 520, .5, G)
-    p.ring(W, 66, 63, .3, T, .3); p.ring(W, 66, 69, .3, T, .18)
-    p.lens('hx_entrance_v33', W-54, 12, 108, 108, W, 66, 54)
-    p.ring(W, 66, 54.2, 1.4, '#fff'); p.ring(W, 66, 57.5, .7, G)
-    head(p, 13, 24, c['meet_h'].replace(' ', '<br>', 1) if ar else 'Meet us at<br>the clinic', T, 23 if ar else 19, 74)
-    p.box(13, 49 if ar else 45, 16, .6, f'background:{G}')
-    p.tx(13, 53 if ar else 49, 76, 12 if ar else 10.4, 700, D, '<br>'.join(c['addr']), 1.65, 'white-space:nowrap;')
-    p.tx(13, 67.5 if ar else 62, 72, 11 if ar else 9.4, 500, '#24474C', c['near'], 1.6)
-    # contacts + QR on the teal, map across the spine
+    p = P(ar); fl = not ar; sx = 0 if ar else W                    # physical x of the spine
+    p.raw(FL.wave(113, ar, fill=T, op=.3)); p.raw(FL.wave(118, ar, fill=T))
+    p.raw(FL.hexagon(d64(F/'assets/hx_entrance_v33.jpg', 'image/jpeg'), sx, 65, 57, 116))
+    head(p, 13, 22, c['meet_h'].replace(' ', '<br>', 1) if ar else 'Meet us at<br>the clinic', T, 27 if ar else 22, 74)
+    p.box(13, 50 if ar else 46, 18, .7, f'background:{G}')
+    p.tx(13, 54 if ar else 50, 82, 12.2 if ar else 10.4, 700, D, '<br>'.join(c['addr']), 1.65, 'white-space:nowrap;')
+    p.tx(13, 69.5 if ar else 63.5, 82, 11.5 if ar else 9.6, 500, '#24474C', c['near'], 1.6, 'white-space:nowrap;' if ar else '')
     url = QL if ar else BB.QR_MAPS
     s, n = qr(url)
-    p.box(13, 146, 29, 29, 'background:#fff;border-radius:2.2mm;box-sizing:border-box;padding:2.8mm', s)
-    p.tx(8, 177, 39, 9.4 if ar else 7.8, 700, '#fff', c['qr'] if ar else c['qrm'], 1.4, 'text-align:center;white-space:nowrap;')
-    p.raw(f"<div class='a' style='left:{(0 if ar else W)-86}mm;top:134mm;width:172mm;height:53.07mm;border-radius:3mm;overflow:hidden;direction:ltr;box-shadow:0 0 0 .7mm #fff'>"
+    p.box(13, 143, 32, 32, 'background:#fff;border-radius:3mm;box-sizing:border-box;padding:3mm', s)
+    p.tx(5, 177, 48, 10.5 if ar else 9, 700, '#fff', c['qr'] if ar else c['qrm'], 1.4, 'text-align:center;white-space:nowrap;')
+    p.raw(f"<div class='a' style='left:{sx-86}mm;top:133mm;width:172mm;height:53.07mm;border-radius:3.4mm;overflow:hidden;direction:ltr;box-shadow:0 0 0 .8mm #fff'>"
           f"<div style='zoom:{172/25.4*96/BB.MAP_W}'>{MAP}</div></div>")
-    side = 'right' if ar else 'left'
+    # contacts in the flyer's white bar
     r = lambda ic, t: f"<span style='display:inline-flex;align-items:center;gap:1.8mm;white-space:nowrap'>{ic}<span dir='ltr'>{t}</span></span>"
-    items = [r(FP.svg_whatsapp(19).replace(f"fill='{T}'", "fill='#fff'",1).replace("fill='#fff' d=", f"fill='{T}' d="), '010 1943 3676'),
-             r(FP.svg_phone(19).replace(f"fill='{T}'", "fill='#fff'",1).replace("fill='#fff' transform", f"fill='{T}' transform"), '010 9241 9234')] if ar else \
-            [r(FP.svg_instagram(19), 'zoom_dental_clinic_cairo'), "<span dir='ltr'>zoomdentalcliniccairo@gmail.com</span>"]
-    p.raw(f"<div class='a' dir='{'rtl' if ar else 'ltr'}' style='{side}:13mm;top:194mm;display:flex;gap:7mm;align-items:center;color:#fff;font-family:Mont;font-weight:700;font-size:{12 if ar else 8.8}pt'>{''.join(items)}</div>")
+    items = [r(FP.svg_whatsapp(23), '010 1943 3676'), r(FP.svg_phone(23), '010 9241 9234')] if ar else \
+            [r(FP.svg_instagram(17).replace('#fff', T).replace('#FFFFFF', T), 'zoom_dental_clinic_cairo'), "<span dir='ltr'>zoomdentalcliniccairo@gmail.com</span>"]
+    p.box(13, 190, 122, 11.5, f'background:#fff;border-radius:6mm;box-sizing:border-box;padding:0 4mm;display:flex;align-items:center;justify-content:{"space-around" if ar else "space-between"};color:{T};font-family:Mont;font-weight:700;font-size:{13 if ar else 9}pt', ''.join(items))
     return p
 MAP = BB.map_svg()
 

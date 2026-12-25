@@ -23,7 +23,7 @@ AR = dict(
  pay_h='طرق الدفع', pay='إنستاباي وبطاقات فيزا وماستركارد',
  meet_h='نلتقي في العيادة', addr=['ق ٧٢٠٥ المجاورة السابعة', 'المعراج السفلي، المعادي، القاهرة'], near='أمام سوبر ماركت أسواق الفتح',
  wa='واتساب', call='اتصال', mail='البريد الإلكتروني', qr='كل روابط العيادة', qrm='الموقع على خرائط جوجل',
- caps=dict(lobby='صالة الانتظار', treat='غرفة الكشف', sofa='ركن الانتظار', office='مكتب الطبيب', green='غرفة العلاج'),
+ caps=dict(big='ركن الانتظار', room='غرفة الكشف', small='مكتب الطبيب'),
 )
 EN = dict(
  cover=['Dental care', 'for your team'], cover_sub='An invitation to companies and institutions', tag='Your smile, our priority',
@@ -49,5 +49,5 @@ EN = dict(
  pay_h='Payment', pay='InstaPay, Visa and Mastercard',
  meet_h='Meet us at the clinic', addr=['7205 El Mearag El Sofly', '7th District, Maadi, Cairo'], near='Opposite Aswaq El Fath supermarket',
  wa='WhatsApp', call='Call', mail='Email', qr='All clinic links', qrm='Find us on Google Maps',
- caps=dict(lobby='Reception', treat='Examination room', sofa="Dentist's office", office='Treatment room', green='Treatment room'),
+ caps=dict(big="Dentist's office", room='Treatment room', small='Reception'),
 )

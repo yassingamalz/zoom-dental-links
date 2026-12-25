@@ -19,7 +19,15 @@ La v1 è in `release/v1/`. Il codice che la produce è in `src/`.
 5. Le pagine 3, 9, 12 e 18 hanno molto vuoto, con testo piccolo rispetto allo spazio.
 6. Le quattro icone della pagina 8 sono generiche e hanno un altro stile rispetto al resto.
 
-## Direzione della v2
+## Decisione finale di Yassin sulla v2
+La prima prova (fondo teal scuro, foto nel cerchio, dente davanti, logo orizzontale) è stata scartata: logo, foto, posizioni e misure non andavano. La v2 segue il flyer approvato, e dove è diversa dalla tabella sotto vale questa sezione:
+- Fondo bianco, angolo curvo e onda del flyer (`src/flyer.py`, stesse misure). Niente cerchi grandi.
+- Logo verticale del flyer: disco teal, ZOOM, DENTAL CLINIC, filetto e slogan. Mai la versione orizzontale.
+- Foto larghe quanto la pagina, senza oggetti davanti. Ingresso nell'esagono del flyer.
+- `cover-tooth` e `cover-bg` non sono usati.
+- Solo foto già usate nel flyer o nella v1. In `photos-src` l'ingresso e la sterilizzazione "original" sono versioni sostituite.
+
+## Direzione della v2 (prima ipotesi)
 Un solo linguaggio: il cerchio "zoom" della v1 più una famiglia di oggetti 3D in ceramica bianca, teal e oro, la stessa del dente del flyer. Gli oggetti escono dal cerchio e dalle fasce, così la pagina ha profondità. Niente altre decorazioni. Una sola immagine dominante per pagina.
 
 | Pagine AR / EN | v2 | Asset |

@@ -53,7 +53,7 @@ def corner(right, k=1.0):
     return f"<img class='a' src='{u}' style='{s}:-{B}mm;top:-{B}mm;width:{402*U*k:.3f}mm;height:{309*U*k:.3f}mm;{'transform:scaleX(-1)' if right else ''}'>"
 
 WAVE = re.search(r"<path d='M (0\.00 914\.00 C .*?1054\.00 812\.00)", RAW)[1]
-def wave(y, flip, side='below', fill='none', stroke=None, sw=0, amp=1.0):
+def wave(y, flip, side='below', fill='none', stroke=None, sw=0, amp=1.0, op=1):
     """The flyer's wave. y = height in mm of its high end (the right one; the left one when flipped).
     side: the part that is filled, or 'line' for the curve only."""
     n = [float(v) for v in re.findall(r'-?[\d.]+', WAVE)]; pt = [(n[i]*U, y+(n[i+1]-812)*U*amp) for i in range(0, len(n), 2)]
@@ -66,4 +66,18 @@ def wave(y, flip, side='below', fill='none', stroke=None, sw=0, amp=1.0):
     e = H+B+1 if side == 'below' else -B-1
     if side != 'line': d += f' L {f((W+B+1, e))} L {f((-B-1, e))} Z'
     st = f"stroke='{stroke}' stroke-width='{sw}'" if stroke else ''
-    return f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'><path d='{d}' fill='{fill}' {st}/></svg>"
+    return f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'><path d='{d}' fill='{fill}' fill-opacity='{op}' {st}/></svg>"
+
+HEX = lambda cx, cy, r: ' '.join(f'{cx+r*x:.3f},{cy+r*y:.3f}' for x, y in ((0,-1),(.8660,-.5),(.8660,.5),(0,1),(-.8660,.5),(-.8660,-.5)))
+def hexagon(photo_uri, cx, cy, r, size):
+    """the flyer's photo cell: white gap, teal outline"""
+    return (f"<svg class='a' style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'><clipPath id='hx{int(cx)}'><polygon points='{HEX(cx,cy,r)}'/></clipPath>"
+            f"<polygon points='{HEX(cx,cy,r+3.6)}' fill='#fff'/><polygon points='{HEX(cx,cy,r+1.9)}' fill='#fff' stroke='#0A7183' stroke-width='1' stroke-linejoin='round'/>"
+            f"<image href='{photo_uri}' x='{cx-size/2}' y='{cy-size/2}' width='{size}' height='{size}' clip-path='url(#hx{int(cx)})'/></svg>")
+# care icons, one stroke weight, 48 px grid
+def care_icon(n, col='#0A7183'):
+    b = ["<path d='M24 40 C10 30.5 6 24 6 17.5 C6 11.8 10.2 8 15 8 C19 8 22.3 10.2 24 13.6 C25.7 10.2 29 8 33 8 C37.8 8 42 11.8 42 17.5 C42 24 38 30.5 24 40 Z'/><path d='M16 21.5 C18 26.5 30 26.5 32 21.5'/>",
+         "<circle cx='20.5' cy='20.5' r='14'/><path d='M31 31 L42 42'/><path d='M14 21 L19 26 L27.5 16'/>",
+         "<rect x='9' y='9' width='30' height='34' rx='4'/><path d='M18 9 V7.5 C18 6 19 5 20.5 5 H27.5 C29 5 30 6 30 7.5 V12.5 H18 Z'/><path d='M16 22 L18.5 24.5 L22.5 20 M27 22.5 H33 M16 33 L18.5 35.5 L22.5 31 M27 33.5 H33'/>",
+         "<path d='M24 5 L39 10.5 V22 C39 32 32.5 39.5 24 43.5 C15.5 39.5 9 32 9 22 V10.5 Z'/><path d='M16.5 24 L22 29.5 L31.5 19'/>"][n]
+    return f"<svg viewBox='0 0 48 48' style='width:100%;display:block' fill='none' stroke='{col}' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'>{b}</svg>"
