@@ -85,7 +85,7 @@ def check(names):
                     if min(bb[0], bb[1]) < 2 or bb[2] > cell.width - 2 or bb[3] > cell.height - 2: issues.append(f'OBJECT {k+1} CROSSES ITS CELL')
                     cell.crop(bb).save(OUT/f'{n}-{k+1}.png')
             elif a['kind'] == 'cutout': im.crop(im.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox()).save(OUT/f'{n}.png')
-            else: im.save(OUT/f'{n}.png')
+            else: im.point(lambda v: min(255, round(v * 255 / 252))).save(OUT/f'{n}.png')   # near white becomes bare paper: no tint dots under the text
         bad += bool(issues); rows.append((n, f'{im.width}x{im.height}', f'{dpi:.0f}', '; '.join(issues) or f'ok, {how}')); tiles.append(im)
     for r in rows: print('%-12s %-11s %5s dpi  %s' % r)
     if tiles:

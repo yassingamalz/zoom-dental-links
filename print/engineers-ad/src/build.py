@@ -60,14 +60,16 @@ def html(ox):
     # decoration: corner wedge and the wave, in the flyer's curve language
     wave = 'M -3 89 C 20 82.5 44 82.5 70 86 S 122 91 153 82.5'
     h.append(art('backdrop', -B, -B, W+2*B))
-    corner, band = art('corner', -B, -B, 54), art('wave', -B, 83.5, W+2*B)
-    if corner: h.append(corner)
+    band = art('wave', -5, 84.8, 160)
+    if band:   # drawn, not generated: same three flat layers as the wave (pale strip, gold line, teal)
+        e = 'M 45 -3 C 20 0 5 12 -3 36'
+        h.append(full(f"<path d='{e}' fill='none' stroke='#8CC9C4' stroke-width='1.5'/><path d='{e} V -3 Z' fill='{T}'/><path d='{e}' fill='none' stroke='{G}' stroke-width='.4'/>"))
     else: h.append(full(f"<path d='M -3 -3 H 45 C 20 0 5 12 -3 36 Z' fill='{T}'/><path d='M 50 -3 C 24 1 8 14 -3 40' fill='none' stroke='{G}' stroke-width='.45'/>"))
     if band: h += [full(f"<rect x='-3' y='105' width='156' height='18' fill='{T}'/>"), band]
     else: h.append(full(f"<path d='{wave} V 123 H -3 Z' fill='{T}'/><path d='{wave}' transform='translate(0 -1.3)' fill='none' stroke='{G}' stroke-width='.45'/>"))
     h.append(lockup(105, 6, 36))
     h.append(art('hero', 6, 3.5, 40, 49.5) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
-    h += [art('accents-1', 42.5, 41, 4.2), art('accents-2', 7, 41.5, 2.6), art('accents-3', 41.5, 7, 4.6)]
+    h.append(art('accents-3', 42.5, 8, 3.4))   # the star only: the two spheres made the page too busy
     # message
     h.append(tx(47, 5.2, 50, 21, 800, T, HEAD, 1.32))
     h.append(box(82, 27.2, 15, .7, f'background:{G}'))
