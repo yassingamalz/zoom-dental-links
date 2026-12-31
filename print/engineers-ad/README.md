@@ -9,4 +9,4 @@ Open: number of inks in the guide (the sample page looks like cyan + magenta onl
 v2: 3D artwork from `codex/generate.py` (prompts in `codex/prompts`, list in `codex/assets.json`). `build.py` picks up whatever is in `assets-in/`.
 By hand: make the image in ChatGPT with the prompt plus `_style.txt` (`backdrop` needs no style file), save it as `codex/raw/<name>.png`, run `python generate.py --check`.
 
-v2 as released: calm, flat decoration. The corner is drawn in `build.py` (generated ones had transparent holes); `corner` and the two spheres (`accents-1`, `accents-2`) are not used.
+v2 as released: calm, flat decoration. Corner and wave are drawn in `build.py`, teal with one gold line; `corner`, `wave` and the two spheres (`accents-1`, `accents-2`) are not used.

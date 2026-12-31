@@ -32,6 +32,8 @@ font = lambda n, w, f: f"@font-face{{font-family:{n};font-weight:{w};src:url({b6
 FONT = ''.join(font('Cairo', w, f'Cairo-{w}.woff2') for w in (500,600,700,800)) + ''.join(font('Mont', w, f'Mont-{w}.woff2') for w in (600,700)) + font('Quest', 400, 'Questrial-400.woff2')
 MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg').read_text(encoding='utf-8'), flags=re.S).encode(), 'image/svg+xml')
 TOOTH = b64((A/'cover-tooth.png').read_bytes(), 'image/png')
+CORNER = 'M 45 -3 C 20 0 5 12 -3 36'
+WAVE = 'M -5.00 87.48 C -1.70 87.26 8.19 86.48 14.79 86.13 C 21.39 85.78 27.99 85.40 34.58 85.40 C 41.18 85.40 47.78 85.78 54.38 86.13 C 60.97 86.48 67.57 87.01 74.17 87.48 C 80.76 87.95 87.36 88.58 93.96 88.94 C 100.56 89.31 107.15 89.69 113.75 89.67 C 120.35 89.65 126.94 89.24 133.54 88.84 C 140.14 88.44 150.03 87.54 153.33 87.28'
 GEN = R.parent/'assets-in'   # artwork made with codex/generate.py; whatever is missing falls back to the v1 drawing
 def art(n, x, y, w=None, h=None):
     p = GEN/f'{n}.png'
@@ -60,13 +62,12 @@ def html(ox):
     # decoration: corner wedge and the wave, in the flyer's curve language
     wave = 'M -3 89 C 20 82.5 44 82.5 70 86 S 122 91 153 82.5'
     h.append(art('backdrop', -B, -B, W+2*B))
-    band = art('wave', -5, 84.8, 160)
-    if band:   # drawn, not generated: same three flat layers as the wave (pale strip, gold line, teal)
-        e = 'M 45 -3 C 20 0 5 12 -3 36'
-        h.append(full(f"<path d='{e}' fill='none' stroke='#8CC9C4' stroke-width='1.5'/><path d='{e} V -3 Z' fill='{T}'/><path d='{e}' fill='none' stroke='{G}' stroke-width='.4'/>"))
-    else: h.append(full(f"<path d='M -3 -3 H 45 C 20 0 5 12 -3 36 Z' fill='{T}'/><path d='M 50 -3 C 24 1 8 14 -3 40' fill='none' stroke='{G}' stroke-width='.45'/>"))
-    if band: h += [full(f"<rect x='-3' y='105' width='156' height='18' fill='{T}'/>"), band]
-    else: h.append(full(f"<path d='{wave} V 123 H -3 Z' fill='{T}'/><path d='{wave}' transform='translate(0 -1.3)' fill='none' stroke='{G}' stroke-width='.45'/>"))
+    if V == 'v1':
+        h.append(full(f"<path d='M -3 -3 H 45 C 20 0 5 12 -3 36 Z' fill='{T}'/><path d='M 50 -3 C 24 1 8 14 -3 40' fill='none' stroke='{G}' stroke-width='.45'/>"))
+        h.append(full(f"<path d='{wave} V 123 H -3 Z' fill='{T}'/><path d='{wave}' transform='translate(0 -1.3)' fill='none' stroke='{G}' stroke-width='.45'/>"))
+    else:   # flat teal with one gold line on its edge
+        for e, close in ((CORNER, 'V -3 Z'), (WAVE, 'V 123 H -3 Z')):
+            h.append(full(f"<path d='{e} {close}' fill='{T}'/><path d='{e}' fill='none' stroke='{G}' stroke-width='.45'/>"))
     h.append(lockup(105, 6, 36))
     h.append(art('hero', 6, 3.5, 40, 49.5) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
     h.append(art('accents-3', 42.5, 8, 3.4))   # the star only: the two spheres made the page too busy
