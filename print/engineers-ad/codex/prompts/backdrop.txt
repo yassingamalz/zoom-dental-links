@@ -1,0 +1,2 @@
+Very light abstract page background: pure white with a few very large, soft, white-on-white curved relief layers, like thick white paper cut in long waves, with faint cool grey-teal shadows only along the curves. The relief is visible only on the left third and along the top edge; the centre and the right side stay pure white #FFFFFF, because small dark text will be printed there. Extremely low contrast. Landscape canvas 1536x1240, opaque, full bleed.
+NEVER: text, letters, logos, watermark, border, frame, tooth, people, objects, noise, grain, banding, grey overall tint.

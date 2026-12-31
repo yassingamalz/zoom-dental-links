@@ -1,0 +1,4 @@
+STYLE (same for the whole set): premium 3D product render, smooth glossy ceramic, satin and glass, large simple shapes, fine clean edges, calm and medical, never childish. Palette only: white, brand teal #0A7183, deep teal #01525A, warm gold #C89E4B as a small accent. One soft studio key light from the upper left, gentle rim light on the right, soft contact shadows where one part touches another.
+PRINT: the picture will be printed on thin uncoated paper, so keep clear light-to-dark steps and avoid tiny details.
+OUTPUT: PNG with a real transparent background (alpha channel). If transparency is not available, use a perfectly flat magenta #FF00FF background with no gradient. No shadow on the background.
+NEVER: text, letters, numbers, logos, brand names, watermark, border, frame, people, or any element not described above.

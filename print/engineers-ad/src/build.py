@@ -9,7 +9,10 @@ from pypdf import PdfReader, PdfWriter, PageObject, Transformation
 from pypdf.generic import RectangleObject
 R = pathlib.Path(__file__).resolve().parent; PR = R.parent.parent
 F = PR/'flyer-a5/src'; A = PR/'company-brochure/assets-in'
-sys.path.insert(0, str(F)); import footer_parts as FP
+sys.path[:0] = [str(F), str(PR/'company-brochure/src')]; import footer_parts as FP
+from tools import gs, poppler, browser          # finds Ghostscript, Poppler and Chrome on Windows, macOS and Linux
+import tempfile; TMP = pathlib.Path(tempfile.mkdtemp())
+sys.stdout.reconfigure(encoding='utf-8')
 V = sys.argv[1] if len(sys.argv) > 1 else 'v1'
 OUT = R.parent/'release'/V; OUT.mkdir(parents=True, exist_ok=True)
 W, H, B, M = 150, 120, 3, 5
@@ -27,8 +30,16 @@ HOURS = 'السبت إلى الخميس، من ١٠ صباحًا إلى ١٠ م�
 b64 = lambda b, m: f'data:{m};base64,' + base64.b64encode(b).decode()
 font = lambda n, w, f: f"@font-face{{font-family:{n};font-weight:{w};src:url({b64((F/'fonts'/f).read_bytes(),'font/woff2')})}}"
 FONT = ''.join(font('Cairo', w, f'Cairo-{w}.woff2') for w in (500,600,700,800)) + ''.join(font('Mont', w, f'Mont-{w}.woff2') for w in (600,700)) + font('Quest', 400, 'Questrial-400.woff2')
-MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg').read_text(), flags=re.S).encode(), 'image/svg+xml')
+MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg').read_text(encoding='utf-8'), flags=re.S).encode(), 'image/svg+xml')
 TOOTH = b64((A/'cover-tooth.png').read_bytes(), 'image/png')
+GEN = R.parent/'assets-in'   # artwork made with codex/generate.py; whatever is missing falls back to the v1 drawing
+def art(n, x, y, w=None, h=None):
+    p = GEN/f'{n}.png'
+    if not p.exists(): return ''
+    iw, ih = Image.open(p).size
+    if w and h: k = min(w/iw, h/ih); x += (w-iw*k)/2; y += h-ih*k; w, h = iw*k, ih*k      # fit in the box, standing on its base
+    else: h = w*ih/iw
+    return f"<img class=a src='{b64(p.read_bytes(),'image/png')}' style='left:{x:.2f}mm;top:{y:.2f}mm;width:{w:.2f}mm;height:{h:.2f}mm'>"
 def box(x, y, w, h, css='', inner='', id=''):
     hh = f'height:{h}mm;' if h else ''
     return f"<div class=a id='{id}' style='left:{x}mm;top:{y}mm;width:{w}mm;{hh}{css}'>{inner}</div>"
@@ -48,10 +59,15 @@ def html(ox):
     pw, ph = W+2*ox, H+2*ox; h = []
     # decoration: corner wedge and the wave, in the flyer's curve language
     wave = 'M -3 89 C 20 82.5 44 82.5 70 86 S 122 91 153 82.5'
-    h.append(full(f"<path d='M -3 -3 H 45 C 20 0 5 12 -3 36 Z' fill='{T}'/><path d='M 50 -3 C 24 1 8 14 -3 40' fill='none' stroke='{G}' stroke-width='.45'/>"
-                  f"<path d='{wave} V 123 H -3 Z' fill='{T}'/><path d='{wave}' transform='translate(0 -1.3)' fill='none' stroke='{G}' stroke-width='.45'/>"))
+    h.append(art('backdrop', -B, -B, W+2*B))
+    corner, band = art('corner', -B, -B, 54), art('wave', -B, 83.5, W+2*B)
+    if corner: h.append(corner)
+    else: h.append(full(f"<path d='M -3 -3 H 45 C 20 0 5 12 -3 36 Z' fill='{T}'/><path d='M 50 -3 C 24 1 8 14 -3 40' fill='none' stroke='{G}' stroke-width='.45'/>"))
+    if band: h += [full(f"<rect x='-3' y='105' width='156' height='18' fill='{T}'/>"), band]
+    else: h.append(full(f"<path d='{wave} V 123 H -3 Z' fill='{T}'/><path d='{wave}' transform='translate(0 -1.3)' fill='none' stroke='{G}' stroke-width='.45'/>"))
     h.append(lockup(105, 6, 36))
-    h.append(f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
+    h.append(art('hero', 6, 3.5, 40, 49.5) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
+    h += [art('accents-1', 42.5, 41, 4.2), art('accents-2', 7, 41.5, 2.6), art('accents-3', 41.5, 7, 4.6)]
     # message
     h.append(tx(47, 5.2, 50, 21, 800, T, HEAD, 1.32))
     h.append(box(82, 27.2, 15, .7, f'background:{G}'))
@@ -92,7 +108,7 @@ def meta(p):
         d.docinfo['/Title'] = 'Zoom Dental Clinic, 150 x 120 mm'; d.docinfo['/Author'] = 'Zoom Dental Clinic'; d.save(p)
 N = f'ZoomDental_EngineersGuide_150x120_{V}'
 with sync_playwright() as p:
-    b = p.chromium.launch(); g = b.new_page()
+    b = browser(p); g = b.new_page()
     for ox, name in ((0, f'{N}_plain.pdf'), (B, 'bleed_rgb.pdf')):
         t = html(ox)
         if not ox: (OUT/f'{N}_source.html').write_text(t, encoding='utf-8')
@@ -101,7 +117,7 @@ with sync_playwright() as p:
         g.pdf(path=str(OUT/name), prefer_css_page_size=True, print_background=True)
     b.close()
 src, cm = OUT/'bleed_rgb.pdf', OUT/f'{N}_bleed_CMYK.pdf'
-def cmyk(i, o): subprocess.run(['gs','-dBATCH','-dNOPAUSE','-dSAFER','-dQUIET','-sDEVICE=pdfwrite','-dProcessColorModel=/DeviceCMYK','-sColorConversionStrategy=CMYK','-dPDFSETTINGS=/prepress',
+def cmyk(i, o): subprocess.run([gs(),'-dBATCH','-dNOPAUSE','-dSAFER','-dQUIET','-sDEVICE=pdfwrite','-dProcessColorModel=/DeviceCMYK','-sColorConversionStrategy=CMYK','-dPDFSETTINGS=/prepress',
     '-dAutoFilterColorImages=false','-dColorImageFilter=/FlateEncode','-dDownsampleColorImages=false','-dEmbedAllFonts=true','-dSubsetFonts=true',f'-sOutputFile={o}',str(i)], check=True)
 cmyk(src, cm); src.unlink()
 mm = 72/25.4; o = (B+M)*mm; PW, PH = W*mm+2*o, H*mm+2*o; x0, x1, y0, y1 = o, o+W*mm, o, o+H*mm; g0, g1 = 8*mm, 4*mm
@@ -111,11 +127,11 @@ pg = PageObject.create_blank_page(width=PW, height=PH); pg.merge_transformed_pag
 pg.trimbox = RectangleObject((x0,y0,x1,y1)); pg.bleedbox = RectangleObject((M*mm,M*mm,PW-M*mm,PH-M*mm))
 w = PdfWriter(); w.add_page(pg); z = OUT/f'{N}_PRESS_cropmarks_CMYK.pdf'; w.write(str(z))
 for f in (z, cm, OUT/f'{N}_plain.pdf'): meta(f)
-subprocess.run(['pdftoppm','-r','300','-png','-singlefile',str(OUT/f'{N}_plain.pdf'),str(OUT/f'{N}_300dpi')], check=True)
+subprocess.run([poppler('pdftoppm'),'-r','300','-png','-singlefile',str(OUT/f'{N}_plain.pdf'),str(OUT/f'{N}_300dpi')], check=True)
 # checks on the exported press file
-info = subprocess.run(['pdfinfo',str(z)],capture_output=True,text=True).stdout; print(re.findall(r'(Pages.*|Page size.*)', info), 'expected %.1f x %.1f' % (PW,PH))
-rows = subprocess.run(['pdffonts',str(z)],capture_output=True,text=True).stdout.splitlines()[2:]; print('fonts', len(rows), 'not embedded', sum(r.split()[-5]=='no' for r in rows))
-subprocess.run(['gs','-dBATCH','-dNOPAUSE','-dQUIET','-sDEVICE=tiff32nc','-r300','-sOutputFile=/tmp/c.tif',str(z)],check=True)
-c = np.asarray(Image.open('/tmp/c.tif')).astype(int); s = c.sum(2)/2.55; print('TAC max %.0f%%, px over 300: %d, over 260: %.3f%%' % (s.max(), (s>300).sum(), (s>260).mean()*100))
+info = subprocess.run([poppler('pdfinfo'),str(z)],capture_output=True,text=True).stdout; print(re.findall(r'(Pages.*|Page size.*)', info), 'expected %.1f x %.1f' % (PW,PH))
+rows = subprocess.run([poppler('pdffonts'),str(z)],capture_output=True,text=True).stdout.splitlines()[2:]; print('fonts', len(rows), 'not embedded', sum(r.split()[-5]=='no' for r in rows))
+subprocess.run([gs(),'-dBATCH','-dNOPAUSE','-dQUIET','-sDEVICE=tiff32nc','-r300','-sOutputFile='+str(TMP/'c.tif'),str(z)],check=True)
+c = np.asarray(Image.open(TMP/'c.tif')).astype(int); s = c.sum(2)/2.55; print('TAC max %.0f%%, px over 300: %d, over 260: %.3f%%' % (s.max(), (s>300).sum(), (s>260).mean()*100))
 yy, xx = int(2/25.4*300), int(8/25.4*300); print('crop mark CMYK', c[yy, xx-4:xx+5].max(0)); print('teal CMYK %', (c[int(125/25.4*300), int(60/25.4*300)]/2.55).round())
-subprocess.run(['pdftoppm','-r','300','-png','-singlefile',str(z),'/tmp/z'],check=True); print('QR:', cv2.QRCodeDetector().detectAndDecode(cv2.imread('/tmp/z.png')[1080:1520, 150:560])[0])
+subprocess.run([poppler('pdftoppm'),'-r','300','-png','-singlefile',str(z),str(TMP/'z')],check=True); print('QR:', cv2.QRCodeDetector().detectAndDecode(cv2.imread(str(TMP/'z.png'))[1080:1520, 150:560])[0])

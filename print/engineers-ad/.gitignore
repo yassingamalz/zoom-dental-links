@@ -1,0 +1,4 @@
+__pycache__/
+codex/raw/*.log
+codex/raw/_proof.png
+codex/raw/*_old*.png

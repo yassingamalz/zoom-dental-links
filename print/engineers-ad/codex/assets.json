@@ -1,0 +1,7 @@
+{
+  "hero":     {"kind": "cutout", "size": [1024,1536], "refs": ["tooth.png"], "placed_mm": [40,58], "use": "left column, in place of the flat tooth"},
+  "wave":     {"kind": "cutout", "size": [1536,1024], "refs": ["tooth.png","layout_v1.jpg"], "placed_mm": [156,104], "min_dpi": 240, "touch": ["left","right","bottom"], "use": "bottom band, behind the clinic cards"},
+  "corner":   {"kind": "cutout", "size": [1024,1024], "refs": ["tooth.png"], "placed_mm": [60,60], "touch": ["left","top"], "use": "top left corner, behind the tooth"},
+  "backdrop": {"kind": "opaque", "size": [1536,1240], "refs": [], "placed_mm": [156,126], "min_dpi": 200, "use": "whole page, behind everything"},
+  "accents":  {"kind": "cutout", "size": [1536,1024], "grid": [3,1], "refs": ["tooth.png"], "placed_mm": [60,40], "use": "small depth details around the tooth"}
+}
