@@ -23,3 +23,5 @@ v6 (1 Jan 2027): hours per branch inside each card (El Mearag 10 to 10, Hadayek 
 v7 (1 Jan 2027): Friday line reads "تليفونيًا". `build.py` builds v7; v6 is in commit 8ce0058.
 
 v8 (1 Jan 2027): handle without the @ sign. `build.py` builds v8; v7 is in commit d8cc243.
+
+v8 (1 Jan 2027): Instagram handle removed. `build.py` builds v8; v7 is in commit a1f04e5.
