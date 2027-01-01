@@ -10,3 +10,6 @@ v2: 3D artwork from `codex/generate.py` (prompts in `codex/prompts`, list in `co
 By hand: make the image in ChatGPT with the prompt plus `_style.txt` (`backdrop` needs no style file), save it as `codex/raw/<name>.png`, run `python generate.py --check`.
 
 v2 as released: calm, flat decoration. Corner and wave are drawn in `build.py`, teal with one gold line; `corner`, `wave` and the two spheres (`accents-1`, `accents-2`) are not used.
+
+v3 (1 Jan 2027, doctors' notes): larger and bolder type, teal two steps darker (#075260 / #01353D), third colour terracotta #C4572F, centred title, full name of Dr. Mohamed, team names replaced by one line, flexible prostheses, El Mearag numbers without 010 9241 9234, metro wall landmark, street numbers set apart.
+`build.py` now builds v3 only; the v2 build is in commit b18ddd7.

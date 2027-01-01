@@ -16,36 +16,46 @@ sys.stdout.reconfigure(encoding='utf-8')
 V = sys.argv[1] if len(sys.argv) > 1 else 'v1'
 OUT = R.parent/'release'/V; OUT.mkdir(parents=True, exist_ok=True)
 W, H, B, M = 150, 120, 3, 5
-T, D, G = '#0A7183', '#01525A', '#C89E4B'
+T, D, G = '#075260', '#01353D', '#C89E4B'      # v3: teal two steps darker than the brand #0A7183 / #01525A
+C = '#C4572F'                                    # v3: third colour, warm terracotta (the complement of the teal)
+FP_TEAL = '#0A7183'
 URL = 'https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=engineers'
 HEAD = 'رعاية متكاملة<br>لأسنانك'
-PROF = ('د. محمد أبو اليزيد', 'أستاذ ورئيس قسم التقويم<br>وطب أسنان الأطفال')
-TEAM = ['د. أمنية', 'د. عمر', 'د. زياد']
-SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم الأسنان','حشوات تجميلية','علاج الجذور','التركيبات الثابتة و المتحركة','الڤينيرز',
-        'تركيبات الزيركون و الايماكس','ابتسامة هوليوود الثابتة و المتحركة','تنظيف و تلميع الاسنان','تبييض الاسنان','زراعة الاسنان']
-CLIN = [('فرع المعراج، المعادي', '٧٢٠٥ المجاورة السابعة، المعراج السفلي', 'أمام سوبر ماركت أسواق الفتح', [('p','010 9241 9234'),('w','010 1943 3676')]),
-        ('فرع حدائق المعادي', '٦٣ امتداد شارع ٩، حدائق المعادي', 'ثالث عمارة بعد مسجد الخليل إبراهيم', [('p','012 2447 1397'),('p','011 5222 5589')])]
+PROF = ('د. محمد أبو اليزيد أحمد', 'أستاذ ورئيس قسم التقويم<br>وطب أسنان الأطفال')
+TEAM = 'نخبة من أساتذة الجامعة'
+SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم الأسنان','حشوات تجميلية','علاج الجذور','التركيبات الثابتة<br>والمتحركة والمرنة','الڤينيرز',
+        'تركيبات الزيركون والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة','تنظيف وتلميع الاسنان','تبييض الاسنان','زراعة الاسنان']
+CLIN = [('فرع المعراج، المعادي', ('٧٢٠٥', 'المجاورة السابعة، المعراج السفلي'), ['أمام سوبر ماركت أسواق الفتح'], [[('w','010 1943 3676')],[('p','011 5222 5589'),('p','012 2447 1397')]]),
+        ('فرع حدائق المعادي', ('٦٣', 'امتداد شارع ٩، حدائق المعادي'), ['أمام سور المترو', 'ثالث عمارة بعد مسجد الخليل إبراهيم'], [[('p','011 5222 5589'),('p','012 2447 1397')]])]
 HOURS = 'السبت إلى الخميس، من ١٠ صباحًا إلى ١٠ مساءً'
 
 b64 = lambda b, m: f'data:{m};base64,' + base64.b64encode(b).decode()
 font = lambda n, w, f: f"@font-face{{font-family:{n};font-weight:{w};src:url({b64((F/'fonts'/f).read_bytes(),'font/woff2')})}}"
-FONT = ''.join(font('Cairo', w, f'Cairo-{w}.woff2') for w in (500,600,700,800)) + ''.join(font('Mont', w, f'Mont-{w}.woff2') for w in (600,700)) + font('Quest', 400, 'Questrial-400.woff2')
-MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg').read_text(encoding='utf-8'), flags=re.S).encode(), 'image/svg+xml')
+FONT = ''.join(font('Cairo', w, f'Cairo-{w}.woff2') for w in (700,800,900)) + ''.join(font('Mont', w, f'Mont-{w}.woff2') for w in (600,700)) + font('Quest', 400, 'Questrial-400.woff2')
+MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg').read_text(encoding='utf-8'), flags=re.S).replace(FP_TEAL, T).encode(), 'image/svg+xml')
 TOOTH = b64((A/'cover-tooth.png').read_bytes(), 'image/png')
 CORNER = 'M 45 -3 C 20 0 5 12 -3 36'
 WAVE = 'M -5.00 87.48 C -1.70 87.26 8.19 86.48 14.79 86.13 C 21.39 85.78 27.99 85.40 34.58 85.40 C 41.18 85.40 47.78 85.78 54.38 86.13 C 60.97 86.48 67.57 87.01 74.17 87.48 C 80.76 87.95 87.36 88.58 93.96 88.94 C 100.56 89.31 107.15 89.69 113.75 89.67 C 120.35 89.65 126.94 89.24 133.54 88.84 C 140.14 88.44 150.03 87.54 153.33 87.28'
+WAVE = re.sub(r'(-?[\d.]+) (-?[\d.]+)(?= |$)', lambda m: f'{m[1]} {83.4+(float(m[2])-85.4)*.45:.2f}', WAVE)   # v3: flatter and higher, the cards are taller
 GEN = R.parent/'assets-in'   # artwork made with codex/generate.py; whatever is missing falls back to the v1 drawing
 def art(n, x, y, w=None, h=None):
     p = GEN/f'{n}.png'
     if not p.exists(): return ''
-    iw, ih = Image.open(p).size
+    im = Image.open(p).convert('RGBA'); iw, ih = im.size
+    if n == 'hero':   # bring the teal of the artwork down with the rest
+        a = np.asarray(im).astype(float); mx = a[...,:3].max(2); sat = (mx-a[...,0])/np.maximum(mx,1); k = 1-.3*np.clip((sat-.3)/.3,0,1)
+        a[...,:3] *= k[...,None]; o = io.BytesIO(); Image.fromarray(a.round().astype('uint8')).save(o,'PNG'); raw = o.getvalue()
+    else: raw = p.read_bytes()
     if w and h: k = min(w/iw, h/ih); x += (w-iw*k)/2; y += h-ih*k; w, h = iw*k, ih*k      # fit in the box, standing on its base
     else: h = w*ih/iw
-    return f"<img class=a src='{b64(p.read_bytes(),'image/png')}' style='left:{x:.2f}mm;top:{y:.2f}mm;width:{w:.2f}mm;height:{h:.2f}mm'>"
+    return f"<img class=a src='{b64(raw,'image/png')}' style='left:{x:.2f}mm;top:{y:.2f}mm;width:{w:.2f}mm;height:{h:.2f}mm'>"
 def box(x, y, w, h, css='', inner='', id=''):
     hh = f'height:{h}mm;' if h else ''
     return f"<div class=a id='{id}' style='left:{x}mm;top:{y}mm;width:{w}mm;{hh}{css}'>{inner}</div>"
 def tx(x, y, w, pt, wt, col, t, lh=1.4, css='', id=''): return box(x, y, w, None, f'font-size:{pt}pt;font-weight:{wt};color:{col};line-height:{lh};{css}', t, id)
+def digits(t):
+    """the zero of Cairo is a tiny dot: draw it as a larger diamond, centred on the height of the other digits"""
+    return f"<span class=d dir=ltr>{t.replace('٠', '<i></i>')}</span>"
 def full(inner): return f"<svg class=a style='left:-{B}mm;top:-{B}mm;width:{W+2*B}mm;height:{H+2*B}mm' viewBox='-{B} -{B} {W+2*B} {H+2*B}'>{inner}</svg>"
 def lockup(x, y, w):
     """the front v11 lockup of the A5 flyer, same proportions; w = width of ZOOM in mm"""
@@ -68,41 +78,43 @@ def html(ox):
     else:   # flat teal with one gold line on its edge
         for e, close in ((CORNER, 'V -3 Z'), (WAVE, 'V 123 H -3 Z')):
             h.append(full(f"<path d='{e} {close}' fill='{T}'/><path d='{e}' fill='none' stroke='{G}' stroke-width='.45'/>"))
-    h.append(lockup(105, 6, 36))
-    h.append(art('hero', 6, 3.5, 40, 49.5) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
-    h.append(art('accents-3', 42.5, 8, 3.4))   # the star only: the two spheres made the page too busy
+    h.append(lockup(107.5, 4.6, 34.5))
+    h.append(art('hero', 5, 3.5, 36, 45) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
+    h.append(art('accents-3', 40.3, 5.5, 3.2))   # the star only: the two spheres made the page too busy
     # message
-    h.append(tx(47, 5.2, 50, 21, 800, T, HEAD, 1.32))
-    h.append(box(82, 27.2, 15, .7, f'background:{G}'))
-    h.append(tx(47, 29.2, 50, 12.5, 800, D, PROF[0], 1.5)); h.append(tx(47, 35.6, 50, 9, 700, T, PROF[1], 1.45))
-    h.append(tx(47, 45.7, 50, 9.5, 700, D, f"<i></i>".join(TEAM), 1.5, '', 'team'))
+    cx = lambda y, pt, wt, col, t, lh, css='': h.append(tx(42, y, 66, pt, wt, col, t, lh, 'text-align:center;white-space:nowrap;'+css))   # centred on the page
+    cx(2.1, 23, 900, T, HEAD, 1.2)
+    h.append(box(66, 22.5, 18, .8, f'background:{C}'))
+    cx(23.5, 14.5, 900, D, PROF[0], 1.45); cx(30.6, 10.4, 800, T, PROF[1], 1.27)
+    h.append(box(48, 41.1, 54, 6.6, f'background:{C};border-radius:3.4mm;display:flex;align-items:center;justify-content:center;font-size:11.8pt;font-weight:900;color:#fff;line-height:1;white-space:nowrap', f"<span style='position:relative;top:-.3mm'>{TEAM}</span>"))
     # services: the doctors' list, order runs down each column from the right
     ck = f"<svg viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='{T}'/><path d='M5.6 10.4 L8.8 13.5 L14.4 7.2' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
     cols = ''.join('<div>' + ''.join(f'<p>{ck}<span>{s}</span></p>' for s in SERV[i:i+4]) + '</div>' for i in (0,4,8))
-    h.append(box(8, 54.2, 134, 6.5, f'display:flex;align-items:center;gap:3mm;font-size:12.5pt;font-weight:800;color:{T};line-height:1', f"<span style='line-height:6.5mm'>خدماتنا</span><b style='flex:1;height:.35mm;background:{G}'></b>"))
-    h.append(box(8, 60.7, 134, None, '', cols, 'serv'))
+    h.append(box(5, 48.8, 140, 6.5, f'display:flex;align-items:center;gap:3mm;font-size:15pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.5mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b>"))
+    h.append(box(5, 55.2, 140, None, '', cols, 'serv'))
     # clinics
     ic = lambda k: FP.svg_whatsapp(11.2) if k == 'w' else FP.svg_phone(11.2)
-    for x, (n, a, l, ph_) in zip((90.25, 36.5), CLIN):
-        nums = ''.join(f"<span class=n>{ic(k)}<b>{v}</b></span>" for k, v in ph_)
-        h.append(box(x, 90.5, 51.75, 20.5, 'background:#fff;border-radius:2.6mm'))
-        h.append(tx(x+2.4, 91.1, 47, 10.5, 800, T, n, 1.5)); h.append(tx(x+2.4, 96.5, 47, 7.6, 700, D, a, 1.5, 'white-space:nowrap')); h.append(tx(x+2.4, 100.4, 47, 7.4, 700, D, l, 1.5, 'white-space:nowrap'))
-        h.append(box(x+2.2, 105.4, 47.3, 4.4, 'display:flex;justify-content:space-between;direction:ltr', nums, ''))
-    h.append(tx(36.5, 112.2, 105.5, 8.6, 700, '#fff', HOURS, 1.5))
-    h.append(tx(36.5, 112.4, 50, 7.6, 600, '#fff', FP.HANDLE, 1.6, 'direction:ltr;text-align:left;font-family:Mont'))
+    for (x, cw), (n, (no, a), l, ph_) in zip(((82.5, 62.5), (27.5, 53.5)), CLIN):
+        rows = [f"<div style='font-size:13pt;font-weight:900;color:{T};line-height:6mm'>{n}</div>", f"<div><span class=no>{digits(no)}</span>{a}</div>"] + [f'<div>{t}</div>' for t in l]
+        rows += ["<div class=r>" + ''.join(f"<span class=n>{ic(k)}<b>{v}</b></span>" for k, v in r) + '</div>' for r in ph_]
+        h.append(box(x, 85.9, cw, 26.6, 'background:#fff;border-radius:2.6mm'))
+        h.append(box(x+1.9, 86.4, cw-3.8, 25.5, f'display:flex;flex-direction:column;justify-content:space-between;font-size:8.5pt;font-weight:800;color:{D};line-height:4.6mm;white-space:nowrap', ''.join(rows), 'c'+str(x).replace('.','_')))
+    h.append(tx(65, 112.9, 80, 10, 800, '#fff', HOURS.replace('١٠', digits('١٠')), 1.35, 'white-space:nowrap'))
+    h.append(tx(5, 113.1, 60, 9, 700, '#fff', FP.HANDLE, 1.4, 'direction:ltr;text-align:left;font-family:Mont'))
     # QR
-    q = segno.make(URL, error='m', boost_error=False); n = q.symbol_size(border=0)[0]; s = 21.6
+    q = segno.make(URL, error='m', boost_error=False); n = q.symbol_size(border=0)[0]; s = 17.8
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(q.matrix) for x, v in enumerate(row) if v)
-    h.append(box(8, 89.4, 26, 28.4, 'background:#fff;border-radius:2.6mm'))
-    h.append(box(8+(26-s)/2, 91.4, s, s, '', f"<svg viewBox='0 0 {n} {n}' style='width:100%;display:block' shape-rendering='crispEdges'><path d='{d}' fill='{D}'/></svg>"))
-    h.append(tx(8, 113.2, 26, 7, 700, T, 'كل روابط العيادة', 1.5, 'text-align:center'))
+    h.append(box(5, 85.9, 21, 26.6, 'background:#fff;border-radius:2.6mm'))
+    h.append(box(5+(21-s)/2, 87.7, s, s, '', f"<svg viewBox='0 0 {n} {n}' style='width:100%;display:block' shape-rendering='crispEdges'><path d='{d}' fill='{D}'/></svg>"))
+    h.append(tx(5, 106.6, 21, 7.3, 800, T, 'كل روابط العيادة', 1.5, 'text-align:center;white-space:nowrap'))
     print('QR modules', n, 'module mm %.3f' % (s/n))
     css = f"""{FONT}@page{{size:{pw}mm {ph}mm;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{pw}mm;height:{ph}mm;overflow:hidden;-webkit-print-color-adjust:exact}}
 #page{{position:relative;width:{pw}mm;height:{ph}mm;overflow:hidden;background:#fff}}#t{{position:absolute;left:{ox}mm;top:{ox}mm;width:{W}mm;height:{H}mm;direction:rtl;font-family:Cairo}}svg{{overflow:visible}}.a{{position:absolute}}
-#team i{{display:inline-block;width:.35mm;height:2.8mm;background:{G};margin:0 2.2mm;vertical-align:-.3mm}}#serv{{display:flex;justify-content:space-between}}
-#serv p{{display:flex;align-items:center;gap:1.5mm;height:5.35mm;font-size:8.8pt;font-weight:700;color:{D};white-space:nowrap;line-height:5.35mm}}#serv svg{{width:2.9mm;height:2.9mm;flex:none}}
-.n{{display:flex;align-items:center;gap:.7mm;font-family:Mont;font-size:7.6pt;color:{T};white-space:nowrap}}"""
-    return f"<!doctype html><html lang=ar><meta charset=utf-8><title>Zoom Dental Clinic</title><style>{css}</style><body><div id=page><div id=t>{''.join(h)}</div></div></body></html>"
+#serv{{display:flex;justify-content:space-between}}
+#serv p{{display:flex;align-items:center;gap:1.5mm;height:5.4mm;font-size:10.3pt;font-weight:800;color:{D};white-space:nowrap;line-height:3.9mm}}#serv p:nth-child(-n+2){{height:7.7mm}}#serv svg{{width:3.5mm;height:3.5mm;flex:none}}
+.d{{display:inline-block;font-weight:900;unicode-bidi:bidi-override;line-height:1}}.no{{font-size:1.3em;color:{C};margin-left:1.7mm;-webkit-text-stroke:.12mm {C}}}.d i{{display:inline-block;width:.27em;height:.27em;background:currentColor;border-radius:.03em;transform:rotate(45deg);margin:0 .13em;vertical-align:.2em}}
+.r{{display:flex;justify-content:space-between}}.n svg{{position:relative;top:-.2mm}}.n{{direction:ltr;display:flex;align-items:center;gap:.8mm;font-family:Mont;font-size:8.4pt;color:{T};white-space:nowrap}}"""
+    return f"<!doctype html><html lang=ar><meta charset=utf-8><title>Zoom Dental Clinic</title><style>{css}</style><body><div id=page><div id=t>{''.join(h)}</div></div></body></html>".replace(FP_TEAL, T)
 
 def meta(p):
     with pikepdf.open(p, allow_overwriting_input=True) as d:
