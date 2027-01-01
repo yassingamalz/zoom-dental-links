@@ -21,3 +21,5 @@ v5 (1 Jan 2027): services balanced, same 12.2 pt type: three evenly spaced colum
 v6 (1 Jan 2027): hours per branch inside each card (El Mearag 10 to 10, Hadayek El Maadi 10 to 11 pm), days and "Friday by phone booking" in the bottom line, Instagram handle moved to the services line. `build.py` builds v6; v5 is in commit 56add7c.
 
 v7 (1 Jan 2027): Friday line reads "تليفونيًا". `build.py` builds v7; v6 is in commit 8ce0058.
+
+v8 (1 Jan 2027): handle without the @ sign. `build.py` builds v8; v7 is in commit d8cc243.

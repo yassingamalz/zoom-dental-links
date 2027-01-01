@@ -91,7 +91,7 @@ def html(ox):
     # services: the doctors' list, order runs along each row from the right
     ck = f"<svg viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='{T}'/><path d='M5.6 10.4 L8.8 13.5 L14.4 7.2' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
     cols = ''.join('<div>' + ''.join(f'<p>{ck}<span>{s}</span></p>' for s in SERV[i::3]) + '</div>' for i in (0,1,2))
-    h.append(box(5, 46.1, 140, 6.2, f'display:flex;align-items:center;gap:3mm;font-size:17pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.2mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b><span dir=ltr style='font-family:Mont;font-weight:700;font-size:10.4pt'>{FP.HANDLE}</span>"))
+    h.append(box(5, 46.1, 140, 6.2, f'display:flex;align-items:center;gap:3mm;font-size:17pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.2mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b><span dir=ltr style='font-family:Mont;font-weight:700;font-size:10.4pt'>{FP.HANDLE.lstrip('@')}</span>"))
     h.append(box(5, 52.3, 140, None, '', cols, 'serv'))
     # clinics
     ic = lambda k: FP.svg_whatsapp(11.2) if k == 'w' else FP.svg_phone(11.2)
