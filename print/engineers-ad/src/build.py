@@ -23,8 +23,8 @@ URL = 'https://zoom-dental-links.zoomdentalcliniccairo.workers.dev/?src=engineer
 HEAD = 'رعاية متكاملة<br>لأسنانك'
 PROF = ('د. محمد أبو اليزيد أحمد', 'أستاذ ورئيس قسم التقويم<br>وطب أسنان الأطفال')
 TEAM = 'نخبة من أساتذة الجامعة'
-SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم الأسنان','حشوات تجميلية','علاج الجذور','التركيبات الثابتة<br>والمتحركة والمرنة','الڤينيرز',
-        'تركيبات الزيركون<br>والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة','تنظيف وتلميع الاسنان','تبييض الاسنان','زراعة الاسنان']
+SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم الأسنان', 'حشوات تجميلية','علاج الجذور','الڤينيرز', 'تبييض الاسنان','زراعة الاسنان','تنظيف وتلميع الاسنان',
+        'التركيبات الثابتة<br>والمتحركة والمرنة','تركيبات الزيركون<br>والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة']   # v5: the three long ones share the last row, so every row and column is even
 CLIN = [('فرع المعراج السفلي', ('٧٢٠٥', 'المجاورة السابعة، المعادي'), ['أمام سوبر ماركت أسواق الفتح'], [[('w','010 1943 3676')],[('p','011 5222 5589'),('p','012 2447 1397')]]),
         ('فرع حدائق المعادي', ('٦٣', 'امتداد شارع ٩، حدائق المعادي'), ['أمام سور المترو', 'ثالث عمارة بعد مسجد الخليل إبراهيم'], [[('p','011 5222 5589'),('p','012 2447 1397')]])]
 HOURS = 'السبت إلى الخميس، من ١٠ صباحًا إلى ١٠ مساءً'
@@ -109,8 +109,8 @@ def html(ox):
     print('QR modules', n, 'module mm %.3f' % (s/n))
     css = f"""{FONT}@page{{size:{pw}mm {ph}mm;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{pw}mm;height:{ph}mm;overflow:hidden;-webkit-print-color-adjust:exact}}
 #page{{position:relative;width:{pw}mm;height:{ph}mm;overflow:hidden;background:#fff}}#t{{position:absolute;left:{ox}mm;top:{ox}mm;width:{W}mm;height:{H}mm;direction:rtl;font-family:Cairo}}svg{{overflow:visible}}.a{{position:absolute}}
-#serv{{display:flex;justify-content:space-between}}
-#serv p{{display:flex;align-items:center;gap:1.5mm;height:5.05mm;font-size:12.2pt;font-weight:800;color:{D};white-space:nowrap;line-height:4.4mm}}#serv p:nth-child(2),#serv p:nth-child(3){{height:9.25mm}}#serv svg{{width:3.8mm;height:3.8mm;flex:none}}
+#serv{{display:grid;grid-template-columns:45.4mm 45.4mm 49.2mm}}
+#serv p{{display:flex;align-items:center;gap:1.5mm;height:6.45mm;font-size:12.2pt;font-weight:800;color:{D};white-space:nowrap;line-height:4.4mm}}#serv p:nth-child(4){{height:9.2mm}}#serv svg{{width:3.8mm;height:3.8mm;flex:none}}
 .d{{display:inline-block;font-weight:900;unicode-bidi:bidi-override;line-height:1}}.no{{font-size:1.3em;color:{C};margin-left:1.7mm;-webkit-text-stroke:.12mm {C}}}.d i{{display:inline-block;width:.27em;height:.27em;background:currentColor;border-radius:.03em;transform:rotate(45deg);margin:0 .13em;vertical-align:.2em}}
 .r{{display:flex;justify-content:space-between}}.n svg{{position:relative;top:-.2mm}}.n{{direction:ltr;display:flex;align-items:center;gap:.8mm;font-family:Mont;font-size:9.5pt;color:{T};white-space:nowrap}}"""
     return f"<!doctype html><html lang=ar><meta charset=utf-8><title>Zoom Dental Clinic</title><style>{css}</style><body><div id=page><div id=t>{''.join(h)}</div></div></body></html>".replace(FP_TEAL, T)

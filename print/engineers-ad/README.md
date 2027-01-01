@@ -15,3 +15,5 @@ v3 (1 Jan 2027, doctors' notes): larger and bolder type, teal two steps darker (
 `build.py` now builds v3 only; the v2 build is in commit b18ddd7.
 
 v4 (1 Jan 2027): type another step larger (about +1 to +2 pt). Services now run along the rows, two long ones more on two lines; El Mearag El Sofly moved into the branch title; smaller logo, tooth and QR (module 0.44 mm, do not go smaller). `build.py` builds v4; v3 is in commit 464e5aa.
+
+v5 (1 Jan 2027): services balanced, same 12.2 pt type: three evenly spaced columns, the three two-line services together in the last row (this changes the doctors' order). `build.py` builds v5; v4 is in commit 60718f0.
