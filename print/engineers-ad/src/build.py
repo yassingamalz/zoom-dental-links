@@ -27,7 +27,9 @@ SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم ال�
         'التركيبات الثابتة<br>والمتحركة والمرنة','تركيبات الزيركون<br>والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة']   # v5: the three long ones share the last row, so every row and column is even
 CLIN = [('فرع المعراج السفلي', ('٧٢٠٥', 'المجاورة السابعة، المعادي'), ['أمام سوبر ماركت أسواق الفتح'], [[('w','010 1943 3676')],[('p','011 5222 5589'),('p','012 2447 1397')]]),
         ('فرع حدائق المعادي', ('٦٣', 'امتداد شارع ٩، حدائق المعادي'), ['أمام سور المترو', 'ثالث عمارة بعد مسجد الخليل إبراهيم'], [[('p','011 5222 5589'),('p','012 2447 1397')]])]
-HOURS = 'السبت إلى الخميس، من ١٠ صباحًا إلى ١٠ مساءً'
+HOURS = ['من ١٠ صباحًا إلى ١٠ مساءً', 'من ١٠ صباحًا إلى ١١ مساءً']   # El Mearag, Hadayek El Maadi
+DAYS = 'المواعيد من السبت إلى الخميس'
+FRI = 'الجمعة بحجز مسبق تليفوني'
 
 b64 = lambda b, m: f'data:{m};base64,' + base64.b64encode(b).decode()
 font = lambda n, w, f: f"@font-face{{font-family:{n};font-weight:{w};src:url({b64((F/'fonts'/f).read_bytes(),'font/woff2')})}}"
@@ -89,21 +91,22 @@ def html(ox):
     # services: the doctors' list, order runs along each row from the right
     ck = f"<svg viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='{T}'/><path d='M5.6 10.4 L8.8 13.5 L14.4 7.2' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
     cols = ''.join('<div>' + ''.join(f'<p>{ck}<span>{s}</span></p>' for s in SERV[i::3]) + '</div>' for i in (0,1,2))
-    h.append(box(5, 46.1, 140, 6.2, f'display:flex;align-items:center;gap:3mm;font-size:17pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.2mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b>"))
+    h.append(box(5, 46.1, 140, 6.2, f'display:flex;align-items:center;gap:3mm;font-size:17pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.2mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b><span dir=ltr style='font-family:Mont;font-weight:700;font-size:10.4pt'>{FP.HANDLE}</span>"))
     h.append(box(5, 52.3, 140, None, '', cols, 'serv'))
     # clinics
     ic = lambda k: FP.svg_whatsapp(11.2) if k == 'w' else FP.svg_phone(11.2)
-    for (x, cw), (n, (no, a), l, ph_) in zip(((86.7, 58.3), (25.1, 60.3)), CLIN):
-        rows = [f"<div style='font-size:15pt;font-weight:900;color:{T};line-height:6.4mm'>{n}</div>", f"<div><span class=no>{digits(no)}</span>{a}</div>"] + [f'<div>{t}</div>' for t in l]
+    for (x, cw), (n, (no, a), l, ph_), hr in zip(((86.7, 58.3), (25.1, 60.3)), CLIN, HOURS):
+        rows = [f"<div style='font-size:14pt;font-weight:900;color:{T};line-height:6.7mm;position:relative;top:-.55mm'>{n}</div>", f"<div><span class=no>{digits(no)}</span>{a}</div>"] + [f'<div>{t}</div>' for t in l]
+        rows += [f"<div style='font-weight:900;color:{C}'>{hr.replace('١٠', digits('١٠'))}</div>"]
         rows += ["<div class=r>" + ''.join(f"<span class=n>{ic(k)}<b>{v}</b></span>" for k, v in r) + '</div>' for r in ph_]
-        h.append(box(x, 83.5, cw, 28.4, 'background:#fff;border-radius:2.6mm'))
-        h.append(box(x+1.6, 83.9, cw-3.2, 27.4, f'display:flex;flex-direction:column;justify-content:space-between;font-size:9.9pt;font-weight:800;color:{D};line-height:5mm;white-space:nowrap', ''.join(rows), 'c'+str(x).replace('.','_')))
-    h.append(tx(60, 111.9, 85, 11.6, 800, '#fff', HOURS.replace('١٠', digits('١٠')), 1.35, 'white-space:nowrap'))
-    h.append(tx(5, 112.3, 62, 10.4, 700, '#fff', FP.HANDLE, 1.4, 'direction:ltr;text-align:left;font-family:Mont'))
+        h.append(box(x, 83.3, cw, 29, 'background:#fff;border-radius:2.6mm'))
+        h.append(box(x+1.6, 83.4, cw-3.2, 28.5, f'display:flex;flex-direction:column;justify-content:space-between;font-size:9.9pt;font-weight:800;color:{D};line-height:4.36mm;white-space:nowrap', ''.join(rows), 'c'+str(x).replace('.','_')))
+    h.append(box(5, 112.3, 140, 5.6, 'display:flex;justify-content:space-between;align-items:center;font-size:12.4pt;font-weight:800;color:#fff;line-height:5.6mm;white-space:nowrap',
+        f"<span>{DAYS}</span><b style='width:.5mm;height:4mm;background:{G}'></b><span>{FRI}</span>", 'hours'))
     # QR
     q = segno.make(URL, error='m', boost_error=False); n = q.symbol_size(border=0)[0]; s = 16.4
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(q.matrix) for x, v in enumerate(row) if v)
-    h.append(box(5, 83.5, 18.8, 28.4, 'background:#fff;border-radius:2.6mm'))
+    h.append(box(5, 83.3, 18.8, 29, 'background:#fff;border-radius:2.6mm'))
     h.append(box(5+(18.8-s)/2, 84.7, s, s, '', f"<svg viewBox='0 0 {n} {n}' style='width:100%;display:block' shape-rendering='crispEdges'><path d='{d}' fill='{D}'/></svg>"))
     h.append(tx(5, 101.5, 18.8, 9.6, 800, T, 'كل روابط<br>العيادة', 1.35, 'text-align:center;white-space:nowrap'))
     print('QR modules', n, 'module mm %.3f' % (s/n))
