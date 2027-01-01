@@ -24,4 +24,4 @@ v7 (1 Jan 2027): Friday line reads "تليفونيًا". `build.py` builds v7; v
 
 v8 (1 Jan 2027): handle without the @ sign. `build.py` builds v8; v7 is in commit d8cc243.
 
-v8 (1 Jan 2027): Instagram handle removed. `build.py` builds v8; v7 is in commit a1f04e5.
+v9 (1 Jan 2027): Instagram handle removed altogether. `build.py` builds v9; v8 is in commit a1f04e5.
