@@ -24,8 +24,8 @@ HEAD = 'رعاية متكاملة<br>لأسنانك'
 PROF = ('د. محمد أبو اليزيد أحمد', 'أستاذ ورئيس قسم التقويم<br>وطب أسنان الأطفال')
 TEAM = 'نخبة من أساتذة الجامعة'
 SERV = ['كشف شامل','علاج أسنان الأطفال','تقويم الأسنان','حشوات تجميلية','علاج الجذور','التركيبات الثابتة<br>والمتحركة والمرنة','الڤينيرز',
-        'تركيبات الزيركون والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة','تنظيف وتلميع الاسنان','تبييض الاسنان','زراعة الاسنان']
-CLIN = [('فرع المعراج، المعادي', ('٧٢٠٥', 'المجاورة السابعة، المعراج السفلي'), ['أمام سوبر ماركت أسواق الفتح'], [[('w','010 1943 3676')],[('p','011 5222 5589'),('p','012 2447 1397')]]),
+        'تركيبات الزيركون<br>والايماكس','ابتسامة هوليوود<br>الثابتة والمتحركة','تنظيف وتلميع الاسنان','تبييض الاسنان','زراعة الاسنان']
+CLIN = [('فرع المعراج السفلي', ('٧٢٠٥', 'المجاورة السابعة، المعادي'), ['أمام سوبر ماركت أسواق الفتح'], [[('w','010 1943 3676')],[('p','011 5222 5589'),('p','012 2447 1397')]]),
         ('فرع حدائق المعادي', ('٦٣', 'امتداد شارع ٩، حدائق المعادي'), ['أمام سور المترو', 'ثالث عمارة بعد مسجد الخليل إبراهيم'], [[('p','011 5222 5589'),('p','012 2447 1397')]])]
 HOURS = 'السبت إلى الخميس، من ١٠ صباحًا إلى ١٠ مساءً'
 
@@ -36,7 +36,7 @@ MARK = b64(re.sub(r'<metadata>.*?</metadata>', '', (F/'assets/zoom-logo-mark.svg
 TOOTH = b64((A/'cover-tooth.png').read_bytes(), 'image/png')
 CORNER = 'M 45 -3 C 20 0 5 12 -3 36'
 WAVE = 'M -5.00 87.48 C -1.70 87.26 8.19 86.48 14.79 86.13 C 21.39 85.78 27.99 85.40 34.58 85.40 C 41.18 85.40 47.78 85.78 54.38 86.13 C 60.97 86.48 67.57 87.01 74.17 87.48 C 80.76 87.95 87.36 88.58 93.96 88.94 C 100.56 89.31 107.15 89.69 113.75 89.67 C 120.35 89.65 126.94 89.24 133.54 88.84 C 140.14 88.44 150.03 87.54 153.33 87.28'
-WAVE = re.sub(r'(-?[\d.]+) (-?[\d.]+)(?= |$)', lambda m: f'{m[1]} {83.4+(float(m[2])-85.4)*.45:.2f}', WAVE)   # v3: flatter and higher, the cards are taller
+WAVE = re.sub(r'(-?[\d.]+) (-?[\d.]+)(?= |$)', lambda m: f'{m[1]} {81.3+(float(m[2])-85.4)*.4:.2f}', WAVE)   # v3: flatter and higher, the cards are taller
 GEN = R.parent/'assets-in'   # artwork made with codex/generate.py; whatever is missing falls back to the v1 drawing
 def art(n, x, y, w=None, h=None):
     p = GEN/f'{n}.png'
@@ -78,42 +78,41 @@ def html(ox):
     else:   # flat teal with one gold line on its edge
         for e, close in ((CORNER, 'V -3 Z'), (WAVE, 'V 123 H -3 Z')):
             h.append(full(f"<path d='{e} {close}' fill='{T}'/><path d='{e}' fill='none' stroke='{G}' stroke-width='.45'/>"))
-    h.append(lockup(107.5, 4.6, 34.5))
-    h.append(art('hero', 5, 3.5, 36, 45) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
-    h.append(art('accents-3', 40.3, 5.5, 3.2))   # the star only: the two spheres made the page too busy
+    h.append(lockup(112, 3.8, 32))
+    h.append(art('hero', 4.5, 3.5, 33, 41) or f"<img class=a src='{TOOTH}' style='left:9mm;top:7mm;height:45mm'>")
+    h.append(art('accents-3', 38.2, 4.2, 3))   # the star only: the two spheres made the page too busy
     # message
-    cx = lambda y, pt, wt, col, t, lh, css='': h.append(tx(42, y, 66, pt, wt, col, t, lh, 'text-align:center;white-space:nowrap;'+css))   # centred on the page
-    cx(2.1, 23, 900, T, HEAD, 1.2)
-    h.append(box(66, 22.5, 18, .8, f'background:{C}'))
-    cx(23.5, 14.5, 900, D, PROF[0], 1.45); cx(30.6, 10.4, 800, T, PROF[1], 1.27)
-    h.append(box(48, 41.1, 54, 6.6, f'background:{C};border-radius:3.4mm;display:flex;align-items:center;justify-content:center;font-size:11.8pt;font-weight:900;color:#fff;line-height:1;white-space:nowrap', f"<span style='position:relative;top:-.3mm'>{TEAM}</span>"))
-    # services: the doctors' list, order runs down each column from the right
+    cx = lambda y, pt, wt, col, t, lh, css='': h.append(tx(38, y, 74, pt, wt, col, t, lh, 'text-align:center;white-space:nowrap;'+css))   # centred on the page
+    cx(1.5, 24, 900, T, HEAD, 1.1)
+    cx(20.5, 16.5, 900, D, PROF[0], 1.28); cx(27.8, 12.2, 800, T, PROF[1], 1.16)
+    h.append(box(44, 39.1, 62, 6.8, f'background:{C};border-radius:3.4mm;display:flex;align-items:center;justify-content:center;font-size:13.8pt;font-weight:900;color:#fff;line-height:1;white-space:nowrap', f"<span style='position:relative;top:-.1mm'>{TEAM}</span>"))
+    # services: the doctors' list, order runs along each row from the right
     ck = f"<svg viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='{T}'/><path d='M5.6 10.4 L8.8 13.5 L14.4 7.2' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-    cols = ''.join('<div>' + ''.join(f'<p>{ck}<span>{s}</span></p>' for s in SERV[i:i+4]) + '</div>' for i in (0,4,8))
-    h.append(box(5, 48.8, 140, 6.5, f'display:flex;align-items:center;gap:3mm;font-size:15pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.5mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b>"))
-    h.append(box(5, 55.2, 140, None, '', cols, 'serv'))
+    cols = ''.join('<div>' + ''.join(f'<p>{ck}<span>{s}</span></p>' for s in SERV[i::3]) + '</div>' for i in (0,1,2))
+    h.append(box(5, 46.1, 140, 6.2, f'display:flex;align-items:center;gap:3mm;font-size:17pt;font-weight:900;color:{T};line-height:1', f"<span style='line-height:6.2mm'>خدماتنا</span><b style='flex:1;height:.45mm;background:{G}'></b>"))
+    h.append(box(5, 52.3, 140, None, '', cols, 'serv'))
     # clinics
     ic = lambda k: FP.svg_whatsapp(11.2) if k == 'w' else FP.svg_phone(11.2)
-    for (x, cw), (n, (no, a), l, ph_) in zip(((82.5, 62.5), (27.5, 53.5)), CLIN):
-        rows = [f"<div style='font-size:13pt;font-weight:900;color:{T};line-height:6mm'>{n}</div>", f"<div><span class=no>{digits(no)}</span>{a}</div>"] + [f'<div>{t}</div>' for t in l]
+    for (x, cw), (n, (no, a), l, ph_) in zip(((86.7, 58.3), (25.1, 60.3)), CLIN):
+        rows = [f"<div style='font-size:15pt;font-weight:900;color:{T};line-height:6.4mm'>{n}</div>", f"<div><span class=no>{digits(no)}</span>{a}</div>"] + [f'<div>{t}</div>' for t in l]
         rows += ["<div class=r>" + ''.join(f"<span class=n>{ic(k)}<b>{v}</b></span>" for k, v in r) + '</div>' for r in ph_]
-        h.append(box(x, 85.9, cw, 26.6, 'background:#fff;border-radius:2.6mm'))
-        h.append(box(x+1.9, 86.4, cw-3.8, 25.5, f'display:flex;flex-direction:column;justify-content:space-between;font-size:8.5pt;font-weight:800;color:{D};line-height:4.6mm;white-space:nowrap', ''.join(rows), 'c'+str(x).replace('.','_')))
-    h.append(tx(65, 112.9, 80, 10, 800, '#fff', HOURS.replace('١٠', digits('١٠')), 1.35, 'white-space:nowrap'))
-    h.append(tx(5, 113.1, 60, 9, 700, '#fff', FP.HANDLE, 1.4, 'direction:ltr;text-align:left;font-family:Mont'))
+        h.append(box(x, 83.5, cw, 28.4, 'background:#fff;border-radius:2.6mm'))
+        h.append(box(x+1.6, 83.9, cw-3.2, 27.4, f'display:flex;flex-direction:column;justify-content:space-between;font-size:9.9pt;font-weight:800;color:{D};line-height:5mm;white-space:nowrap', ''.join(rows), 'c'+str(x).replace('.','_')))
+    h.append(tx(60, 111.9, 85, 11.6, 800, '#fff', HOURS.replace('١٠', digits('١٠')), 1.35, 'white-space:nowrap'))
+    h.append(tx(5, 112.3, 62, 10.4, 700, '#fff', FP.HANDLE, 1.4, 'direction:ltr;text-align:left;font-family:Mont'))
     # QR
-    q = segno.make(URL, error='m', boost_error=False); n = q.symbol_size(border=0)[0]; s = 17.8
+    q = segno.make(URL, error='m', boost_error=False); n = q.symbol_size(border=0)[0]; s = 16.4
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(q.matrix) for x, v in enumerate(row) if v)
-    h.append(box(5, 85.9, 21, 26.6, 'background:#fff;border-radius:2.6mm'))
-    h.append(box(5+(21-s)/2, 87.7, s, s, '', f"<svg viewBox='0 0 {n} {n}' style='width:100%;display:block' shape-rendering='crispEdges'><path d='{d}' fill='{D}'/></svg>"))
-    h.append(tx(5, 106.6, 21, 7.3, 800, T, 'كل روابط العيادة', 1.5, 'text-align:center;white-space:nowrap'))
+    h.append(box(5, 83.5, 18.8, 28.4, 'background:#fff;border-radius:2.6mm'))
+    h.append(box(5+(18.8-s)/2, 84.7, s, s, '', f"<svg viewBox='0 0 {n} {n}' style='width:100%;display:block' shape-rendering='crispEdges'><path d='{d}' fill='{D}'/></svg>"))
+    h.append(tx(5, 101.5, 18.8, 9.6, 800, T, 'كل روابط<br>العيادة', 1.35, 'text-align:center;white-space:nowrap'))
     print('QR modules', n, 'module mm %.3f' % (s/n))
     css = f"""{FONT}@page{{size:{pw}mm {ph}mm;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{pw}mm;height:{ph}mm;overflow:hidden;-webkit-print-color-adjust:exact}}
 #page{{position:relative;width:{pw}mm;height:{ph}mm;overflow:hidden;background:#fff}}#t{{position:absolute;left:{ox}mm;top:{ox}mm;width:{W}mm;height:{H}mm;direction:rtl;font-family:Cairo}}svg{{overflow:visible}}.a{{position:absolute}}
 #serv{{display:flex;justify-content:space-between}}
-#serv p{{display:flex;align-items:center;gap:1.5mm;height:5.4mm;font-size:10.3pt;font-weight:800;color:{D};white-space:nowrap;line-height:3.9mm}}#serv p:nth-child(-n+2){{height:7.7mm}}#serv svg{{width:3.5mm;height:3.5mm;flex:none}}
+#serv p{{display:flex;align-items:center;gap:1.5mm;height:5.05mm;font-size:12.2pt;font-weight:800;color:{D};white-space:nowrap;line-height:4.4mm}}#serv p:nth-child(2),#serv p:nth-child(3){{height:9.25mm}}#serv svg{{width:3.8mm;height:3.8mm;flex:none}}
 .d{{display:inline-block;font-weight:900;unicode-bidi:bidi-override;line-height:1}}.no{{font-size:1.3em;color:{C};margin-left:1.7mm;-webkit-text-stroke:.12mm {C}}}.d i{{display:inline-block;width:.27em;height:.27em;background:currentColor;border-radius:.03em;transform:rotate(45deg);margin:0 .13em;vertical-align:.2em}}
-.r{{display:flex;justify-content:space-between}}.n svg{{position:relative;top:-.2mm}}.n{{direction:ltr;display:flex;align-items:center;gap:.8mm;font-family:Mont;font-size:8.4pt;color:{T};white-space:nowrap}}"""
+.r{{display:flex;justify-content:space-between}}.n svg{{position:relative;top:-.2mm}}.n{{direction:ltr;display:flex;align-items:center;gap:.8mm;font-family:Mont;font-size:9.5pt;color:{T};white-space:nowrap}}"""
     return f"<!doctype html><html lang=ar><meta charset=utf-8><title>Zoom Dental Clinic</title><style>{css}</style><body><div id=page><div id=t>{''.join(h)}</div></div></body></html>".replace(FP_TEAL, T)
 
 def meta(p):

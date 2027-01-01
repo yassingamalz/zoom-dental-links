@@ -13,3 +13,5 @@ v2 as released: calm, flat decoration. Corner and wave are drawn in `build.py`, 
 
 v3 (1 Jan 2027, doctors' notes): larger and bolder type, teal two steps darker (#075260 / #01353D), third colour terracotta #C4572F, centred title, full name of Dr. Mohamed, team names replaced by one line, flexible prostheses, El Mearag numbers without 010 9241 9234, metro wall landmark, street numbers set apart.
 `build.py` now builds v3 only; the v2 build is in commit b18ddd7.
+
+v4 (1 Jan 2027): type another step larger (about +1 to +2 pt). Services now run along the rows, two long ones more on two lines; El Mearag El Sofly moved into the branch title; smaller logo, tooth and QR (module 0.44 mm, do not go smaller). `build.py` builds v4; v3 is in commit 464e5aa.
